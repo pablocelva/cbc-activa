@@ -1,0 +1,111 @@
+# Roadmap y Plan Maestro por Etapas — CBC Activa
+
+> **Última actualización:** 18 de diciembre de 2026  
+> **Estado actual:** Etapa 0 en curso (`0.1`–`0.4` y `0.6` completados; `0.5` en pausa por acceso a Supabase)  
+> **Stack objetivo (Propuesta A):** Next.js 16 + NestJS + TypeScript + Zod + PostgreSQL (Supabase) + React Native (Expo) + Resend + Supabase Storage (privado) / Cloudinary (público opcional)  
+> **Modo de trabajo:** 1 lead dev ejecutando las primeras fases en solitario; incorporación progresiva del colaborador en Etapa 1 (con PRs, CI y componentes base accesibles).  
+> **Mantenimiento:** este documento es vivo; actualizar los estados (`⬜` / `🔄` / `✅`) al completar cada bloque y registrar cualquier ajuste de alcance o arquitectura en la tabla de la sección final.
+
+---
+
+## Resumen de Progreso
+
+| Etapa | Enfoque principal | Estimación* | Estado |
+| :--- | :--- | :---: | :---: |
+| **Etapa 0** | Base sólida, seguridad, a11y, SEO y CI | ~1–2 semanas | 🔄 **En curso (5/6; 0.5 en pausa)** |
+| **Etapa 1** | MVP Web funcional con Supabase | ~4–6 semanas | ⬜ Pendiente |
+| **Etapa 2** | Backend dedicado (NestJS) + Pasarela de pagos | ~4–6 semanas | ⬜ Pendiente |
+| **Etapa 3** | Progreso, actividades y dinámicas/juegos | ~4–6 semanas | ⬜ Pendiente |
+| **Etapa 4** | App móvil con React Native (Expo) | ~6–8 semanas | ⬜ Pendiente |
+| **Etapa 5** | Escala, tiempo real y madurez | Ongoing | ⬜ Pendiente |
+
+*\*Estimaciones de trabajo sostenido para 1 lead dev (ajustar ×1.5–2 si es part-time).*
+
+---
+
+## Etapa 0 — Base sólida, seguridad, a11y y CI *(~1–2 semanas)*
+**Objetivo:** dejar el MVP actual seguro, accesible, versionado y con red de seguridad automática antes de construir nuevas funcionalidades.
+
+- ✅ **0.1 Verificación e higiene base:** `pnpm`, Node `24.24.0`, `.nvmrc`, `.node-version`, `.npmrc`, `git init`, `.env.example` (con `!.env.example` en `.gitignore`), `.editorconfig`, script `typecheck`, `dev -H 127.0.0.1`, `pnpm.overrides` (`cross-spawn`, `minimatch`), [AGENTS.md](../../AGENTS.md) y [arquitectura-frontend.md](../guides/arquitectura-frontend.md).
+- ✅ **0.2 Seguridad P0:** `server-only` + `lib/env.ts`, headers HTTP de seguridad en `next.config.ts`, `agentFeedback`/`agentUpgrade` desactivados, redirección optimista en `proxy.ts`, `/diagnostico` protegida (`notFound()` en prod + rol `admin` en dev), `/login` → `/admin`, logout real (`signOut`), sin `err.message` crudos, `[id]/page.tsx` con `await params` dentro de `<Suspense>` + validación UUID + membresía activa.
+- ✅ **0.3 Accesibilidad P0:** `lang="es-CL"`, skip link, `font-family` (`Geist`), `:focus-visible` global con `outline`, landmarks semánticos (`<header>`, `<aside>`, `<footer>` fuera de `<main>`), `<h1>` único, `htmlFor`/`id` en todos los formularios, `<fieldset>`/`<legend>`, `<Link>` en lugar de `<a>` y `router.push`, contraste WCAG 2.2 AA, `aria-hidden="true"` en emojis.
+- ✅ **0.4 SEO básico y limpieza:** metadata real (`title.template`, `openGraph`, `metadataBase`), `robots: { index: false, follow: false }` en rutas privadas, `app/robots.ts`, `app/sitemap.ts`, botón *Iniciar sesión* en la landing, eliminación de los 5 SVG residuales de `public/`.
+- ⏸️ **0.5 Supabase versionado *(en pausa)*:** `supabase init` + `supabase db pull` para versionar esquema y políticas **RLS** en `supabase/migrations/`, generar `types/database.types.ts`, tipar `createClient<Database>()` y auditar las políticas RLS existentes. *Pendiente de recibir acceso directo al proyecto en Supabase (alternativa temporal: export de DDL + `pg_policies` desde SQL Editor).*
+- ✅ **0.6 CI mínimo, Vitest y `axe-core` local:** creado `.github/workflows/ci.yml` (`typecheck`, `lint`, `test`, `build`, `audit --audit-level=high`, con `concurrency` y caché de `pnpm`), configurado **Vitest 5** (`vitest.config.ts`, `tests/setup.ts`, `tests/unit/env.test.ts`) y **`axe-core` `4.14.1` directo** con helper propio (`vitest.a11y.config.ts`, `tests/a11y/axe.ts`, `tests/a11y/home.a11y.test.tsx`, script `pnpm test:a11y` con `color-contrast` desactivado en `jsdom`). Tests E2E (**Playwright** + contraste real) postergados para etapas posteriores para cuidar recursos de CI. *(Verificado: `pnpm install`, `typecheck`, `lint`, `test`, `test:a11y` y `audit` en verde.)*
+
+**Criterio de salida:** CI en verde, 0 vulnerabilidades altas/críticas en `pnpm audit`, 0 violaciones de `axe-core` local y (cuando haya acceso) RLS versionado en Git.
+
+---
+
+## Etapa 1 — MVP Web funcional con Supabase *(~4–6 semanas)*
+**Objetivo:** producto usable con usuarios piloto reales (personas mayores, profesionales y admin) bajo la arquitectura **Bulletproof React + Next.js App Router**, con plan básico/gratuito manual (sin pasarela todavía).
+
+- ⬜ **1.1 Arquitectura y Route Groups:** adoptar `app/(public)` y `app/(dashboard)` con `DashboardLayout` compartido (`components/layout/Sidebar.tsx`), `error.tsx`, `not-found.tsx` y `loading.tsx`.
+- ⬜ **1.2 Design tokens y UI accesible:** definir si se mantiene **Tailwind v4** o se pasa a **CSS Modules** (uno solo), unificar paleta de marca y crear `components/ui/` accesibles (idealmente con **React Aria**: `Button`, `Input`, `Select`, `Card`, `Badge`, `Alert`).
+- ⬜ **1.3 Auth y DAL centralizado (`features/auth`):** `requireUser()`, `requireRole()` (`server-only`), redirección post-login según rol (`admin`, `professional`, `senior`, `family`) y manejo limpio de múltiples instituciones.
+- ⬜ **1.4 Módulo Personas mayores (`features/seniors`):** migrar listado a Server Component con `<Suspense>`, búsqueda y paginación (sin traer PII innecesaria); migrar `/nuevo` a **Server Action** + validación **Zod**; completar ficha `/personas-mayores/[id]` y enlazarla desde el listado.
+- ⬜ **1.5 Consentimiento auditable (Ley 21.719):** flujo completo (`pending` / `granted` / `revoked`) con registro de quién, cuándo, método y versión del texto legal validado por gestión/trabajo social.
+- ⬜ **1.6 Emails con Resend + React Email:** configurar DNS (`SPF`, `DKIM`, `DMARC`), subdominio transaccional, conectar Resend como **SMTP personalizado de Supabase Auth**, plantillas accesibles en español (cero PII) y formulario de contacto protegido con Zod + rate limiting. *(Ver [estrategia-emails-resend.md](./estrategia-emails-resend.md)).*
+- ⬜ **1.7 Storage y planes base:** **Supabase Storage** (bucket privado con Signed URLs para documentos/PII) y, cuando haya multimedia público, **Cloudinary**; modelar plan `basic`/`premium` en BD con activación manual para el piloto.
+- ⬜ **1.8 Vistas piloto adicionales:** métricas reales en `/admin` (y activar el enlace de *Personas mayores*), listado básico de profesionales/actividades y perfil inicial de usuario.
+- ⬜ **1.9 Validación real y onboarding:** prueba de usabilidad con **3–5 personas mayores reales**; cuando calce el horario, sumar al colaborador usando PRs + `AGENTS.md` + `components/ui/`.
+
+**Criterio de salida:** piloto funcionando con usuarios reales, consentimiento auditable y feedback recogido.
+
+---
+
+## Etapa 2 — Backend dedicado (NestJS) + Pasarela de Pagos *(~4–6 semanas)*
+**Objetivo:** introducir la API propia como dueña de pagos, lógica de negocio crítica, auditoría PII y contratos compartidos para la futura app móvil.
+
+- ⬜ **2.1 Monorepo `pnpm`:** reorganizar a `pnpm-workspace.yaml` con `apps/web`, `apps/api` y `packages/shared` (esquemas **Zod** y tipos compartidos; opcional Turborepo).
+- ⬜ **2.2 API base en NestJS:** `apps/api` conectado a PostgreSQL (Supabase), validando **JWT/JWKS de Supabase Auth**, DTOs/validación Zod, documentación **OpenAPI/Swagger** y cierre gradual de PostgREST directo desde el cliente.
+- ⬜ **2.3 Auditoría PII y derechos ARCOP:** logs centralizados de acceso/modificación a datos sensibles, endpoints de exportación y borrado/anonimización segura, y endurecimiento de CSP con nonces en `proxy.ts`.
+- ⬜ **2.4 Pasarela de pagos #1 (patrón *Adapter*):** interfaz `PaymentProvider` (`createCheckout`, `createSubscription`, `handleWebhook`, `cancelSubscription`). Integrar **1 pasarela** (**Flow.cl** o **Mercado Pago**) para planes **Básico y Premium**, verificando soporte de débito/CuentaRUT recurrente.
+- ⬜ **2.5 Webhooks idempotentes y facturación:** actualizar planes **solo** desde webhooks verificados guardando `event_id`; opcional **Redis + BullMQ** para colas/reintentos; `EmailModule` (Resend) para comprobantes y avisos de cobro.
+
+**Criterio de salida:** ciclo completo de suscripción (alta, cobro, renovación, fallo, cancelación) probado en sandbox y producción.
+
+---
+
+## Etapa 3 — Progreso, Actividades y Dinámicas/Juegos *(~4–6 semanas)*
+**Objetivo:** entregar el valor diferencial de bienestar cerebral y participación continua.
+
+- ⬜ **3.1 Objetivos y progreso (`features/activities`):** modelo de objetivos personales, seguimiento y evolución de la persona mayor, visible para profesionales y familiares **solo** según consentimiento.
+- ⬜ **3.2 Dinámicas/juegos sencillos (`features/games`):** 2 a 3 dinámicas en React (memoria, trivia, asociación de palabras, secuencias) con puntajes y progreso guardados vía REST en NestJS (sin Unity/Godot).
+- ⬜ **3.3 Newsletter / comunicaciones:** subdominio separado (`noticias.cbcactiva.cl`) en Resend con doble opt-in, baja en 1 clic (`RFC 8058`) y webhooks de `bounced`/`complained`.
+- ⬜ **3.4 Segunda pasarela de pago:** sumar la pasarela complementaria (Flow ↔ Mercado Pago) reutilizando el mismo *Adapter* `PaymentProvider`.
+
+**Criterio de salida:** usuarios activos completando actividades/juegos y profesionales consultando avances reales.
+
+---
+
+## Etapa 4 — App Móvil con React Native (Expo) *(~6–8 semanas)*
+**Objetivo:** lanzar iOS y Android partiendo desde cero pero ya integrados full-stack a NestJS y reutilizando `packages/shared`.
+
+- ⬜ **4.1 Setup en monorepo:** agregar `apps/mobile` (**Expo**) reutilizando clientes API, esquemas Zod, tipos y Supabase Auth.
+- ⬜ **4.2 Alcance v1 (foco persona mayor):** actividades, recordatorios (notificaciones push con Expo Notifications), las 2–3 dinámicas sencillas y perfil. *(El panel admin se mantiene solo en web).*
+- ⬜ **4.3 Accesibilidad móvil:** soporte real de tamaño de fuente del sistema (*Dynamic Type*), *TalkBack* / *VoiceOver* y áreas táctiles grandes (`≥ 48dp`).
+- ⬜ **4.4 Publicación y pagos en tiendas:** evaluar suscripción gestionada por web vs. compras in-app (**RevenueCat**, por políticas de Apple/Google para contenido digital); publicar en TestFlight (iOS) y prueba cerrada (Google Play).
+
+**Criterio de salida:** app instalada y probada por usuarios piloto en iOS y Android, lista para publicación en tiendas.
+
+---
+
+## Etapa 5 — Escala, Tiempo Real y Madurez *(Ongoing — solo con tracción real)*
+- ⬜ **5.1 Dinámicas grupales en vivo:** WebSockets (NestJS Gateway + Redis Pub/Sub) si el producto pide trivia/bingo guiado en tiempo real.
+- ⬜ **5.2 Landing/marketing separada (Astro):** separar `cbcactiva.cl` (**Astro**) de `app.cbcactiva.cl` (**Next.js**) si el blog/SEO crece mucho.
+- ⬜ **5.3 Multi-institución avanzada:** selector de institución activa, reportes por centro y planes B2B.
+- ⬜ **5.4 Observabilidad y cumplimiento:** Sentry, OpenTelemetry, backups probados y evaluar residencia de datos en **Santiago de Chile** (GCP `southamerica-west1` / AWS) si instituciones de salud lo exigen.
+- ⬜ **5.5 Nativo (solo si hay 2 equipos móviles):** evaluar módulos nativos puntuales o migración a Kotlin/Swift únicamente si el presupuesto y el caso de uso lo justifican.
+
+---
+
+## Registro de Cambios y Ajustes
+
+| Fecha | Cambio | Motivo |
+| :--- | :--- | :--- |
+| 2026-12-18 | Creación inicial del roadmap con Etapa 0 (`0.1`–`0.4` completados). | Consolidar las decisiones de arquitectura (Propuesta A) y llevar seguimiento bloque a bloque. |
+| 2026-12-18 | Ejecución de primeras fases en solitario (lead dev). | Descalce temporal de horarios con el colaborador; se sumará en Etapa 1 con guardrails activos. |
+| 2026-12-18 | Bloque `0.5` (Supabase) marcado en pausa (`⏸️`). | Aún no hay acceso directo al proyecto en Supabase (solo llave pública en `.env.local`); no bloquea `0.6` ni el inicio de Etapa 1. |
+| 2026-12-18 | Bloque `0.6`: tests E2E (Playwright) postergados; se implementa CI liviano + Vitest 5 + `axe-core` local (`pnpm test:a11y`). | Reducir consumo de minutos/recursos en CI; el contraste real en navegador se auditará más adelante con Playwright/DevTools. |
+| 2026-12-18 | Bloque `0.6`: usar `axe-core` `4.14.1` directo en vez de `vitest-axe`. | `vitest-axe` quedó en `0.1.0` (desactualizado frente a Vitest 5 / TS 6); `axe-core` directo evita un wrapper sin mantenimiento usando el mismo motor oficial. |

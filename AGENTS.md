@@ -41,4 +41,6 @@ Seguir la guía completa en `docs/guides/arquitectura-frontend.md` (adopción gr
 - Gestor de paquetes: **`pnpm`** (`Node 24.24.0`, definido en `.nvmrc`, `.node-version` y `package.json`). No usar `npm` ni `yarn`.
 - **No** cambiar versiones globales de herramientas/Node ni ejecutar `pnpm install` sin consultar primero al usuario.
 - **No** eliminar archivos/vistas existentes del MVP sin confirmación; priorizar endurecer y refactorizar sobre lo existente.
+- **Roadmap vivo:** mantener actualizado `docs/proposals/roadmap-etapas.md` al completar un bloque/etapa o cuando se acuerden ajustes de alcance o arquitectura en el chat (registrando el motivo en su tabla de cambios).
+- **Commits:** sugerir mensajes con **Conventional Commits en español** (ej. `feat(admin): ...`, `fix(a11y): ...`, `chore(ci): ...`) al cerrar cada bloque.
 - Verificación antes de cerrar cambios: `pnpm typecheck`, `pnpm lint`, `pnpm build` y `pnpm audit`.

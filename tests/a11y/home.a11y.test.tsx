@@ -1,0 +1,11 @@
+import { render } from "@testing-library/react";
+import { describe, it } from "vitest";
+import Home from "@/app/page";
+import { expectNoA11yViolations } from "./axe";
+
+describe("Home (/) — accesibilidad", () => {
+  it("no tiene violaciones de axe-core (estructura, ARIA, landmarks)", async () => {
+    const { container } = render(<Home />);
+    await expectNoA11yViolations(container);
+  });
+});
