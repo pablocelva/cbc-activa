@@ -19,12 +19,12 @@ async function SidebarSessionFooter() {
 
   return (
     <>
-      <p className="text-xs text-slate-300">Sesión iniciada como</p>
-      <p className="mt-1 break-all text-sm">{user.email}</p>
+      <p className="text-xs text-brand-soft">Sesión iniciada como</p>
+      <p className="mt-1 break-all text-sm text-white">{user.email}</p>
       <form action={signOut} className="mt-4">
         <button
           type="submit"
-          className="min-h-10 text-sm text-slate-200 underline hover:text-white"
+          className="min-h-10 text-sm text-brand-soft underline hover:text-white"
         >
           Cerrar sesión
         </button>
@@ -39,13 +39,13 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-slate-50 md:flex">
-      <Suspense fallback={<div className="w-full bg-slate-900 md:w-64 md:shrink-0" />}>
+    <div className="min-h-screen bg-surface md:flex">
+      <Suspense fallback={<div className="w-full bg-sidebar md:w-64 md:shrink-0" />}>
         <Sidebar
           footer={
             <Suspense
               fallback={
-                <p className="text-xs text-slate-300">Cargando sesión...</p>
+                <p className="text-xs text-brand-soft">Cargando sesión...</p>
               }
             >
               <SidebarSessionFooter />

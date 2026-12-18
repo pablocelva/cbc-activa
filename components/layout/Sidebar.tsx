@@ -43,19 +43,19 @@ export function Sidebar({ footer }: { footer?: React.ReactNode }) {
   }
 
   return (
-    <aside className="w-full bg-slate-900 p-6 text-white md:min-h-screen md:w-64 md:shrink-0">
+    <aside className="w-full bg-sidebar p-6 text-white md:min-h-screen md:w-64 md:shrink-0">
       <div className="mb-8">
         <Link href="/admin" className="block text-2xl font-bold text-white">
           CBC Activa
         </Link>
-        <p className="mt-1 text-sm text-slate-300">
+        <p className="mt-1 text-sm text-brand-soft">
           Bienestar · Autonomía · Participación
         </p>
       </div>
 
       <p
         id="nav-admin-heading"
-        className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-300"
+        className="mb-3 text-xs font-semibold uppercase tracking-wider text-brand-soft"
       >
         Administración
       </p>
@@ -71,8 +71,8 @@ export function Sidebar({ footer }: { footer?: React.ReactNode }) {
                   aria-current={active ? "page" : undefined}
                   className={
                     active
-                      ? "block rounded-lg bg-slate-700 px-4 py-3 text-sm font-medium text-white"
-                      : "block rounded-lg px-4 py-3 text-sm text-slate-200 hover:bg-slate-800"
+                      ? "block rounded-lg bg-sidebar-active px-4 py-3 text-sm font-medium text-white"
+                      : "block rounded-lg px-4 py-3 text-sm text-brand-soft hover:bg-sidebar-hover hover:text-white"
                   }
                 >
                   <span aria-hidden="true">{item.symbol}</span> {item.label}
@@ -84,7 +84,7 @@ export function Sidebar({ footer }: { footer?: React.ReactNode }) {
       </nav>
 
       {footer && (
-        <div className="mt-10 border-t border-slate-700 pt-5">{footer}</div>
+        <div className="mt-10 border-t border-sidebar-border pt-5">{footer}</div>
       )}
     </aside>
   );

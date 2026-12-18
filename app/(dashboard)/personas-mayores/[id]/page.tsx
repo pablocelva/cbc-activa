@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
+import { Card } from "@/components/ui/Card";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -48,58 +49,56 @@ async function ContenidoFichaPersonaMayor({
   if (!memberships || memberships.length === 0) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="max-w-md rounded-2xl bg-white p-8 text-center shadow-sm">
-          <h1 className="text-2xl font-bold text-gray-900">
-            Acceso no autorizado
-          </h1>
-          <p className="mt-3 text-gray-600">
+        <Card className="max-w-md p-8 text-center">
+          <h1 className="text-2xl font-bold text-ink">Acceso no autorizado</h1>
+          <p className="mt-3 text-ink-muted">
             Tu cuenta no tiene permisos para consultar esta ficha.
           </p>
           <Link
             href="/personas-mayores"
-            className="mt-6 inline-block font-semibold text-teal-700 hover:underline"
+            className="mt-6 inline-block font-semibold text-brand underline hover:text-brand-hover"
           >
             Volver a Personas mayores
           </Link>
-        </div>
+        </Card>
       </div>
     );
   }
 
   return (
     <div className="mx-auto max-w-5xl">
-        <Link
-          href="/personas-mayores"
-          className="text-sm font-medium text-teal-700 hover:underline"
-        >
-          ← Volver a Personas mayores
-        </Link>
+      <Link
+        href="/personas-mayores"
+        className="text-sm font-medium text-brand hover:underline"
+      >
+        <span aria-hidden="true">←</span> Volver a Personas mayores
+      </Link>
 
-        <header className="mt-8 mb-8">
-          <p className="text-sm font-semibold uppercase tracking-wide text-teal-700">
-            CBC Activa · Ficha individual
-          </p>
+      <header className="mt-8 mb-8">
+        <p className="text-sm font-semibold uppercase tracking-wide text-brand">
+          CBC Activa · Ficha individual
+        </p>
 
-          <h1 className="mt-2 text-3xl font-bold text-gray-900">
-            Ficha de persona mayor
-          </h1>
+        <h1 className="mt-2 text-3xl font-bold text-ink">
+          Ficha de persona mayor
+        </h1>
 
-          <p className="mt-3 text-gray-600">
-            Información personal, preferencias y acompañamiento para un
-            envejecimiento activo.
-          </p>
-        </header>
+        <p className="mt-3 text-ink-muted">
+          Información personal, preferencias y acompañamiento para un
+          envejecimiento activo.
+        </p>
+      </header>
 
-        <section className="rounded-xl border border-gray-200 bg-white p-6">
-          <h2 className="text-xl font-semibold text-gray-900">
-            Información de la persona mayor
-          </h2>
+      <Card>
+        <h2 className="text-xl font-semibold text-ink">
+          Información de la persona mayor
+        </h2>
 
-          <p className="mt-4 text-gray-600">
-            En el siguiente paso conectaremos esta ficha con los datos
-            registrados en Supabase.
-          </p>
-        </section>
+        <p className="mt-4 text-ink-muted">
+          En el siguiente paso conectaremos esta ficha con los datos registrados
+          en Supabase.
+        </p>
+      </Card>
     </div>
   );
 }
@@ -113,9 +112,7 @@ export default function FichaPersonaMayorPage({
     <Suspense
       fallback={
         <div className="p-4">
-          <p className="text-gray-600">
-            Cargando ficha de persona mayor...
-          </p>
+          <p className="text-ink-muted">Cargando ficha de persona mayor...</p>
         </div>
       }
     >

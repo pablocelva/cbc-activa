@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Alert } from "@/components/ui/Alert";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Input } from "@/components/ui/Input";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -38,88 +42,59 @@ export default function LoginPage() {
     <main
       id="contenido-principal"
       tabIndex={-1}
-      className="flex min-h-screen items-center justify-center bg-gray-50 p-6"
+      className="flex min-h-screen items-center justify-center bg-surface p-6"
     >
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-sm">
+      <Card className="w-full max-w-md p-8">
         <div className="mb-8 text-center">
-          <p className="text-3xl font-bold text-gray-900">CBC Activa</p>
-          <p className="mt-2 text-gray-600">
+          <p className="text-3xl font-bold text-brand">CBC Activa</p>
+          <p className="mt-2 text-ink-muted">
             Bienestar · Autonomía · Participación
           </p>
         </div>
 
-        <h1 className="mb-2 text-xl font-semibold text-gray-900">
-          Iniciar sesión
-        </h1>
+        <h1 className="mb-2 text-xl font-semibold text-ink">Iniciar sesión</h1>
 
-        <p className="mb-6 text-sm text-gray-600">
+        <p className="mb-6 text-sm text-ink-muted">
           Ingresa con tu cuenta para acceder a la plataforma.
         </p>
 
         <form onSubmit={handleLogin} className="space-y-5">
-          <div>
-            <label
-              htmlFor="login-email"
-              className="mb-2 block text-sm font-medium text-gray-800"
-            >
-              Correo electrónico <span aria-hidden="true">*</span>
-            </label>
-            <input
-              id="login-email"
-              name="email"
-              type="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              required
-              autoComplete="email"
-              autoCapitalize="none"
-              autoCorrect="off"
-              spellCheck={false}
-              enterKeyHint="next"
-              className="min-h-12 w-full rounded-lg border border-gray-500 p-3 text-base text-gray-900"
-              placeholder="nombre@correo.cl"
-            />
-          </div>
+          <Input
+            id="login-email"
+            name="email"
+            type="email"
+            label="Correo electrónico"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            required
+            autoComplete="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="next"
+            placeholder="nombre@correo.cl"
+          />
 
-          <div>
-            <label
-              htmlFor="login-password"
-              className="mb-2 block text-sm font-medium text-gray-800"
-            >
-              Contraseña <span aria-hidden="true">*</span>
-            </label>
-            <input
-              id="login-password"
-              name="password"
-              type="password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              required
-              autoComplete="current-password"
-              enterKeyHint="done"
-              className="min-h-12 w-full rounded-lg border border-gray-500 p-3 text-base text-gray-900"
-              placeholder="Tu contraseña"
-            />
-          </div>
+          <Input
+            id="login-password"
+            name="password"
+            type="password"
+            label="Contraseña"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            required
+            autoComplete="current-password"
+            enterKeyHint="done"
+            placeholder="Tu contraseña"
+          />
 
-          {error && (
-            <p
-              role="alert"
-              className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800"
-            >
-              {error}
-            </p>
-          )}
+          {error && <Alert variant="danger">{error}</Alert>}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="min-h-12 w-full rounded-lg bg-blue-700 p-3 text-base font-semibold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
-          >
+          <Button type="submit" disabled={loading} fullWidth>
             {loading ? "Ingresando..." : "Ingresar"}
-          </button>
+          </Button>
         </form>
-      </div>
+      </Card>
     </main>
   );
 }

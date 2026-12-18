@@ -1,7 +1,7 @@
 # Roadmap y Plan Maestro por Etapas — CBC Activa
 
 > **Última actualización:** 18 de diciembre de 2026  
-> **Estado actual:** Etapa 1 en curso (`1.1` completado; Etapa 0 en 5/6 con `0.5` en pausa por acceso a Supabase)  
+> **Estado actual:** Etapa 1 en curso (`1.1` y `1.2` completados; Etapa 0 en 5/6 con `0.5` en pausa por acceso a Supabase)  
 > **Stack objetivo (Propuesta A):** Next.js 16 + NestJS + TypeScript + Zod + PostgreSQL (Supabase) + React Native (Expo) + Resend + Supabase Storage (privado) / Cloudinary (público opcional)  
 > **Modo de trabajo:** 1 lead dev ejecutando las primeras fases en solitario; incorporación progresiva del colaborador en Etapa 1 (con PRs, CI y componentes base accesibles).  
 > **Mantenimiento:** este documento es vivo; actualizar los estados (`⬜` / `🔄` / `✅`) al completar cada bloque y registrar cualquier ajuste de alcance o arquitectura en la tabla de la sección final.
@@ -13,7 +13,7 @@
 | Etapa | Enfoque principal | Estimación* | Estado |
 | :--- | :--- | :---: | :---: |
 | **Etapa 0** | Base sólida, seguridad, a11y, SEO y CI | ~1–2 semanas | 🔄 **En curso (5/6; 0.5 en pausa)** |
-| **Etapa 1** | MVP Web funcional con Supabase | ~4–6 semanas | 🔄 **En curso (1/9)** |
+| **Etapa 1** | MVP Web funcional con Supabase | ~4–6 semanas | 🔄 **En curso (2/9)** |
 | **Etapa 2** | Backend dedicado (NestJS) + Pasarela de pagos | ~4–6 semanas | ⬜ Pendiente |
 | **Etapa 3** | Progreso, actividades y dinámicas/juegos | ~4–6 semanas | ⬜ Pendiente |
 | **Etapa 4** | App móvil con React Native (Expo) | ~6–8 semanas | ⬜ Pendiente |
@@ -41,7 +41,7 @@
 **Objetivo:** producto usable con usuarios piloto reales (personas mayores, profesionales y admin) bajo la arquitectura **Bulletproof React + Next.js App Router**, con plan básico/gratuito manual (sin pasarela todavía).
 
 - ✅ **1.1 Arquitectura y Route Groups:** adoptados `app/(public)` y `app/(dashboard)` con `DashboardLayout` compartido (`components/layout/Sidebar.tsx`, `DashboardFooter.tsx`), `app/error.tsx`, `app/not-found.tsx` y `app/loading.tsx`; enlace directo a *Personas mayores* en `/admin`; actualizado `typecheck` a `next typegen && tsc --noEmit` para CI limpio.
-- ⬜ **1.2 Design tokens y UI accesible:** **mantener Tailwind v4** (decisión confirmada), unificar paleta de marca y crear `components/ui/` accesibles (idealmente con **React Aria**: `Button`, `Input`, `Select`, `Card`, `Badge`, `Alert`).
+- ✅ **1.2 Design tokens y UI accesible:** **Tailwind v4 + HTML5 semántico nativo** (0 dependencias nuevas). Unificada la paleta de marca en `app/globals.css` (`@theme`: verde bosque + neutros cálidos + estados semánticos con contraste WCAG AA/AAA) y creados primitivos en `components/ui/` (`Button`, `FormField`, `Input`, `Select`, `Textarea`, `Card`, `Alert`, `Badge`) adoptados en todas las vistas y layout. *(Ver criterio de `react-aria-components` más abajo.)*
 - ⬜ **1.3 Auth y DAL centralizado (`features/auth`):** `requireUser()`, `requireRole()` (`server-only`), redirección post-login según rol (`admin`, `professional`, `senior`, `family`) y manejo limpio de múltiples instituciones.
 - ⬜ **1.4 Módulo Personas mayores (`features/seniors`):** migrar listado a Server Component con `<Suspense>`, búsqueda y paginación (sin traer PII innecesaria); migrar `/nuevo` a **Server Action** + validación **Zod**; completar ficha `/personas-mayores/[id]` y enlazarla desde el listado.
 - ⬜ **1.5 Consentimiento auditable (Ley 21.719):** flujo completo (`pending` / `granted` / `revoked`) con registro de quién, cuándo, método y versión del texto legal validado por gestión/trabajo social.
@@ -100,6 +100,18 @@
 
 ---
 
+## Decisiones Técnicas Clave
+
+### Componentes UI: HTML5 semántico nativo vs. `react-aria-components`
+Para el sistema de diseño en `components/ui/` se adopta **HTML5 semántico nativo + Tailwind v4** (0 KB de JS extra) para controles simples, dejando `react-aria-components` como opción **bajo demanda** únicamente si aparecen widgets complejos en etapas futuras:
+
+| Tipo de componente | HTML5 nativo + Tailwind | `react-aria-components` |
+| :--- | :---: | :---: |
+| **Simples:** `Button`, `Input`, `Textarea`, `Select` nativo, `Card`, `Badge`, `Alert`, `Link` | **Gana** (0 KB extra, más simple, el navegador ya lo resuelve). | Innecesario. |
+| **Complejos** (que HTML5 no trae): `DatePicker` de agenda, `ComboBox` con búsqueda, `Dropdown Menu`, `Tabs`, `Tooltip`, tablas ordenables | Mucho código manual y edge cases en VoiceOver/TalkBack. | **Gana** (ahorra semanas y evita bugs sutiles de teclado/foco). |
+
+---
+
 ## Registro de Cambios y Ajustes
 
 | Fecha | Cambio | Motivo |
@@ -111,3 +123,4 @@
 | 2026-12-18 | Bloque `0.6`: usar `axe-core` `4.14.1` directo en vez de `vitest-axe`. | `vitest-axe` quedó en `0.1.0` (desactualizado frente a Vitest 5 / TS 6); `axe-core` directo evita un wrapper sin mantenimiento usando el mismo motor oficial. |
 | 2026-12-18 | Script `typecheck` actualizado a `next typegen && tsc --noEmit`. | En CI `.next/types` no existe antes del build y `tsc` fallaba con `Cannot find name 'LayoutProps'`. |
 | 2026-12-18 | Confirmado **Tailwind v4** como solución de estilos (descartado migrar a CSS Modules). | Ya está configurado y usado en todo el MVP; evita retrabajo siendo 1 lead dev. |
+| 2026-12-18 | Bloque `1.2`: usar **HTML5 semántico nativo + Tailwind v4** en `components/ui/` y evaluar `react-aria-components` solo bajo demanda. | Para controles simples HTML5 nativo es más liviano y directo (0 dependencias extra); `react-aria-components` se reserva para widgets complejos (`DatePicker`, `ComboBox`, `Tabs`, etc.). |

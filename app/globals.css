@@ -1,24 +1,53 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Marca (verde bosque cálido — alto contraste WCAG AA/AAA) */
+  --color-brand: #335242;
+  --color-brand-hover: #274033;
+  --color-brand-strong: #233a2e;
+  --color-brand-soft: #e8f0e8;
+  --color-brand-border: #c5d6c7;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Navegación lateral (dashboard) */
+  --color-sidebar: #1e2e26;
+  --color-sidebar-hover: #2a3f34;
+  --color-sidebar-active: #335242;
+  --color-sidebar-border: #385144;
+
+  /* Superficies y texto (neutros cálidos) */
+  --color-surface: #faf8f3;
+  --color-surface-card: #ffffff;
+  --color-surface-muted: #f3f0e8;
+  --color-border: #ddd7ca;
+  --color-border-strong: #646b67;
+  --color-ink: #1f2b25;
+  --color-ink-muted: #4a5951;
+
+  /* Estados semánticos */
+  --color-success-bg: #ecfdf5;
+  --color-success-border: #a7f3d0;
+  --color-success-ink: #065f46;
+
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+  --color-warning-ink: #78350f;
+
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-danger-ink: #991b1b;
+
+  /* Tipografía */
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
 }
 
 :where(a:any-link, button, input, select, textarea, [tabindex="-1"]):focus-visible {
-  outline: 3px solid #0f766e;
+  outline: 3px solid var(--color-brand);
   outline-offset: 2px;
 }

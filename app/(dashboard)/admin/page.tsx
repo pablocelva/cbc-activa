@@ -4,6 +4,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
+import { Alert } from "@/components/ui/Alert";
+import { Badge } from "@/components/ui/Badge";
+import { Card } from "@/components/ui/Card";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -18,7 +21,6 @@ const sections = [
     title: "Personas mayores",
     description: "Perfiles, preferencias y participación.",
     href: "/personas-mayores",
-    status: "DISPONIBLE",
   },
   {
     id: "profesionales",
@@ -70,21 +72,19 @@ export default async function AdminPage() {
   if (!membership) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="max-w-md rounded-2xl bg-white p-8 text-center shadow-sm">
-          <h1 className="text-2xl font-bold text-gray-900">
-            Acceso no autorizado
-          </h1>
-          <p className="mt-3 text-gray-600">
+        <Card className="max-w-md p-8 text-center">
+          <h1 className="text-2xl font-bold text-ink">Acceso no autorizado</h1>
+          <p className="mt-3 text-ink-muted">
             Tu cuenta no tiene permisos de administrador para acceder a esta
             sección.
           </p>
           <Link
             href="/"
-            className="mt-6 inline-block font-semibold text-blue-700 hover:underline"
+            className="mt-6 inline-block font-semibold text-brand underline hover:text-brand-hover"
           >
             Volver al inicio
           </Link>
-        </div>
+        </Card>
       </div>
     );
   }
@@ -98,31 +98,28 @@ export default async function AdminPage() {
   return (
     <>
       <header id="resumen" className="mb-8">
-        <p className="text-sm font-medium text-emerald-800">
+        <p className="text-sm font-semibold text-brand">
           Panel de administración
         </p>
-        <h1 className="mt-2 text-3xl font-bold text-slate-900">
+        <h1 className="mt-2 text-3xl font-bold text-ink">
           Bienvenido a CBC Activa
         </h1>
-        <p className="mt-2 text-slate-700">
+        <p className="mt-2 text-ink-muted">
           {institution?.name ?? "Centro de Bienestar Cerebral"}
         </p>
       </header>
 
-      <div className="mb-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
-        <p className="font-semibold text-emerald-900">
-          Tu espacio de gestión institucional
-        </p>
-        <p className="mt-1 text-sm text-emerald-900">
-          Desde aquí podrás organizar el trabajo del equipo y acompañar los
-          procesos de bienestar, autonomía y participación de las personas
-          mayores.
-        </p>
-      </div>
+      <Alert
+        variant="info"
+        title="Tu espacio de gestión institucional"
+        className="mb-8 p-5"
+      >
+        Desde aquí podrás organizar el trabajo del equipo y acompañar los
+        procesos de bienestar, autonomía y participación de las personas
+        mayores.
+      </Alert>
 
-      <h2 className="mb-4 text-lg font-bold text-slate-900">
-        Resumen institucional
-      </h2>
+      <h2 className="mb-4 text-lg font-bold text-ink">Resumen institucional</h2>
 
       <div className="mb-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
@@ -131,18 +128,15 @@ export default async function AdminPage() {
           "Familias vinculadas",
           "Objetivos activos",
         ].map((item) => (
-          <div
-            key={item}
-            className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
-          >
-            <p className="text-sm text-slate-600">{item}</p>
-            <p className="mt-3 text-2xl font-bold text-slate-700">—</p>
-            <p className="mt-1 text-xs text-slate-600">Pendiente de conectar</p>
-          </div>
+          <Card key={item} className="rounded-xl p-5">
+            <p className="text-sm text-ink-muted">{item}</p>
+            <p className="mt-3 text-2xl font-bold text-ink">—</p>
+            <p className="mt-1 text-xs text-ink-muted">Pendiente de conectar</p>
+          </Card>
         ))}
       </div>
 
-      <h2 className="mb-4 text-lg font-bold text-slate-900">
+      <h2 className="mb-4 text-lg font-bold text-ink">
         Gestión de la institución
       </h2>
 
@@ -151,25 +145,25 @@ export default async function AdminPage() {
           <article
             key={section.id}
             id={section.id}
-            className="scroll-mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+            className="scroll-mt-6 rounded-xl border border-border bg-surface-card p-5 shadow-sm"
           >
             <span className="text-3xl" aria-hidden="true">
               {section.symbol}
             </span>
-            <h3 className="mt-4 font-bold text-slate-900">{section.title}</h3>
-            <p className="mt-2 text-sm text-slate-600">{section.description}</p>
-            {section.href ? (
-              <Link
-                href={section.href}
-                className="mt-4 inline-block text-xs font-semibold text-emerald-800 underline hover:text-emerald-950"
-              >
-                Abrir módulo →
-              </Link>
-            ) : (
-              <p className="mt-4 text-xs font-semibold text-slate-600">
-                MÓDULO EN PREPARACIÓN
-              </p>
-            )}
+            <h3 className="mt-4 font-bold text-ink">{section.title}</h3>
+            <p className="mt-2 text-sm text-ink-muted">{section.description}</p>
+            <div className="mt-4">
+              {section.href ? (
+                <Link
+                  href={section.href}
+                  className="inline-block text-sm font-semibold text-brand underline hover:text-brand-hover"
+                >
+                  Abrir módulo <span aria-hidden="true">→</span>
+                </Link>
+              ) : (
+                <Badge variant="neutral">Módulo en preparación</Badge>
+              )}
+            </div>
           </article>
         ))}
       </div>
