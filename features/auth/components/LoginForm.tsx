@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { Alert } from "@/components/ui/Alert";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonStyles } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { siteConfig } from "@/lib/site-config";
 import { signIn } from "../actions";
 import type { LoginActionState } from "../types";
 
@@ -47,6 +49,26 @@ export function LoginForm() {
       <Button type="submit" disabled={isPending} fullWidth>
         {isPending ? "Ingresando..." : "Ingresar"}
       </Button>
+
+      <p className="text-center text-sm text-ink-muted">
+        ¿Aún no tienes cuenta?{" "}
+        <Link href="/registro" className="font-semibold text-brand underline">
+          Crear cuenta
+        </Link>
+      </p>
+
+      <div className="border-t border-border pt-4">
+        <Link
+          href="/mi-cbc"
+          className={buttonStyles({
+            variant: "secondary",
+            size: "md",
+            fullWidth: true,
+          })}
+        >
+          Explorar prototipo de {siteConfig.portalName} (datos ficticios)
+        </Link>
+      </div>
     </form>
   );
 }

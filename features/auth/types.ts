@@ -15,3 +15,9 @@ export type ActiveMembership = {
 export type LoginActionState = {
   error: string | null;
 };
+
+export type RegisterActionState = {
+  status: "idle" | "success" | "error";
+  error: string | null;
+  fieldErrors: Partial<Record<string, string>>;
+};

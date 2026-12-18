@@ -8,7 +8,14 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/personas-mayores", "/login", "/diagnostico"],
+        disallow: [
+          "/admin",
+          "/personas-mayores",
+          "/login",
+          "/registro",
+          "/mi-cbc",
+          "/diagnostico",
+        ],
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,

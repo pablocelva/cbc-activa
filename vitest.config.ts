@@ -28,6 +28,9 @@ export default defineConfig({
         "lib/supabase/**",
         "features/**/queries.ts",
         "features/**/actions.ts",
+        // Catálogos y fixtures estáticos de prototipo
+        "**/mock-data.ts",
+        "features/games/catalog.ts",
       ],
       thresholds: {
         lines: 70,
