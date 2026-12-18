@@ -124,6 +124,18 @@
 | **Tipografía de texto** | `Atkinson Hyperlegible` *(alternativa: `Open Sans`)* | `app/layout.tsx` | 🧪 En prueba visual |
 | **Presupuesto de mantención** | En recálculo por el equipo *(antes: \$200.000 CLP/año)* | Define cuándo activar NestJS + tiendas | ⏳ En recálculo |
 
+### Estrategia de Testing, TDD y Coverage *(estándar 2027)*
+Se usa **Vitest 5** + **`@vitest/coverage-v8`** (`pnpm test:coverage`, ejecutado también en CI) con enfoque pragmático: medir cobertura **solo** donde existe lógica real (`lib/**/*.ts` y `features/**/*.ts`, excluyendo `types.ts`, `lib/supabase/**`, `queries.ts`, `actions.ts`, UI estática y `layout.tsx`).
+
+| Qué se construye | ¿Usar TDD? | Por qué |
+| :--- | :---: | :--- |
+| **Páginas estáticas** (*Quiénes somos*, *Metodología*, *Legado Activo*, legales) | ❌ No | Es contenido y layout; basta con `typecheck`, `lint` y `axe-core` local. |
+| **Validaciones Zod** (formularios de `/contacto`, `seniors`, `auth`) | ✅ Sí | Son contratos claros; escribir el test primero atrapa *edge cases*. |
+| **Lógica de juegos y puntos** (*Memorias de nuestra costa*: pares, victoria, 5+5 pts, idempotencia) | ✅ Sí | Lógica pura y determinista, ideal para TDD. |
+| **Roles, consentimiento, pagos y webhooks** (1B y Etapa 2) | ✅ Sí | Alto impacto de seguridad y negocio. |
+
+- **Umbrales de coverage:** **≥ 70%** (`lines`, `functions`, `branches`, `statements`) en Etapa 1; subir a **≥ 85%** en `billing` (pagos) y puntos al entrar en Etapa 2 (NestJS).
+
 ### Componentes UI: HTML5 semántico nativo vs. `react-aria-components`
 Para el sistema de diseño en `components/ui/` se adopta **HTML5 semántico nativo + Tailwind v4** (0 KB de JS extra) para controles simples, dejando `react-aria-components` como opción **bajo demanda** únicamente si aparecen widgets complejos en etapas futuras:
 
@@ -148,3 +160,4 @@ Para el sistema de diseño en `components/ui/` se adopta **HTML5 semántico nati
 | 2026-12-18 | Bloque `1.2`: usar **HTML5 semántico nativo + Tailwind v4** en `components/ui/` y evaluar `react-aria-components` solo bajo demanda. | Para controles simples HTML5 nativo es más liviano y directo (0 dependencias extra); `react-aria-components` se reserva para widgets complejos (`DatePicker`, `ComboBox`, `Tabs`, etc.). |
 | 2026-12-18 | Incorporados requisitos previos de publicación en tiendas (2027) en Etapas 1, 2, 3 (`3.5`) y 4. | Evitar retrabajo y bloqueos al lanzar la app móvil: páginas legales + `/eliminar-cuenta` web, endpoint de borrado in-app, `provider` listo para RevenueCat, trámite D-U-N-S previo, `expo-secure-store`, Sentry, Maestro y SDKs 2027. |
 | 2026-12-18 | Hosting fijado en **solo Netlify** (nunca Vercel); Etapa 1 dividida en **1A** (Prototipo navegable + PWA con datos ficticios) y **1B** (Supabase real); incluido *Legado Activo* para reunión de fondos. | Contraste de `manual-web.txt`, `primeras-10-tareas.txt` y `prompt maestro.txt` (ver `contraste-documentos-producto.md`): permite avanzar sin bloqueo de Supabase, validar con usuarios y presentar a empresa con costo \$0 en tiers gratuitos. |
+| 2026-12-18 | Integrado **`@vitest/coverage-v8`** (`pnpm test:coverage`, umbral ≥ 70% sobre lógica pura) y política de **TDD pragmático** en CI y `AGENTS.md`. | Proteger validaciones Zod, roles, juegos y puntos desde los siguientes bloques sin frenar páginas estáticas de contenido. |

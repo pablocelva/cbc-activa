@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   createSeniorSchema,
+  extractSeniorFormValues,
   mapZodFieldErrors,
 } from "@/features/seniors/schemas";
 
@@ -78,5 +79,16 @@ describe("createSeniorSchema", () => {
     expect(errors.first_name).toBeDefined();
     expect(errors.last_name).toBeDefined();
     expect(errors.birth_date).toBeDefined();
+  });
+
+  it("extrae valores string desde FormData con fallback vacío", () => {
+    const fd = new FormData();
+    fd.set("first_name", "Elena");
+    fd.set("last_name", "Rojas");
+    const values = extractSeniorFormValues(fd);
+    expect(values.first_name).toBe("Elena");
+    expect(values.last_name).toBe("Rojas");
+    expect(values.preferred_name).toBe("");
+    expect(values.interests).toBe("");
   });
 });

@@ -14,5 +14,27 @@ export default defineConfig({
     setupFiles: ["./tests/setup.ts"],
     include: ["**/*.test.{ts,tsx}"],
     exclude: ["node_modules", ".next", "tests/a11y/**"],
+    coverage: {
+      provider: "v8",
+      reportsDirectory: "./coverage",
+      reporter: ["text", "html", "lcov"],
+      include: ["lib/**/*.ts", "features/**/*.ts"],
+      exclude: [
+        "**/*.d.ts",
+        "**/*.test.{ts,tsx}",
+        "**/types.ts",
+        "**/types/**",
+        // Wrappers delgados de SDK / IO (se cubren con integración/E2E)
+        "lib/supabase/**",
+        "features/**/queries.ts",
+        "features/**/actions.ts",
+      ],
+      thresholds: {
+        lines: 70,
+        functions: 70,
+        branches: 70,
+        statements: 70,
+      },
+    },
   },
 });

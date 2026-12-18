@@ -45,4 +45,8 @@ Seguir la guía completa en `docs/guides/arquitectura-frontend.md` (adopción gr
 - **No** eliminar archivos/vistas existentes del MVP sin confirmación; priorizar endurecer y refactorizar sobre lo existente.
 - **Roadmap vivo:** mantener actualizado `docs/proposals/roadmap-etapas.md` al completar un bloque/etapa o cuando se acuerden ajustes de alcance o arquitectura en el chat (registrando el motivo en su tabla de cambios).
 - **Commits:** sugerir mensajes con **Conventional Commits en español** (ej. `feat(admin): ...`, `fix(a11y): ...`, `chore(ci): ...`) al cerrar cada bloque.
-- Verificación antes de cerrar cambios: `pnpm typecheck`, `pnpm lint`, `pnpm build` y `pnpm audit`.
+- **Testing, TDD y Coverage:** usar **Vitest 5** con `@vitest/coverage-v8` (`pnpm test:coverage`).
+  - Aplicar **TDD ligero** (test primero → implementación) en **lógica de negocio**: esquemas Zod, motores de juegos y puntos, reglas de roles/permisos, consentimiento, pagos/webhooks y helpers puros (`lib/`).
+  - **No** exigir TDD ni coverage en páginas estáticas de contenido, `layout.tsx`, `types.ts`, `lib/supabase/**` ni adaptadores delgados de `queries.ts`/`actions.ts` (se cubren con `typecheck`, `lint`, `axe-core` local y futuras pruebas de integración/E2E).
+  - Mantener umbrales mínimos de coverage en **≥ 70%** (statements, branches, functions, lines) durante Etapa 1 *(subir a ≥ 85% en `billing` y puntos en Etapa 2)*.
+- **Verificación antes de cerrar cambios:** `pnpm typecheck`, `pnpm lint`, `pnpm test:coverage`, `pnpm build` y `pnpm audit`.
