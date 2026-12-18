@@ -1,116 +1,98 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { Alert } from "@/components/ui/Alert";
-import { Badge, type BadgeVariant } from "@/components/ui/Badge";
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { buttonStyles } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { createClient } from "@/lib/supabase/client";
+import { UnauthorizedState } from "@/features/auth/components/UnauthorizedState";
+import { requireRole } from "@/features/auth/queries";
+import { SeniorList } from "@/features/seniors/components/SeniorList";
+import { SeniorSearchForm } from "@/features/seniors/components/SeniorSearchForm";
+import { SeniorStats } from "@/features/seniors/components/SeniorStats";
+import { getSeniorsCounts, getSeniorsList } from "@/features/seniors/queries";
 
-type PersonaMayor = {
-  id: string;
-  first_name: string;
-  last_name: string;
-  preferred_name: string | null;
-  birth_date: string;
-  profile_status: string;
-  consent_status: string;
-};
+type SearchParams = Promise<{ q?: string | string[]; page?: string | string[] }>;
 
-const PROFILE_STATUS_MAP: Record<
-  string,
-  { label: string; variant: BadgeVariant }
-> = {
-  preliminary: { label: "Preliminar", variant: "neutral" },
-  pending_activation: { label: "Pendiente de activación", variant: "warning" },
-  active: { label: "Activo", variant: "success" },
-};
+function readSingleParam(value: string | string[] | undefined): string {
+  return typeof value === "string" ? value : "";
+}
 
-const CONSENT_STATUS_MAP: Record<
-  string,
-  { label: string; variant: BadgeVariant }
-> = {
-  pending: { label: "Pendiente", variant: "warning" },
-  granted: { label: "Otorgado", variant: "success" },
-};
+async function SeniorsPageContent({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
+  await connection();
 
-export default function PersonasMayoresPage() {
-  const [personas, setPersonas] = useState<PersonaMayor[]>([]);
-  const [cargando, setCargando] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { membership } = await requireRole(["admin", "professional"]);
 
-  useEffect(() => {
-    let activo = true;
+  if (!membership) {
+    return (
+      <UnauthorizedState
+        message="No se pudo identificar una institución autorizada para consultar los perfiles."
+        backHref="/admin"
+        backLabel="Volver al panel"
+      />
+    );
+  }
 
-    async function cargarPersonas() {
-      setCargando(true);
-      setError(null);
+  const resolvedParams = await searchParams;
+  const query = readSingleParam(resolvedParams.q).trim();
+  const parsedPage = Number.parseInt(readSingleParam(resolvedParams.page), 10);
+  const page = Number.isFinite(parsedPage) && parsedPage >= 1 ? parsedPage : 1;
 
-      const supabase = createClient();
+  const [{ counts }, list] = await Promise.all([
+    getSeniorsCounts(membership.institutionId),
+    getSeniorsList({ institutionId: membership.institutionId, query, page }),
+  ]);
 
-      const { data: usuario, error: errorUsuario } =
-        await supabase.auth.getUser();
+  const canCreate = membership.role === "admin";
 
-      if (errorUsuario || !usuario.user) {
-        if (activo) {
-          setError("Debes iniciar sesión para consultar los perfiles.");
-          setCargando(false);
-        }
-        return;
-      }
+  return (
+    <>
+      <SeniorStats counts={counts} />
 
-      const { data: membresias, error: errorMembresias } = await supabase
-        .from("institution_memberships")
-        .select("institution_id")
-        .eq("user_id", usuario.user.id)
-        .eq("membership_status", "active")
-        .in("role", ["admin", "professional"]);
+      <Card>
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <h2 className="text-xl font-semibold text-ink">
+              Registro de personas mayores
+            </h2>
+            <p className="mt-1 text-sm text-ink-muted">
+              {canCreate
+                ? "Crea un perfil para iniciar el acompañamiento o consulta una ficha existente."
+                : "Consulta las fichas de las personas mayores de tu institución."}
+            </p>
+          </div>
 
-      if (errorMembresias || !membresias || membresias.length !== 1) {
-        if (activo) {
-          setError("No se pudo identificar una institución autorizada.");
-          setCargando(false);
-        }
-        return;
-      }
+          {canCreate && (
+            <Link
+              href="/personas-mayores/nuevo"
+              className={buttonStyles({ variant: "primary", size: "lg" })}
+            >
+              + Registrar persona mayor
+            </Link>
+          )}
+        </div>
 
-      const { data, error: errorConsulta } = await supabase
-        .from("senior_profiles")
-        .select(
-          "id, first_name, last_name, preferred_name, birth_date, profile_status, consent_status"
-        )
-        .eq("institution_id", membresias[0].institution_id)
-        .order("created_at", { ascending: false });
+        <SeniorSearchForm initialQuery={query} />
 
-      if (!activo) return;
+        <SeniorList
+          items={list.items}
+          error={list.error}
+          query={query}
+          page={list.page}
+          totalPages={list.totalPages}
+        />
+      </Card>
+    </>
+  );
+}
 
-      if (errorConsulta) {
-        setError("No se pudieron cargar los perfiles.");
-      } else {
-        setPersonas(data ?? []);
-      }
-
-      setCargando(false);
-    }
-
-    cargarPersonas();
-
-    return () => {
-      activo = false;
-    };
-  }, []);
-
-  const pendientesCount = personas.filter(
-    (persona) =>
-      persona.profile_status === "preliminary" ||
-      persona.profile_status === "pending_activation"
-  ).length;
-
-  const activosCount = personas.filter(
-    (persona) => persona.profile_status === "active"
-  ).length;
-
+export default function PersonasMayoresPage({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
   return (
     <div className="mx-auto max-w-6xl">
       <header className="mb-8">
@@ -133,109 +115,17 @@ export default function PersonasMayoresPage() {
         </p>
       </header>
 
-      <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Card className="rounded-xl p-5">
-          <p className="text-sm text-ink-muted">Perfiles registrados</p>
-          <p className="mt-2 text-3xl font-bold text-ink">
-            {cargando ? "Cargando..." : error ? "—" : personas.length}
-          </p>
-          <p className="mt-2 text-sm text-ink-muted">
-            Total de personas mayores
-          </p>
-        </Card>
-
-        <Card className="rounded-xl p-5">
-          <p className="text-sm text-ink-muted">Pendientes de activación</p>
-          <p className="mt-2 text-3xl font-bold text-ink">
-            {cargando ? "..." : error ? "—" : pendientesCount}
-          </p>
-          <p className="mt-2 text-sm text-ink-muted">Perfiles en proceso</p>
-        </Card>
-
-        <Card className="rounded-xl p-5">
-          <p className="text-sm text-ink-muted">Perfiles activos</p>
-          <p className="mt-2 text-3xl font-bold text-ink">
-            {cargando ? "..." : error ? "—" : activosCount}
-          </p>
-          <p className="mt-2 text-sm text-ink-muted">Personas participantes</p>
-        </Card>
-      </div>
-
-      <Card>
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
-            <h2 className="text-xl font-semibold text-ink">
-              Registro de personas mayores
-            </h2>
-            <p className="mt-1 text-sm text-ink-muted">
-              Crea un perfil para iniciar el acompañamiento.
-            </p>
-          </div>
-
-          <Link
-            href="/personas-mayores/nuevo"
-            className={buttonStyles({ variant: "primary", size: "lg" })}
-          >
-            + Registrar persona mayor
-          </Link>
-        </div>
-
-        <div className="mt-8">
-          {cargando ? (
+      <Suspense
+        fallback={
+          <Card>
             <p className="py-8 text-center text-ink-muted">
               Cargando perfiles...
             </p>
-          ) : error ? (
-            <Alert variant="danger" className="text-center">
-              {error}
-            </Alert>
-          ) : personas.length === 0 ? (
-            <p className="py-8 text-center text-ink-muted">
-              Todavía no hay personas mayores registradas.
-            </p>
-          ) : (
-            <ul className="list-none space-y-3">
-              {personas.map((persona) => {
-                const profileStatus = PROFILE_STATUS_MAP[
-                  persona.profile_status
-                ] ?? { label: "Inactivo", variant: "neutral" as const };
-                const consentStatus = CONSENT_STATUS_MAP[
-                  persona.consent_status
-                ] ?? { label: "Revocado", variant: "danger" as const };
-
-                return (
-                  <li
-                    key={persona.id}
-                    className="rounded-xl border border-border bg-surface p-4"
-                  >
-                    <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-                      <div>
-                        <h3 className="text-base font-semibold text-ink">
-                          {persona.first_name} {persona.last_name}
-                        </h3>
-                        {persona.preferred_name && (
-                          <p className="mt-1 text-sm text-ink-muted">
-                            Nombre preferido: {persona.preferred_name}
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="flex flex-wrap gap-2">
-                        <Badge variant={profileStatus.variant}>
-                          Estado: {profileStatus.label}
-                        </Badge>
-                        <Badge variant={consentStatus.variant}>
-                          Consentimiento: {consentStatus.label}
-                        </Badge>
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </div>
-      </Card>
+          </Card>
+        }
+      >
+        <SeniorsPageContent searchParams={searchParams} />
+      </Suspense>
     </div>
   );
 }

@@ -3,9 +3,11 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { Card } from "@/components/ui/Card";
+import { Alert } from "@/components/ui/Alert";
 import { UnauthorizedState } from "@/features/auth/components/UnauthorizedState";
 import { requireRole } from "@/features/auth/queries";
+import { SeniorDetailCard } from "@/features/seniors/components/SeniorDetailCard";
+import { getSeniorById } from "@/features/seniors/queries";
 
 export const metadata: Metadata = {
   title: "Ficha de persona mayor",
@@ -40,6 +42,31 @@ async function ContenidoFichaPersonaMayor({
     );
   }
 
+  const { senior, error } = await getSeniorById({
+    institutionId: membership.institutionId,
+    id,
+  });
+
+  if (error) {
+    return (
+      <Alert variant="danger">
+        No se pudo cargar la ficha en este momento. Inténtalo nuevamente.
+      </Alert>
+    );
+  }
+
+  if (!senior) {
+    notFound();
+  }
+
+  return <SeniorDetailCard senior={senior} />;
+}
+
+export default function FichaPersonaMayorPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   return (
     <div className="mx-auto max-w-5xl">
       <Link
@@ -64,34 +91,15 @@ async function ContenidoFichaPersonaMayor({
         </p>
       </header>
 
-      <Card>
-        <h2 className="text-xl font-semibold text-ink">
-          Información de la persona mayor
-        </h2>
-
-        <p className="mt-4 text-ink-muted">
-          En el siguiente paso conectaremos esta ficha con los datos registrados
-          en Supabase.
-        </p>
-      </Card>
+      <Suspense
+        fallback={
+          <div className="p-4">
+            <p className="text-ink-muted">Cargando ficha de persona mayor...</p>
+          </div>
+        }
+      >
+        <ContenidoFichaPersonaMayor params={params} />
+      </Suspense>
     </div>
-  );
-}
-
-export default function FichaPersonaMayorPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  return (
-    <Suspense
-      fallback={
-        <div className="p-4">
-          <p className="text-ink-muted">Cargando ficha de persona mayor...</p>
-        </div>
-      }
-    >
-      <ContenidoFichaPersonaMayor params={params} />
-    </Suspense>
   );
 }

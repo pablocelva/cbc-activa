@@ -1,7 +1,7 @@
 # Roadmap y Plan Maestro por Etapas — CBC Activa
 
 > **Última actualización:** 18 de diciembre de 2026  
-> **Estado actual:** Etapa 1 en curso (`1.1`–`1.3` completados; Etapa 0 en 5/6 con `0.5` en pausa por acceso a Supabase)  
+> **Estado actual:** Etapa 1 en curso (`1.1`–`1.4` completados; Etapa 0 en 5/6 con `0.5` en pausa por acceso a Supabase)  
 > **Stack objetivo (Propuesta A):** Next.js 16 + NestJS + TypeScript + Zod + PostgreSQL (Supabase) + React Native (Expo) + Resend + Supabase Storage (privado) / Cloudinary (público opcional)  
 > **Modo de trabajo:** 1 lead dev ejecutando las primeras fases en solitario; incorporación progresiva del colaborador en Etapa 1 (con PRs, CI y componentes base accesibles).  
 > **Mantenimiento:** este documento es vivo; actualizar los estados (`⬜` / `🔄` / `✅`) al completar cada bloque y registrar cualquier ajuste de alcance o arquitectura en la tabla de la sección final.
@@ -13,7 +13,7 @@
 | Etapa | Enfoque principal | Estimación* | Estado |
 | :--- | :--- | :---: | :---: |
 | **Etapa 0** | Base sólida, seguridad, a11y, SEO y CI | ~1–2 semanas | 🔄 **En curso (5/6; 0.5 en pausa)** |
-| **Etapa 1** | MVP Web funcional con Supabase | ~4–6 semanas | 🔄 **En curso (3/9)** |
+| **Etapa 1** | MVP Web funcional con Supabase | ~4–6 semanas | 🔄 **En curso (4/9)** |
 | **Etapa 2** | Backend dedicado (NestJS) + Pasarela de pagos | ~4–6 semanas | ⬜ Pendiente |
 | **Etapa 3** | Progreso, actividades y dinámicas/juegos | ~4–6 semanas | ⬜ Pendiente |
 | **Etapa 4** | App móvil con React Native (Expo) | ~6–8 semanas | ⬜ Pendiente |
@@ -43,7 +43,7 @@
 - ✅ **1.1 Arquitectura y Route Groups:** adoptados `app/(public)` y `app/(dashboard)` con `DashboardLayout` compartido (`components/layout/Sidebar.tsx`, `DashboardFooter.tsx`), `app/error.tsx`, `app/not-found.tsx` y `app/loading.tsx`; enlace directo a *Personas mayores* en `/admin`; actualizado `typecheck` a `next typegen && tsc --noEmit` para CI limpio.
 - ✅ **1.2 Design tokens y UI accesible:** **Tailwind v4 + HTML5 semántico nativo** (0 dependencias nuevas). Unificada la paleta de marca en `app/globals.css` (`@theme`: verde bosque + neutros cálidos + estados semánticos con contraste WCAG AA/AAA) y creados primitivos en `components/ui/` (`Button`, `FormField`, `Input`, `Select`, `Textarea`, `Card`, `Alert`, `Badge`) adoptados en todas las vistas y layout. *(Ver criterio de `react-aria-components` más abajo.)*
 - ✅ **1.3 Auth y DAL centralizado (`features/auth`):** creados `types.ts`, `roles.ts` (`getHomeRouteForRole`, `resolvePrimaryMembership`, `hasRole`), `queries.ts` (`server-only`: `getCurrentUser`, `requireUser`, `getActiveMemberships` con join a `institutions`, `requireRole`), `actions.ts` (`signIn` con redirección según rol y `signOut` movido desde `app/actions/auth.ts`), y componentes (`LoginForm`, `SignOutButton`, `UnauthorizedState`). Actualizados `login`, `(dashboard)/layout`, `admin`, `personas-mayores/[id]` y `diagnostico`. Agregados tests unitarios en `tests/unit/auth-roles.test.ts`. *(Validación de `signIn` pasará a Zod en `1.4`.)*
-- ⬜ **1.4 Módulo Personas mayores (`features/seniors`):** migrar listado a Server Component con `<Suspense>`, búsqueda y paginación (sin traer PII innecesaria); migrar `/nuevo` a **Server Action** + validación **Zod**; completar ficha `/personas-mayores/[id]` y enlazarla desde el listado.
+- ✅ **1.4 Módulo Personas mayores (`features/seniors`):** agregado `zod@^4.6.7` (actualizado también `features/auth/schemas.ts` para `signIn`); creados `types.ts`, `constants.ts`, `schemas.ts` (`createSeniorSchema`), `queries.ts` (`server-only`: `getSeniorsList` sin `birth_date`, `getSeniorsCounts` en paralelo con `head: true`, `getSeniorById` filtrado por `institution_id`, `insertSeniorProfile`) y componentes (`SeniorStats`, `SeniorSearchForm`, `SeniorList`, `SeniorForm`, `SeniorDetailCard`). Migrados `/personas-mayores` (Server Component con `<Suspense>`, búsqueda, paginación y botón crear solo para `admin`), `/nuevo` (Server Action `createSeniorAction` + Zod + `UnauthorizedState` para no-admin) y `/[id]` (ficha real conectada a Supabase). Tests unitarios en `tests/unit/seniors-schemas.test.ts`. *(Verificado: `pnpm install`, `typecheck`, `lint`, `11/11` unit tests, `test:a11y`, `build` y `audit` en verde.)*
 - ⬜ **1.5 Consentimiento auditable (Ley 21.719):** flujo completo (`pending` / `granted` / `revoked`) con registro de quién, cuándo, método y versión del texto legal validado por gestión/trabajo social.
 - ⬜ **1.6 Emails con Resend + React Email:** configurar DNS (`SPF`, `DKIM`, `DMARC`), subdominio transaccional, conectar Resend como **SMTP personalizado de Supabase Auth**, plantillas accesibles en español (cero PII) y formulario de contacto protegido con Zod + rate limiting. *(Ver [estrategia-emails-resend.md](./estrategia-emails-resend.md)).*
 - ⬜ **1.7 Storage y planes base:** **Supabase Storage** (bucket privado con Signed URLs para documentos/PII) y, cuando haya multimedia público, **Cloudinary**; modelar plan `basic`/`premium` en BD con activación manual para el piloto.

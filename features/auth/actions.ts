@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getActiveMemberships } from "./queries";
 import { getHomeRouteForRole, resolvePrimaryMembership } from "./roles";
+import { loginSchema } from "./schemas";
 import type { LoginActionState } from "./types";
 
 const INVALID_CREDENTIALS_MESSAGE =
@@ -13,20 +14,23 @@ export async function signIn(
   _previousState: LoginActionState,
   formData: FormData
 ): Promise<LoginActionState> {
-  const rawEmail = formData.get("email");
-  const rawPassword = formData.get("password");
+  const parsed = loginSchema.safeParse({
+    email: formData.get("email"),
+    password: formData.get("password"),
+  });
 
-  const email = typeof rawEmail === "string" ? rawEmail.trim() : "";
-  const password = typeof rawPassword === "string" ? rawPassword : "";
-
-  if (!email || !password || !email.includes("@")) {
-    return { error: "Ingresa un correo electrónico y contraseña válidos." };
+  if (!parsed.success) {
+    return {
+      error:
+        parsed.error.issues[0]?.message ??
+        "Ingresa un correo electrónico y contraseña válidos.",
+    };
   }
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password,
+    email: parsed.data.email,
+    password: parsed.data.password,
   });
 
   if (error || !data.user) {
