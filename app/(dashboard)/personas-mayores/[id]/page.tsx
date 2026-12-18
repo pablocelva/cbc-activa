@@ -8,6 +8,7 @@ import { UnauthorizedState } from "@/features/auth/components/UnauthorizedState"
 import { requireRole } from "@/features/auth/queries";
 import { SeniorDetailCard } from "@/features/seniors/components/SeniorDetailCard";
 import { getSeniorById } from "@/features/seniors/queries";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Ficha de persona mayor",
@@ -78,7 +79,7 @@ export default function FichaPersonaMayorPage({
 
       <header className="mt-8 mb-8">
         <p className="text-sm font-semibold uppercase tracking-wide text-brand">
-          CBC Activa · Ficha individual
+          {siteConfig.brandName} · Ficha individual
         </p>
 
         <h1 className="mt-2 text-3xl font-bold text-ink">

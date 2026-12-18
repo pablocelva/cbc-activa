@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { UnauthorizedState } from "@/features/auth/components/UnauthorizedState";
 import { requireRole } from "@/features/auth/queries";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Panel de administración",
@@ -72,10 +73,10 @@ export default async function AdminPage() {
           Panel de administración
         </p>
         <h1 className="mt-2 text-3xl font-bold text-ink">
-          Bienvenido a CBC Activa
+          Bienvenido a {siteConfig.portalName}
         </h1>
         <p className="mt-2 text-ink-muted">
-          {institution?.name ?? "Centro de Bienestar Cerebral"}
+          {institution?.name ?? siteConfig.fullName}
         </p>
       </header>
 

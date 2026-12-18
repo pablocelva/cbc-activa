@@ -9,6 +9,7 @@ import { SeniorList } from "@/features/seniors/components/SeniorList";
 import { SeniorSearchForm } from "@/features/seniors/components/SeniorSearchForm";
 import { SeniorStats } from "@/features/seniors/components/SeniorStats";
 import { getSeniorsCounts, getSeniorsList } from "@/features/seniors/queries";
+import { siteConfig } from "@/lib/site-config";
 
 type SearchParams = Promise<{ q?: string | string[]; page?: string | string[] }>;
 
@@ -104,7 +105,7 @@ export default function PersonasMayoresPage({
         </Link>
 
         <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-brand">
-          CBC Activa · Administración
+          {siteConfig.brandName} · Administración
         </p>
 
         <h1 className="text-3xl font-bold text-ink">Personas mayores</h1>

@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Alert } from "@/components/ui/Alert";
 import { Card } from "@/components/ui/Card";
 import { requireRole } from "@/features/auth/queries";
+import { siteConfig } from "@/lib/site-config";
 
 export const instant = false;
 
@@ -35,7 +36,7 @@ export default async function DiagnosticoPage() {
     >
       <Card className="mx-auto max-w-xl p-8">
         <h1 className="mb-6 text-2xl font-bold text-ink">
-          Diagnóstico CBC Activa
+          Diagnóstico {siteConfig.brandName}
         </h1>
 
         <section className="mb-5 rounded-xl bg-surface-muted p-4">

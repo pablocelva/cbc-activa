@@ -1,27 +1,40 @@
 @import "tailwindcss";
 
 @theme {
-  /* Marca (verde bosque cálido — alto contraste WCAG AA/AAA) */
-  --color-brand: #335242;
-  --color-brand-hover: #274033;
-  --color-brand-strong: #233a2e;
-  --color-brand-soft: #e8f0e8;
-  --color-brand-border: #c5d6c7;
+  /* Marca institucional CBC — Verde petróleo (#126E73, ~5.8:1 sobre arena/blanco) */
+  --color-brand: #126e73;
+  --color-brand-hover: #0d5559;
+  --color-brand-strong: #0b4548;
+  --color-brand-soft: #e6f2f3;
+  --color-brand-border: #b3d7d9;
+
+  /* Colores de programa (manual-web.txt) + variantes -ink oscurecidas para WCAG 2.2 AA (>= 4.5:1) */
+  --color-personas: #16858b;
+  --color-personas-ink: #0f6267;
+  --color-personas-soft: #e7f4f5;
+
+  --color-comunidad: #4389b0;
+  --color-comunidad-ink: #245b7a;
+  --color-comunidad-soft: #eaf3f8;
+
+  --color-empresas: #b68b36;
+  --color-empresas-ink: #745416;
+  --color-empresas-soft: #f8f2e4;
 
   /* Navegación lateral (dashboard) */
-  --color-sidebar: #1e2e26;
-  --color-sidebar-hover: #2a3f34;
-  --color-sidebar-active: #335242;
-  --color-sidebar-border: #385144;
+  --color-sidebar: #162e32;
+  --color-sidebar-hover: #1f3e44;
+  --color-sidebar-active: #126e73;
+  --color-sidebar-border: #2b5057;
 
-  /* Superficies y texto (neutros cálidos) */
-  --color-surface: #faf8f3;
+  /* Superficies y texto (Arena nortina #F4F1EB + Grafito #24363A) */
+  --color-surface: #f4f1eb;
   --color-surface-card: #ffffff;
-  --color-surface-muted: #f3f0e8;
-  --color-border: #ddd7ca;
-  --color-border-strong: #646b67;
-  --color-ink: #1f2b25;
-  --color-ink-muted: #4a5951;
+  --color-surface-muted: #eae5db;
+  --color-border: #d7d0c2;
+  --color-border-strong: #576366;
+  --color-ink: #24363a;
+  --color-ink-muted: #465a5f;
 
   /* Estados semánticos */
   --color-success-bg: #ecfdf5;
@@ -36,15 +49,37 @@
   --color-danger-border: #fecaca;
   --color-danger-ink: #991b1b;
 
-  /* Tipografía */
-  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* Tipografía oficial (Montserrat títulos + Atkinson Hyperlegible texto) */
+  --font-heading: var(--font-montserrat), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-atkinson), system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Tamaño de texto base 18px (112.5% de 16px) — respeta zoom del navegador */
+html {
+  font-size: 112.5%;
+}
+
+html[data-font-scale="sm"] {
+  font-size: 100%;
+}
+
+html[data-font-scale="lg"] {
+  font-size: 125%;
 }
 
 body {
   background: var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
 }
 
 :where(a:any-link, button, input, select, textarea, [tabindex="-1"]):focus-visible {

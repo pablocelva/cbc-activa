@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { siteConfig } from "@/lib/site-config";
+import { FontSizeControl } from "./FontSizeControl";
 
 type NavItem = {
   href: string;
@@ -45,12 +47,13 @@ export function Sidebar({ footer }: { footer?: React.ReactNode }) {
   return (
     <aside className="w-full bg-sidebar p-6 text-white md:min-h-screen md:w-64 md:shrink-0">
       <div className="mb-8">
-        <Link href="/admin" className="block text-2xl font-bold text-white">
-          CBC Activa
+        <Link href="/admin" className="block font-heading text-2xl font-bold text-white">
+          {siteConfig.portalName}
         </Link>
-        <p className="mt-1 text-sm text-brand-soft">
-          Bienestar · Autonomía · Participación
-        </p>
+        <p className="mt-1 text-sm text-brand-soft">{siteConfig.fullName}</p>
+        <div className="mt-4">
+          <FontSizeControl tone="dark" />
+        </div>
       </div>
 
       <p

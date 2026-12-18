@@ -1,34 +1,47 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Atkinson_Hyperlegible, Montserrat } from "next/font/google";
+import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
+  weight: ["600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const atkinson = Atkinson_Hyperlegible({
+  variable: "--font-atkinson",
   subsets: ["latin"],
+  weight: ["400", "700"],
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://127.0.0.1:3000";
 
+export const viewport: Viewport = {
+  themeColor: "#126E73",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "CBC Activa — Centro de Bienestar Cerebral",
-    template: "%s | CBC Activa",
+    default: `${siteConfig.brandName} — ${siteConfig.fullName}`,
+    template: `%s | ${siteConfig.brandName}`,
   },
-  description:
-    "CBC Activa conecta a personas mayores, familias y profesionales para acompañar un envejecimiento activo, significativo y participativo.",
+  description: siteConfig.seoDescription,
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: siteConfig.brandName,
+  },
+  icons: {
+    apple: "/icons/apple-touch-icon.png",
+  },
   openGraph: {
     type: "website",
     locale: "es_CL",
-    siteName: "CBC Activa",
-    title: "CBC Activa — Centro de Bienestar Cerebral",
-    description:
-      "CBC Activa conecta a personas mayores, familias y profesionales para acompañar un envejecimiento activo, significativo y participativo.",
+    siteName: `${siteConfig.brandName} — ${siteConfig.fullName}`,
+    title: `${siteConfig.brandName} — ${siteConfig.fullName}`,
+    description: siteConfig.seoDescription,
   },
 };
 
@@ -36,9 +49,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es-CL"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${montserrat.variable} ${atkinson.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-full flex-col">
         <a
           href="#contenido-principal"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-sidebar focus:px-4 focus:py-3 focus:text-base focus:font-semibold focus:text-white"

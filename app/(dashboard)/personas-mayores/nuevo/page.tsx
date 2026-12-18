@@ -7,6 +7,7 @@ import { UnauthorizedState } from "@/features/auth/components/UnauthorizedState"
 import { requireRole } from "@/features/auth/queries";
 import { SeniorForm } from "@/features/seniors/components/SeniorForm";
 import { createSeniorAction } from "./actions";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Registrar persona mayor",
@@ -43,7 +44,7 @@ export default function NuevoPerfilPage() {
 
       <header className="mb-8">
         <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-brand">
-          CBC Activa · Registro
+          {siteConfig.brandName} · Registro
         </p>
         <h1 className="text-3xl font-bold text-ink">
           Registrar persona mayor
