@@ -79,6 +79,11 @@ export function PublicFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/preguntas-frecuentes" className="hover:text-brand hover:underline">
+                  Preguntas frecuentes
+                </Link>
+              </li>
+              <li>
                 <Link href="/eliminar-cuenta" className="hover:text-brand hover:underline">
                   Eliminar cuenta y datos
                 </Link>
