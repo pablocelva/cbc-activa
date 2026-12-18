@@ -47,11 +47,7 @@ async function ContenidoFichaPersonaMayor({
 
   if (!memberships || memberships.length === 0) {
     return (
-      <main
-        id="contenido-principal"
-        tabIndex={-1}
-        className="flex min-h-screen items-center justify-center bg-gray-50 p-6"
-      >
+      <div className="flex min-h-[60vh] items-center justify-center">
         <div className="max-w-md rounded-2xl bg-white p-8 text-center shadow-sm">
           <h1 className="text-2xl font-bold text-gray-900">
             Acceso no autorizado
@@ -66,17 +62,12 @@ async function ContenidoFichaPersonaMayor({
             Volver a Personas mayores
           </Link>
         </div>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main
-      id="contenido-principal"
-      tabIndex={-1}
-      className="min-h-screen bg-gray-50 p-6 md:p-10"
-    >
-      <div className="mx-auto max-w-5xl">
+    <div className="mx-auto max-w-5xl">
         <Link
           href="/personas-mayores"
           className="text-sm font-medium text-teal-700 hover:underline"
@@ -109,8 +100,7 @@ async function ContenidoFichaPersonaMayor({
             registrados en Supabase.
           </p>
         </section>
-      </div>
-    </main>
+    </div>
   );
 }
 
@@ -122,15 +112,11 @@ export default function FichaPersonaMayorPage({
   return (
     <Suspense
       fallback={
-        <main
-          id="contenido-principal"
-          tabIndex={-1}
-          className="min-h-screen bg-gray-50 p-10"
-        >
+        <div className="p-4">
           <p className="text-gray-600">
             Cargando ficha de persona mayor...
           </p>
-        </main>
+        </div>
       }
     >
       <ContenidoFichaPersonaMayor params={params} />

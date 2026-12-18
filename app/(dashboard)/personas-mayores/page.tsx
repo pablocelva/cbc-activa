@@ -102,14 +102,8 @@ export default function PersonasMayoresPage() {
   ).length;
 
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50">
-      <main
-        id="contenido-principal"
-        tabIndex={-1}
-        className="flex-1 p-6 md:p-10"
-      >
-        <div className="mx-auto max-w-6xl">
-          <header className="mb-8">
+    <div className="mx-auto max-w-6xl">
+      <header className="mb-8">
             <Link
               href="/admin"
               className="mb-5 inline-block text-sm font-medium text-teal-800 hover:underline"
@@ -229,13 +223,7 @@ export default function PersonasMayoresPage() {
                 </ul>
               )}
             </div>
-          </section>
-        </div>
-      </main>
-
-      <footer className="px-6 py-6 text-center text-xs text-gray-600">
-        CBC Activa · Centro de Bienestar Cerebral
-      </footer>
-    </div>
+        </section>
+      </div>
   );
 }

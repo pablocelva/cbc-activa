@@ -125,14 +125,8 @@ export default function NuevoPerfilPage() {
   const labelClass = "block text-sm font-medium text-gray-800";
 
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50">
-      <main
-        id="contenido-principal"
-        tabIndex={-1}
-        className="flex-1 px-4 py-8 md:px-8"
-      >
-        <div className="mx-auto max-w-3xl">
-          <Link
+    <div className="mx-auto max-w-3xl">
+      <Link
             href="/personas-mayores"
             className="mb-6 inline-block text-sm font-medium text-teal-800 hover:underline"
           >
@@ -401,11 +395,5 @@ export default function NuevoPerfilPage() {
             </div>
           </form>
         </div>
-      </main>
-
-      <footer className="px-4 py-6 text-center text-xs text-gray-600">
-        CBC Activa · Centro de Bienestar Cerebral
-      </footer>
-    </div>
   );
 }
