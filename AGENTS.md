@@ -39,6 +39,8 @@ Seguir la guía completa en `docs/guides/arquitectura-frontend.md` (adopción gr
 
 ### Flujo de trabajo y herramientas
 - Gestor de paquetes: **`pnpm`** (`Node 24.24.0`, definido en `.nvmrc`, `.node-version` y `package.json`). No usar `npm` ni `yarn`.
+- **Despliegue / Hosting:** usar **solo Netlify** (nunca Vercel ni sugerir/configurar Vercel).
+- **Configuración centralizada de producto:** mantener marca/textos globales en `lib/site-config.ts`, planes con flag `isPublished` en `lib/plans.ts` y catálogos de dimensiones en `lib/dimensions.ts` (evitar hardcodear o comentar JSX para ocultar features).
 - **No** cambiar versiones globales de herramientas/Node ni ejecutar `pnpm install` sin consultar primero al usuario.
 - **No** eliminar archivos/vistas existentes del MVP sin confirmación; priorizar endurecer y refactorizar sobre lo existente.
 - **Roadmap vivo:** mantener actualizado `docs/proposals/roadmap-etapas.md` al completar un bloque/etapa o cuando se acuerden ajustes de alcance o arquitectura en el chat (registrando el motivo en su tabla de cambios).

@@ -1,0 +1,44 @@
+CBC | Uso confidencial · Piloto 2027 · v0.9 para validación 1
+CBC / DIRECCIÓN TÉCNICA / 02
+Mi perfil de bienestar
+Seis dimensiones · 1 de 2
+Satisfacción personal: 0 = nada satisfecho/a; 10 = plenamente satisfecho/a. NR = prefiero no responder. No sumar ni
+interpretar como diagnóstico.
+Código CBC: __________________ Fecha: __________ Momento: ingreso / día 90
+01 Bienestar cerebral
+¿Cómo te sientes respecto de tu memoria, atención y oportunidades de aprender?
+Satisfacción (0–10 / NR): ____ Importancia: baja / media / alta / NR
+Fortalezas y apoyos que deseo (o ninguno)
+Prioridad acordada: sí / no / pendiente Acción: mantener / explorar / cambiar
+02 Salud mental
+¿Cómo te has sentido emocionalmente y qué te ayuda a estar bien?
+Satisfacción (0–10 / NR): ____ Importancia: baja / media / alta / NR
+Fortalezas y apoyos que deseo (o ninguno)
+Prioridad acordada: sí / no / pendiente Acción: mantener / explorar / cambiar
+03 Bienestar físico
+¿Cómo te sientes con tu movimiento, descanso y energía?
+Satisfacción (0–10 / NR): ____ Importancia: baja / media / alta / NR
+Fortalezas y apoyos que deseo (o ninguno)
+Prioridad acordada: sí / no / pendiente Acción: mantener / explorar / cambiar
+CBC | Uso confidencial · Piloto 2027 · v0.9 para validación 2
+CBC / DIRECCIÓN TÉCNICA / 02
+Mi perfil de bienestar
+Seis dimensiones · 2 de 2
+Satisfacción personal: 0 = nada satisfecho/a; 10 = plenamente satisfecho/a. NR = prefiero no responder. No sumar ni
+interpretar como diagnóstico.
+Código CBC: __________________ Fecha: __________ Momento: ingreso / día 90
+04 Actividades de la vida diaria
+¿Cómo te resulta realizar las actividades cotidianas que eliges?
+Satisfacción (0–10 / NR): ____ Importancia: baja / media / alta / NR
+Fortalezas y apoyos que deseo (o ninguno)
+Prioridad acordada: sí / no / pendiente Acción: mantener / explorar / cambiar
+05 Bienestar espiritual
+¿Qué te aporta sentido, paz o conexión, según tus propias creencias o valores?
+Satisfacción (0–10 / NR): ____ Importancia: baja / media / alta / NR
+Fortalezas y apoyos que deseo (o ninguno)
+Prioridad acordada: sí / no / pendiente Acción: mantener / explorar / cambiar
+06 Autonomía y proyecto vital
+¿Puedes tomar las decisiones que deseas y avanzar en tus propios proyectos?
+Satisfacción (0–10 / NR): ____ Importancia: baja / media / alta / NR
+Fortalezas y apoyos que deseo (o ninguno)
+Prioridad acordada: sí / no / pendiente Acción: mantener / explorar / cambiar

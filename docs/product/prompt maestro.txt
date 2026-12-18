@@ -1,0 +1,481 @@
+PROMPT MAESTRO DE DESARROLLO
+
+MiRuta CBC — MVP 1.0
+
+Centro de Bienestar Cerebral
+
+1. Rol y objetivo del desarrollo
+
+Actúa como arquitecto de software, desarrollador full stack y especialista en experiencia de usuario, accesibilidad digital, gerontecnología y seguridad de datos.
+
+Desarrolla una plataforma tecnológica de envejecimiento activo denominada MiRuta CBC, perteneciente al Centro de Bienestar Cerebral.
+
+La plataforma debe permitir que las personas mayores construyan, ejecuten y monitoreen su propio Plan Individual de Envejecimiento Activo, con acompañamiento profesional y participación de su red de apoyo cuando exista autorización.
+
+No desarrollar una aplicación exclusivamente asistencial ni una plataforma de entretenimiento. El producto debe promover autonomía, bienestar integral, participación y continuidad del proyecto vital.
+
+2. Alcance comercial
+
+Desarrollar inicialmente el modelo de atención directa a personas y familias (B2C).
+
+- Plan básico: $10.990 CLP mensuales.
+- Plan premium: $39.990 CLP mensuales.
+- Meta inicial de validación: 100 clientes.
+- Ciclo de intervención: 90 días.
+- Desarrollo inicial sin costo de programación, según acuerdo del equipo.
+- Presupuesto de referencia para mantención tecnológica: $200.000 CLP anuales.
+
+Excluir de esta versión las líneas institucionales y de servicios para empresas mineras.
+
+3. Arquitectura tecnológica
+
+Revisar y reutilizar el prototipo existente antes de desarrollar componentes nuevos.
+
+Stack tecnológico de referencia:
+
+- Frontend: Next.js y React.
+- Backend y base de datos: Supabase y PostgreSQL.
+- Autenticación: Supabase Auth.
+- Despliegue: Vercel o alternativa compatible.
+- Diseño web responsivo.
+- Arquitectura PWA para permitir instalación desde dispositivos compatibles.
+- API compartida y documentada para una futura aplicación móvil.
+- Repositorio de código con control de versiones.
+- Ambientes diferenciados de desarrollo y producción.
+
+Evitar dependencias de pago innecesarias. Informar previamente cualquier costo adicional.
+
+4. Identidad visual
+
+Conservar la identidad gráfica aprobada por el CBC.
+
+- Verde petróleo.
+- Beige cálido.
+- Blanco.
+- Verde suave como color complementario.
+- Tipografía de alta legibilidad.
+- Botones grandes.
+- Iconografía comprensible.
+- Lenguaje cercano, respetuoso y no infantilizante.
+- Navegación sencilla.
+- Contraste accesible.
+- Compatibilidad con lectores de pantalla.
+- Tamaño de texto ajustable.
+
+Utilizar WCAG 2.2 AA como referencia de accesibilidad.
+
+5. Página web pública
+
+Desarrollar las siguientes secciones:
+
+- Inicio.
+- Quiénes somos.
+- Qué es el bienestar cerebral.
+- Las seis dimensiones del CBC.
+- Plan Individual de Envejecimiento Activo.
+- Ludoteca cognitiva.
+- Planes y suscripciones.
+- Encuentros y actividades comunitarias.
+- Contacto.
+- Preguntas frecuentes.
+- Inicio de sesión.
+- Registro de nuevos usuarios.
+- Política de privacidad y términos de servicio.
+
+Incorporar llamados a la acción:
+
+- Comienza tu ruta.
+- Conoce tu bienestar.
+- Descubre nuestros planes.
+- Ingresa a MiRuta CBC.
+
+6. Perfiles de usuario
+
+Implementar cuatro roles:
+
+A. Persona mayor o participante
+
+- Cuenta individual.
+- Acceso a su información.
+- Caracterización inicial.
+- Perfil de bienestar.
+- Construcción de metas.
+- Plan de actividades.
+- Ludoteca digital.
+- Cuaderno personal.
+- Registro de avances.
+- Gestión de autorizaciones familiares.
+
+B. Profesional CBC
+
+- Visualización de participantes asignados.
+- Aplicación de instrumentos autorizados.
+- Caracterización multidimensional.
+- Construcción colaborativa del PIEA.
+- Asignación de actividades.
+- Registro de intervenciones.
+- Seguimiento de indicadores.
+- Revisión de alertas.
+- Derivaciones.
+- Generación de informes.
+
+C. Familiar o persona de apoyo
+
+- Acceso exclusivamente autorizado por el participante.
+- Visualización de información expresamente compartida.
+- Apoyo a actividades y metas.
+- Recepción de notificaciones autorizadas.
+- Sin acceso automático a antecedentes clínicos o personales sensibles.
+
+D. Administrador CBC
+
+- Gestión de usuarios y profesionales.
+- Gestión de planes y suscripciones.
+- Administración de instrumentos.
+- Catálogo de actividades.
+- Administración de juegos.
+- Gestión de permisos.
+- Auditoría.
+- Indicadores operacionales.
+
+7. Núcleo metodológico
+
+Toda la arquitectura debe responder al siguiente ciclo:
+
+Historia de vida → fortalezas → prioridades personales → metas consensuadas → intervención → evidencia de progreso → reformulación del proyecto vital.
+
+Principio rector:
+
+“Estandarizamos la calidad de la intervención, no la vida de las personas”.
+
+8. Primer módulo: Mi punto de partida
+
+Digitalizar el formulario CBC de caracterización inicial previamente diseñado.
+
+Debe permitir registrar:
+
+- Identificación personal.
+- Historia de vida.
+- Intereses.
+- Actividades significativas.
+- Fortalezas y capacidades.
+- Rutinas.
+- Red de apoyo.
+- Preferencias.
+- Necesidades identificadas.
+- Barreras para la participación.
+- Expectativas.
+- Prioridades personales.
+- Consentimiento informado.
+
+Permitir guardar borradores, continuar posteriormente y completar el formulario con acompañamiento profesional.
+
+Los campos sensibles deberán contar con permisos específicos.
+
+9. Segundo módulo: Mi perfil de bienestar
+
+Implementar las seis dimensiones oficiales, conservando su denominación y orden:
+
+1. Bienestar cerebral.
+2. Salud mental.
+3. Bienestar físico.
+4. Actividades de la vida diaria.
+5. Bienestar espiritual.
+6. Autonomía y proyecto vital.
+
+Cada dimensión deberá contar con:
+
+- Descripción comprensible.
+- Autopercepción de la persona.
+- Fortalezas.
+- Necesidades.
+- Instrumentos de evaluación aplicables.
+- Indicadores.
+- Prioridades.
+- Evolución longitudinal.
+
+No generar un puntaje global de bienestar ni diagnósticos automáticos.
+
+Los resultados de cada instrumento deben interpretarse de acuerdo con sus propias reglas y validación profesional.
+
+10. Tercer módulo: Plan Individual de Envejecimiento Activo
+
+Construir un motor de planificación individual para ciclos de 90 días.
+
+Cada plan deberá contener:
+
+- Identificación del participante.
+- Síntesis de caracterización inicial.
+- Dimensiones priorizadas.
+- Entre una y tres metas personales.
+- Línea base.
+- Resultado esperado.
+- Actividades acordadas.
+- Frecuencia.
+- Indicadores de seguimiento.
+- Responsable.
+- Evidencias de progreso.
+- Fecha de revisión.
+- Bienestar percibido.
+- Validación del participante.
+- Validación profesional cuando corresponda.
+
+Permitir modificar las metas conservando el historial.
+
+Incorporar seguimiento mediante escala de consecución de metas GAS cuando corresponda y exista validación profesional.
+
+Estados de las metas:
+
+- Pendiente.
+- En desarrollo.
+- Alcanzada.
+- Reformulada.
+- Suspendida.
+- Cerrada.
+
+11. Cuarto módulo: Mi proyecto de vida
+
+Digitalizar el cuaderno previamente diseñado por el CBC.
+
+Incluir espacios para:
+
+- Mi historia.
+- Mis recuerdos.
+- Mis fortalezas.
+- Lo que disfruto.
+- Lo que quiero aprender.
+- Las personas importantes para mí.
+- Mis proyectos.
+- Mis sueños.
+- Mis logros.
+- Mis reflexiones.
+
+Permitir guardar información privada que no se comparta automáticamente con familiares.
+
+12. Quinto módulo: Ludoteca cognitiva digital
+
+Desarrollar progresivamente los siete juegos definidos:
+
+1. Memorias de nuestra costa.
+2. Encuentra las diferencias.
+3. Historias desordenadas.
+4. Palabras del norte.
+5. Mi ruta por la ciudad.
+6. Conexiones.
+7. Solitario.
+
+Cada juego debe contar con:
+
+- Instrucciones accesibles.
+- Niveles de dificultad.
+- Registro de sesiones.
+- Tiempo de ejecución.
+- Nivel alcanzado.
+- Intentos.
+- Aciertos, cuando corresponda.
+- Finalización.
+- Percepción de dificultad.
+- Historial personal.
+
+Separar estrictamente los resultados de los juegos de los instrumentos clínicos o gerontológicos.
+
+El rendimiento en un juego no constituye un diagnóstico ni permite determinar por sí solo deterioro cognitivo.
+
+Incorporar catálogo de actividades físicas de la ludoteca y posibilidad de identificarlas mediante códigos QR.
+
+13. Sistema de puntos
+
+Crear un sistema configurable de reconocimiento de participación.
+
+Regla inicial:
+
+- 5 puntos por completar una partida.
+- 5 puntos adicionales por ganar.
+- 100 puntos como primer umbral de reconocimiento.
+
+Incorporar posteriormente puntos asociados a actividades y cumplimiento de metas, previa aprobación del CBC.
+
+Evitar duplicaciones de puntos por una misma sesión.
+
+Crear historial de movimientos, saldo y catálogo de canjes.
+
+Los puntos no deben utilizarse como indicador clínico ni condicionar el acceso a prestaciones esenciales.
+
+14. Sexto módulo: Mi progreso
+
+Crear un panel longitudinal que permita visualizar:
+
+- Metas personales.
+- Actividades realizadas.
+- Participación en la ludoteca.
+- Evolución por dimensión.
+- Bienestar percibido.
+- Logros significativos.
+- Próximas actividades.
+- Revisiones profesionales.
+
+Frecuencias de seguimiento:
+
+- Ludoteca: cada sesión.
+- Actividades: semanal.
+- Metas y autonomía: mensual.
+- Revisiones del ciclo: días 30, 60 y 90.
+
+Mostrar comparaciones respecto de la propia línea base, evitando rankings entre participantes.
+
+15. Instrumentos gerontológicos
+
+Crear un módulo de instrumentos configurable y versionado.
+
+Cada instrumento deberá registrar:
+
+- Nombre.
+- Versión.
+- Fuente.
+- Dimensión asociada.
+- Preguntas.
+- Opciones de respuesta.
+- Reglas de puntuación.
+- Condiciones de aplicación.
+- Fecha de aplicación.
+- Profesional evaluador.
+- Resultados.
+- Interpretación autorizada.
+- Historial.
+
+La incorporación de cada instrumento estará condicionada a la aprobación técnica del CBC, revisión de derechos de uso y validación de sus reglas de puntuación.
+
+Diferenciar instrumentos de autoaplicación de aquellos que requieren un profesional capacitado.
+
+16. Alertas y acompañamiento
+
+Implementar un motor de alertas basado en reglas configurables y validadas por el equipo técnico.
+
+Posibles eventos:
+
+- Seguimiento pendiente.
+- Dificultades reportadas.
+- Cambios relevantes respecto de la línea base.
+- Necesidad de revisión profesional.
+- Solicitud de acompañamiento.
+
+Las alertas deberán ser revisadas por profesionales y no constituir diagnósticos automáticos.
+
+La plataforma no deberá presentarse como un servicio de urgencias ni prometer monitoreo permanente.
+
+17. Servicios complementarios
+
+Preparar la arquitectura para integrar posteriormente:
+
+- CBC Consciente.
+- Cápsulas educativas.
+- Talleres para familias y cuidadores.
+- Encuentro Entre Aguas.
+- Atención domiciliaria de trabajo social.
+- CBC Conecta.
+- Solicitud de horas de evaluación neurológica preventiva.
+
+Considerar inicialmente cuatro cupos mensuales de evaluación neurológica, sujetos a disponibilidad efectiva del profesional.
+
+No desarrollar una plataforma propia de videomedicina en esta primera etapa.
+
+18. Suscripciones
+
+Implementar un sistema configurable de membresías.
+
+- Plan básico: $10.990 mensuales.
+- Plan premium: $39.990 mensuales.
+- Estado de suscripción.
+- Fecha de inicio.
+- Renovación.
+- Historial.
+- Cancelación.
+- Permisos por prestación.
+
+La matriz definitiva de prestaciones y límites de cada plan deberá ser aprobada por el CBC antes de activar cobros reales.
+
+Permitir inicialmente la activación administrativa de membresías para el piloto.
+
+19. Seguridad y protección de datos
+
+Implementar privacidad desde el diseño.
+
+- Consentimiento informado versionado.
+- Permisos por rol y por participante.
+- Autorizaciones familiares revocables.
+- Row Level Security en Supabase.
+- Cifrado en tránsito y almacenamiento protegido.
+- Autenticación segura.
+- Autenticación reforzada para profesionales y administradores.
+- Registro de auditoría.
+- Copias de seguridad.
+- Recuperación de cuentas.
+- Gestión de incidentes.
+- Exportación de información personal.
+- Procedimientos de rectificación y eliminación cuando corresponda.
+- Prohibición de exposición de datos sensibles en registros técnicos.
+
+Revisar el cumplimiento de la normativa chilena vigente de protección de datos personales, incluyendo la Ley 21.719 y, cuando corresponda por la naturaleza de las prestaciones, la Ley 20.584.
+
+No utilizar datos reales de participantes durante las primeras pruebas.
+
+20. Estructura mínima de base de datos
+
+Crear entidades relacionadas para:
+
+- Usuarios.
+- Roles.
+- Participantes.
+- Profesionales.
+- Redes de apoyo.
+- Autorizaciones.
+- Consentimientos.
+- Caracterizaciones.
+- Dimensiones.
+- Instrumentos.
+- Versiones de instrumentos.
+- Evaluaciones.
+- Planes individuales.
+- Metas.
+- Actividades.
+- Registros de intervención.
+- Indicadores.
+- Seguimientos.
+- Cuadernos personales.
+- Juegos.
+- Sesiones de juego.
+- Movimientos de puntos.
+- Canjes.
+- Suscripciones.
+- Alertas.
+- Derivaciones.
+- Auditorías.
+
+Conservar trazabilidad de cambios, fechas, responsables y versiones.
+
+21. Entregables iniciales
+
+Antes de comenzar el desarrollo completo, entregar:
+
+1. Arquitectura tecnológica.
+2. Diagrama de base de datos.
+3. Mapa de navegación.
+4. Matriz de roles y permisos.
+5. Prototipo visual navegable.
+6. Backlog de desarrollo.
+7. Cronograma.
+8. Estimación de costos operacionales.
+9. Criterios de aceptación.
+10. Repositorio y documentación técnica.
+
+22. Primera instrucción de ejecución
+
+Comenzar por el diseño funcional y visual de la plataforma web y Web App.
+
+Priorizar el registro de usuarios, consentimiento informado, caracterización inicial, perfil de las seis dimensiones y construcción del Plan Individual de Envejecimiento Activo.
+
+Desarrollar un flujo completo utilizando datos ficticios.
+
+Presentar el primer prototipo navegable al equipo fundador del CBC antes de incorporar las funcionalidades secundarias.
+
+No modificar las seis dimensiones, el modelo metodológico, los instrumentos aprobados ni la identidad visual sin autorización del equipo fundador.

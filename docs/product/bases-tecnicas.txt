@@ -1,0 +1,463 @@
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 01 / 20
+Bases y orientaciones técnicas
+CENTRO DE BIENESTAR CEREBRAL | CBC
+Modelo de acompañamiento socioeducativo para el envejecimiento activo
+Versión 0.1 · Borrador para validación de los fundadores · Antofagasta, noviembre de 2026
+PROPÓSITO INSTITUCIONAL
+Acompañar a las personas mayores en la construcción y continuidad de su proyecto de vida,
+fortaleciendo su capacidad de decidir, participar y acceder oportunamente a apoyos pertinentes.
+PRINCIPIO RECTOR
+La autonomía no se presume por la firma de un documento: se verifica en las decisiones que la
+persona puede tomar, modificar y rechazar durante todo el acompañamiento.
+ALCANCE
+Estas bases establecen el estándar mínimo de operación del piloto de verano 2027. No
+constituyen autorización sanitaria, protocolo diagnóstico ni instrumento clínico validado. Las reglas
+y metas internas propuestas requieren aprobación antes de su aplicación.
+Llegar a tiempo cambia el futuro.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 02 / 20
+01 / Guía de uso y estructura
+Este documento es obligatorio para el equipo una vez aprobado. Cada capítulo vincula un
+principio con una acción, una evidencia y un responsable. No se exigirán registros que no aporten
+a una decisión, a la seguridad o a la rendición de cuentas.
+CONTENIDO
+03. Identidad, propósito y alcance del servicio
+04. Marco teórico: derechos y autonomía
+05. Marco teórico: envejecimiento saludable y evidencia
+06. Diferenciación metodológica respecto del PADAM
+07. Población, acceso y oferta inicial
+08. Ruta de acompañamiento
+09. Acogida y consentimiento
+10. Valoración inicial y co-construcción
+11. Las seis dimensiones del plan
+12. Intervención socioeducativa y comunidad
+13. Mi progreso: indicadores y medición
+14. Alertas y revisión profesional
+15. Red sanitaria y telemedicina
+16. Datos, permisos y seguridad
+17. Revisión, continuidad y cierre
+18. Equipo, supervisión y validación comercial
+19. Formularios mínimos y control de calidad
+20. Bibliografía y agenda de validación
+CONTROL DOCUMENTAL
+La dirección técnica custodia la versión vigente; los cambios requieren fecha, justificación,
+aprobación y comunicación al equipo. Revisar al cierre del piloto y después de incidentes
+relevantes. No introducir cambios retrospectivos en registros individuales.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 03 / 20
+02 / Identidad y objetivos
+CBC es una iniciativa de innovación social y tecnológica que integra acompañamiento
+socioeducativo, trabajo social, experiencias cognitivas y participación comunitaria. La tecnología
+facilita la continuidad y el acceso a información; no reemplaza relaciones humanas ni decisiones
+profesionales.
+OBJETIVO GENERAL
+Fortalecer oportunidades de bienestar, autonomía decisional y participación significativa mediante
+planes de envejecimiento activo co-construidos y revisables.
+OBJETIVOS ESPECÍFICOS
+1. Identificar preferencias, capacidades, recursos y barreras desde la perspectiva de cada
+participante.
+2. Facilitar acciones elegidas de estimulación cognitiva, bienestar emocional, hábitos, movilidad y
+participación social.
+3. Detectar necesidades de apoyo y facilitar acceso oportuno a redes, sin atribuir diagnósticos a
+registros de actividad.
+4. Generar información comprensible sobre el progreso personal y verificar el respeto de
+decisiones en cada etapa.
+5. Evaluar factibilidad, accesibilidad y calidad del servicio antes de escalarlo.
+TEORÍA DE CAMBIO
+Si una persona puede elegir metas relevantes, cuenta con apoyos accesibles y recibe
+retroalimentación comprensible, aumentan sus oportunidades de sostener actividades valiosas.
+Los resultados dependen también de salud, entorno y recursos; no se promete prevenir demencia
+ni revertir dependencia.
+Verificador: cada plan relaciona una meta expresada por la persona con acciones, apoyos y una
+fecha de revisión.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 04 / 20
+03 / Derechos y autonomía
+La Convención Interamericana sobre la Protección de los Derechos Humanos de las Personas
+Mayores reconoce independencia, autonomía, participación y consentimiento informado [1]. El
+CBC adopta estos derechos como obligaciones de funcionamiento, no como atributos que deban
+ganarse mediante adherencia.
+Autonomía es la posibilidad de decidir conforme a valores y preferencias. Independencia es
+realizar actividades sin asistencia. Una persona que requiere apoyo físico, comunicacional o
+cognitivo puede conservar capacidad de decidir sobre numerosos aspectos de su vida.
+La atención centrada en la persona exige conocer su historia, preferencias y contexto, y organizar
+los apoyos en torno a ellos. Martínez Rodríguez [2] aporta una referencia española para trasladar
+este enfoque a la práctica cotidiana.
+REGLAS NO NEGOCIABLES
+Dirigirse primero a la persona; preguntar antes de ayudar; ofrecer opciones reales, incluida la
+posibilidad de no participar. Facilitar tiempo, lenguaje sencillo, lectura asistida y apoyos elegidos.
+No presumir incapacidad por edad, diagnóstico o escolaridad.
+Cuando existan dificultades para expresar una decisión, explorar apoyos y preferencias previas.
+Si se requiere representación legal, verificar su alcance y preservar la participación de la persona;
+no equiparar parentesco con autorización.
+Evidencia mínima: decisión registrada, alternativas ofrecidas, apoyo utilizado y confirmación de la
+persona. La negativa se registra sin sanción. Ante conflicto familiar, realizar conversación privada
+cuando sea seguro y escalar a dirección técnica.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 05 / 20
+04 / Envejecimiento saludable y
+evidencia
+La OMS define envejecimiento saludable a partir de la capacidad funcional, resultante de
+capacidades individuales, entorno e interacción entre ambos [3]. ICOPE organiza la identificación
+de necesidades en dominios de capacidad intrínseca y apoyos [4]. CBC utiliza estos conceptos
+sin presentarse como implementación clínica certificada de ICOPE.
+El proyecto de vida aporta una orientación personal: mantener una actividad, aprender,
+descansar, contribuir o recibir apoyo pueden ser resultados igualmente legítimos. La participación
+no se reduce a asistencia a talleres.
+EVIDENCIA REGIONAL Y ESPAÑOLA
+La revisión latinoamericana de valoración gerontológica integral [5] orienta la selección
+multidimensional de instrumentos. El estudio VIMCI en España [6] muestra que el rendimiento de
+cribados varía por dominio; un resultado negativo no excluye dificultades. La validación chilena de
+Lubben-6 [7] y WHOQOL-BREF [8] ofrece referentes para redes y calidad de vida,
+respectivamente.
+TRANSFERENCIA AL MODELO
+Separar medición de actividades, percepción subjetiva y evaluación profesional. Usar
+instrumentos externos solo con finalidad definida, versión apropiada, permisos y capacitación. Las
+preguntas breves CBC son indicadores operativos, no escalas validadas.
+La evidencia de prevención de demencia [9] respalda abordar factores modificables a lo largo de
+la vida, pero no permite prometer prevención individual ni atribuir efectos a un juego o aplicación.
+El piloto evaluará factibilidad, no eficacia clínica.
+La bibliografía es una selección narrativa basada en el marco técnico previo del CBC; no equivale
+a una revisión sistemática actualizada.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 06 / 20
+05 / Diferenciación respecto del PADAM
+El Modelo Técnico PADAM 2022 de Hogar de Cristo [10] contempla derechos, evaluación
+gerontológica, plan individual, seguimiento, redes y egreso. Su diseño formal ya incorpora
+participación y elaboración conjunta. No corresponde afirmar que todos sus equipos incumplen
+estos principios sin evidencia empírica.
+La experiencia crítica de los fundadores plantea una brecha posible entre declaración y ejecución.
+CBC responde con controles de autonomía en cada etapa, no solo con un nuevo lenguaje
+institucional.
+INGRESO: frente a una lógica de incorporación al programa, CBC exige elección informada del
+servicio y posibilidad de rechazar prestaciones específicas.
+PLAN: el PADAM contempla objetivos del modelo y firma de compromiso. CBC exige al menos
+una meta en palabras de la persona y registra propuestas rechazadas o modificadas. La firma por
+sí sola no acredita co-construcción.
+SEGUIMIENTO: CBC distingue acciones realizadas, barreras, decisiones de pausa y cambios de
+preferencia. No interpreta automáticamente baja adherencia como deterioro.
+EGRESO: la persona puede terminar o modificar su plan sin que la falta de adherencia se
+convierta por sí sola en sanción. Se documentan apoyos de continuidad y decisiones pendientes.
+La innovación propuesta es organizacional y tecnológica; su originalidad comercial y efectividad
+aún deben validarse. PADAM atiende necesidades domiciliarias y poblaciones con perfiles
+distintos: CBC no pretende reemplazar sus prestaciones ni comparar resultados sin ajustar
+contexto.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 07 / 20
+06 / Población y oferta inicial
+El piloto se dirige prioritariamente a personas de 60 años o más de Antofagasta interesadas en
+bienestar cerebral y envejecimiento activo, con o sin apoyos. La falta de teléfono inteligente,
+escolaridad o apoyo familiar no será causal automática de exclusión.
+La admisión considera expectativas, accesibilidad, capacidad operativa y seguridad. Si la
+necesidad principal requiere atención clínica, cuidados permanentes o intervención de crisis,
+orientar a servicios pertinentes; ofrecer acompañamiento complementario solo si resulta seguro y
+deseado.
+PRODUCTO PROPUESTO: PLAN BÁSICO CBC
+Precio piloto a validar: $24.990 CLP por un ciclo de cuatro semanas. Incluye una entrevista inicial
+de hasta 45 minutos, plan personal de una página con una o dos metas, cuatro contactos breves
+semanales y una revisión final de hasta 30 minutos. Entrega digital o impresa y acceso a recursos
+socioeducativos disponibles. No incluye consulta médica, exámenes ni atención de urgencia.
+La oferta se explica antes del pago: alcance, duración, canales, horarios, precio total, condiciones
+de cancelación y tratamiento de datos. No prometer una app funcional hasta contar con ella; el
+piloto puede operar con registros seguros y entrega impresa.
+Los encuentros comunitarios gratuitos son una vía de conocimiento y participación, no una
+obligación de compra. Solicitar autorización separada para contactos comerciales. No condicionar
+el acceso a actividades gratuitas a entregar antecedentes de salud.
+Responsable: coordinación comercial informa; dirección técnica valida pertinencia y capacidad.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 08 / 20
+07 / Ruta de acompañamiento
+ETAPA 1. Acogida (primer contacto): explicar servicio, preferencias de comunicación y apoyos.
+Evidencia: elección informada y consentimiento pertinente. Responsable: profesional de
+referencia.
+ETAPA 2. Valoración (primera semana): conversar sobre proyecto de vida, seis dimensiones y
+entorno; identificar necesidades que exceden el servicio. Evidencia: línea basal y prioridades
+elegidas.
+ETAPA 3. Co-construcción (primera semana): acordar metas, acciones, apoyos y revisión.
+Evidencia: plan validado por la persona en formato accesible.
+ETAPA 4. Acompañamiento (semanas 1 a 4): facilitar acciones, registrar cambios y barreras,
+ofrecer ajustes. Evidencia: contacto semanal y decisión sobre próximos pasos.
+ETAPA 5. Revisión (semana 4 o antes si se solicita): comparar observaciones equivalentes,
+escuchar valoración personal y revisar apoyos. Evidencia: acuerdos y nueva versión cuando
+corresponda.
+ETAPA 6. Continuidad o cierre: ofrecer alternativas sin presión comercial. Evidencia: decisión,
+resumen entregado y derivaciones pendientes.
+PUERTA DE CONTROL DE AUTONOMÍA
+Antes de avanzar, verificar que la persona comprendió las alternativas, expresó su preferencia y
+pudo disentir. Si falta evidencia, corregir el proceso, no excluir a la persona. Una urgencia se
+atiende de inmediato por la vía pertinente sin esperar formularios.
+Los plazos son estándares operativos propuestos; adaptar a preferencias, accesibilidad y
+seguridad. El responsable registra motivo de cualquier ajuste.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 09 / 20
+08 / Acogida y consentimiento
+La entrevista inicial comienza preguntando qué espera la persona del CBC y cómo prefiere
+participar. Evitar formularios extensos antes de establecer confianza. Explicar que el servicio es
+socioeducativo y no sustituye evaluación o tratamiento de salud.
+CONSENTIMIENTOS DIFERENCIADOS
+Registrar por separado aceptación del servicio, tratamiento de datos necesarios, acceso de
+terceros, comunicación con profesionales externos, uso de fotografías y comunicaciones
+comerciales. No utilizar una autorización general para finalidades incompatibles.
+Comprobar comprensión mediante una explicación en palabras propias, sin convertirla en
+examen. Ofrecer copia legible, posibilidad de consultar con alguien elegido y tiempo para decidir.
+Registrar fecha, versión, modalidad y responsable.
+La persona puede retirar permisos específicos sin perder automáticamente el acceso al servicio.
+Explicar qué información resulta indispensable y qué consecuencias operativas tiene retirar un
+permiso. No exigir autorización familiar cuando no corresponde.
+Si existen señales de presión o conflicto, ofrecer entrevista privada y revisión por dirección
+técnica. Si se necesita apoyo comunicacional, acordar el modo preferido y documentarlo. No usar
+la app como prueba de capacidad jurídica.
+VERIFICADOR DE INGRESO
+¿La persona sabe qué recibe, qué no recibe, cuánto cuesta y cómo puede detenerlo? ¿Eligió
+quién puede acceder a sus datos? ¿Se registró su preferencia de contacto? Si alguna respuesta
+falta, completar antes de activar prestaciones no urgentes.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 10 / 20
+09 / Valoración y co-construcción
+La valoración inicial es una conversación estructurada, no una batería obligatoria de pruebas.
+Explorar qué importa hoy, qué desea mantener o cambiar, qué apoyos tiene y qué obstáculos
+enfrenta. Registrar fortalezas y preferencias antes de dificultades.
+El profesional presenta opciones y la persona elige una o dos prioridades iniciales. No imponer
+metas en las seis dimensiones. Una dimensión no priorizada puede quedar sin objetivo activo y
+revisarse posteriormente.
+FORMATO DE META PERSONAL
+Ejemplo ficticio: “Quiero volver a cantar con mi coro”. Línea basal: no asiste desde hace dos
+meses. Meta acordada: asistir a dos ensayos durante cuatro semanas, con transporte elegido.
+Acciones: contactar al coro, organizar traslado y participar si se siente cómoda. Apoyo: amiga
+autorizada. Revisión: semana cuatro.
+La meta puede orientarse a mantenimiento, adaptación o disfrute; no exigir mejora continua. Si se
+modifica, conservar la versión anterior y registrar la razón y decisión. No calificar como fracaso
+una meta que dejó de ser significativa.
+El profesional devuelve el plan en lenguaje cotidiano y verifica que la persona reconoce sus
+propias prioridades. Una firma o aceptación digital complementa, pero no sustituye, esa
+comprobación.
+Evidencia: texto de la meta, alternativas discutidas, línea basal, apoyos, acciones, fecha, forma de
+validación y responsable. La persona recibe una copia y puede solicitar correcciones.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 11 / 20
+10 / Seis dimensiones del plan
+Se mantienen las seis dimensiones del marco técnico previo. Entorno y acceso operan
+transversalmente, no como una séptima puntuación. La persona está al centro y decide cuáles
+activar.
+PROYECTO DE VIDA. Metas significativas y sentido. Indicador: nivel de avance personalizado
+0–4, revisado mensualmente con anclajes acordados.
+BIENESTAR CEREBRAL. Actividades cognitivas elegidas y dificultades referidas. Indicador:
+sesiones realizadas respecto de acordadas, semanal; cambios funcionales se revisan
+profesionalmente.
+AUTONOMÍA. Decisiones y actividades cotidianas relevantes. Indicador: dificultad percibida 0–4
+(0 ninguna, 4 no puede realizarla), inicio y cierre; registrar apoyos y decisiones por separado.
+HÁBITOS Y MOVILIDAD. Acciones de movimiento y descanso acordadas. Indicador: días
+realizados respecto de previstos y descanso percibido 0–4, semanal. Adaptar actividad a
+seguridad y orientación profesional.
+REDES Y PARTICIPACIÓN. Contactos significativos elegidos. Indicador: número semanal y
+satisfacción con vínculos; no asumir que más contactos siempre es mejor.
+BIENESTAR EMOCIONAL. Bienestar percibido 0–10, semanal, y preferencias de apoyo.
+Cápsulas del buen vivir, espacios de conversación y orientación ante duelo o dependencia.
+En todas las dimensiones se registran barreras de transporte, acceso digital, recursos, salud y
+entorno. Las escalas propias son descriptivas; no generan diagnóstico ni puntuación global de
+salud.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 12 / 20
+11 / Intervención socioeducativa
+La intervención combina actividades individuales, recursos educativos y encuentros comunitarios.
+Cada acción debe vincularse con una preferencia o meta, y tener alternativa accesible. La
+persona puede observar, participar parcialmente o retirarse.
+BIENESTAR CEREBRAL: juegos de mesa, memoria autobiográfica, conversación, aprendizaje y
+actividades significativas. Adaptar dificultad, evitar infantilización y no interpretar desempeño
+aislado como evidencia clínica. Registrar disfrute, barreras y elección de continuidad.
+BIENESTAR EMOCIONAL: cápsulas breves del buen vivir elaboradas por profesionales
+competentes, con lenguaje respetuoso y opciones de audio o texto. No sustituir psicoterapia. Para
+dependencia avanzada o enfermedad terminal, ofrecer contenidos de confort, sentido,
+comunicación y orientación a redes paliativas; no prescribir cuidados médicos.
+ENCUENTRO ENTRE AGUAS: propuesta de 75 minutos: bienvenida y elección de participación
+(10), activación adaptada por kinesiólogo (15), conversación sobre bienestar cerebral (15),
+recuerdos mediante fotografías familiares o de Antofagasta (25), cierre y evaluación (10). No
+exigir fotografías ni autorizar su difusión por defecto.
+Verano 2027: un encuentro y una charla en enero, otro encuentro y otra charla en febrero.
+Febrero profundiza en planes de envejecimiento activo e innovación digital. Confirmar recinto,
+accesibilidad, sombra, hidratación, baños y profesional responsable antes de convocar.
+Las juntas de vecinos facilitan vínculos; no reciben datos individuales sin autorización.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 13 / 20
+12 / Mi progreso: reglas de medición
+La interfaz presenta meta personal, avance, acciones de la semana, percepción de bienestar,
+barreras y próxima revisión. No muestra edad cerebral, ranking ni porcentaje global de salud.
+AVANCE DE META: escala personalizada 0–4 con descriptores observables acordados antes de
+medir. Ejemplo: 0 no inicia; 1 contacta al coro; 2 asiste una vez; 3 asiste dos veces; 4 mantiene la
+modalidad deseada. No equivale a una escala clínica validada.
+CUMPLIMIENTO SEMANAL: realizadas / acciones acordadas elegibles × 100. Excluir canceladas
+y no aplicables; identificar pendientes y sin dato. Si hay registros desconocidos, mostrar cobertura
+y resultado provisional. Si no existen acciones, indicar “Sin plan esta semana”. Ejemplo: 6
+realizadas de 8 elegibles = 75%.
+CAMBIO PERCIBIDO: valor actual menos basal cuando más es mejor; invertir para dificultad.
+Comparar misma pregunta, escala y periodo. No atribuir relevancia clínica a diferencias
+arbitrarias.
+AUTONOMÍA VERIFICABLE: revisiones con preferencia, alternativas, decisión y apoyo
+registrados / revisiones realizadas × 100. Meta interna propuesta: 100%. Auditar también
+experiencia de la persona para evitar cumplimiento meramente documental.
+Registrar fecha, fuente, versión del instrumento y contexto. Distinguir autorreporte, registro
+asistido y evaluación profesional. Mostrar faltantes explícitamente. La mantención de capacidades
+o la decisión de descansar pueden ser resultados satisfactorios.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 14 / 20
+13 / Alertas y revisión profesional
+Las alertas son solicitudes de revisión, no diagnósticos. Una disminución de participación puede
+reflejar elección, dificultades de acceso, cansancio, cambios de salud o datos incompletos. Nunca
+enviar automáticamente una alerta clínica a familiares por falta de actividad.
+REGLA OPERATIVA PROPUESTA: dos semanas consecutivas con acciones no realizadas o sin
+registro generan una tarea de contacto, si la persona autorizó seguimiento. Preguntar si desea
+continuar, cambiar o pausar y qué barreras identifica. No clasificar como deterioro.
+Si la persona o su red autorizada refiere cambios nuevos o progresivos de memoria, orientación o
+funcionamiento cotidiano, el profesional revisa contexto y recomienda evaluación sanitaria según
+necesidad. No esperar dos semanas cuando existe preocupación relevante.
+Ante confusión súbita, signos neurológicos agudos u otra emergencia, orientar a atención urgente
+(SAMU 131 en Chile). CBC no opera como servicio de vigilancia permanente. Informar horarios y
+límites desde el ingreso.
+PLAZOS INTERNOS: revisar tareas no urgentes dentro de dos días hábiles, registrar contacto y
+decisión; escalar preocupaciones de salud sin demora indebida. Si no se logra contactar, seguir el
+acuerdo de comunicación y evaluar proporcionalidad, sin divulgar datos innecesarios.
+Registro mínimo: origen, fecha, observación factual, contexto, responsable, decisión,
+consentimiento para comunicación, destino y cierre. La dirección técnica audita alertas abiertas
+semanalmente.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 15 / 20
+14 / Red sanitaria y telemedicina
+CBC propone establecer un acuerdo con un neurólogo externo para disponer de cuatro cupos
+mensuales de telemedicina. Es una meta de negociación, no una disponibilidad confirmada ni una
+garantía de atención.
+El acuerdo debe definir credenciales, agenda, precio, criterios de derivación, canal seguro,
+responsabilidad clínica, cancelaciones y continuidad. Verificar inscripción profesional y
+condiciones legales aplicables. La consulta se contrata y documenta separadamente del plan
+básico.
+RUTA DE DERIVACIÓN
+1. Escuchar preocupación y registrar observaciones sin diagnóstico. 2. Explicar opciones de
+atención primaria, especialidad y urgencias cuando corresponda. 3. Solicitar autorización
+específica para transmitir información mínima. 4. Facilitar agenda y accesibilidad. 5. Confirmar
+recepción y preguntar si desea apoyo para continuar.
+El médico determina pertinencia de evaluación, exámenes y tratamiento. No existe un examen
+único que garantice prevenir demencia. CBC no comercializa baterías de exámenes ni promete
+estimulación específica para una patología sin indicación profesional pertinente.
+Asignar cupos por necesidad y criterios acordados, no por presión de venta. Si no hay
+disponibilidad, ofrecer alternativas de red y no retrasar atención necesaria.
+El valor diferencial es facilitar navegación, preparación de preguntas y continuidad socioeducativa
+con consentimiento. Evitar comisiones o incentivos que comprometan independencia de la
+recomendación. Indicador: derivaciones aceptadas con estado actualizado / derivaciones
+aceptadas, mensual.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 16 / 20
+15 / Datos, permisos y seguridad
+Recoger solo datos necesarios para el propósito acordado. Separar información comercial de
+antecedentes personales sensibles. El MVP puede comenzar con un registro restringido, sin
+automatización de alertas ni almacenamiento indiscriminado de informes médicos.
+ROLES: participante consulta su plan y solicita rectificación; profesional asignado accede a
+información necesaria; familiar autorizado recibe solo campos y periodo elegidos; administración
+comercial no accede a observaciones sensibles; dirección técnica supervisa casos justificados;
+gestión utiliza datos agregados.
+ENTIDADES MÍNIMAS: usuario, consentimiento (finalidad, versión, vigencia), objetivo (texto,
+versión, anclajes), acción (estado, fecha), observación (fuente, escala, valor), revisión (decisión,
+barreras), derivación (estado, permiso), registro de acceso. No sobrescribir líneas basales.
+CONTROLES: cuentas individuales, mínimo privilegio, autenticación reforzada, cifrado en tránsito
+y reposo, copias de seguridad probadas, bitácora de accesos y revocación inmediata de
+permisos. No enviar antecedentes sensibles por grupos de WhatsApp ni usar cuentas
+compartidas.
+Definir política de retención y eliminación, procedimiento de acceso y rectificación, respuesta a
+incidentes y contratos con proveedores antes de captar datos. Ante incidente: contener, preservar
+evidencia, evaluar impacto, informar según obligaciones y corregir.
+Marco chileno a revisar: Ley 19.628 y transición a Ley 21.719; Ley 20.584 cuando corresponda a
+prestaciones sanitarias. Validación jurídica y de seguridad previa al despliegue.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 17 / 20
+16 / Revisión, continuidad y cierre
+La revisión mensual se realiza con la persona y los apoyos que ella elija. Presentar información en
+formato comprensible, preguntar qué significado tiene para ella y distinguir cambios observados
+de interpretaciones profesionales.
+Preguntas mínimas: ¿qué le sirvió?, ¿qué no desea repetir?, ¿qué obstáculos aparecieron?,
+¿quiere mantener, cambiar o cerrar su meta?, ¿qué apoyo necesita? Registrar respuestas sin
+sustituirlas por opiniones familiares.
+Si una meta queda atrás, revisar pertinencia, recursos, accesibilidad y posibles cambios de salud.
+Ajustar acciones antes de aumentar exigencias. Si existe preocupación clínica, aplicar ruta de
+revisión y derivación.
+CONTINUIDAD: renovar solo con decisión informada, explicar precio y condiciones. No realizar
+cobros automáticos sin acuerdo explícito. Actualizar plan y permisos si cambia el alcance.
+CIERRE: entregar resumen de metas, acciones, apoyos, decisiones y derivaciones pendientes.
+Ofrecer recursos de continuidad. La persona puede retirarse voluntariamente sin justificar su
+decisión; respetar derechos de datos y condiciones contractuales aplicables.
+En caso de fallecimiento, detener comunicaciones comerciales y accesos no pertinentes, aplicar
+política de custodia y ofrecer orientación respetuosa a la red cuando proceda.
+Verificador: resumen entregado o motivo documentado de imposibilidad, decisión de cierre,
+estado de derivaciones y permisos actualizados. No exigir una firma de satisfacción como
+condición para terminar.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 18 / 20
+17 / Equipo y piloto verano 2027
+DIRECCIÓN TÉCNICA: aprobar planes, protocolos, formación, revisión de alertas y auditorías.
+Profesional de referencia: acogida, co-construcción, seguimiento y derivación. Coordinación
+operativa y comercial: agenda, alianzas, costos y oferta transparente. Profesionales externos:
+prestaciones dentro de su competencia. Responsable de datos: permisos, seguridad e incidentes.
+Los fundadores asignarán nombres y suplencias antes de operar.
+DICIEMBRE: preparar formularios, materiales, consentimiento, costos, red territorial y acuerdos
+profesionales; probar comprensión con 5–8 personas. No captar datos sensibles sin controles
+mínimos.
+ENERO: realizar encuentro y charla; iniciar piloto propuesto de hasta 20 participantes, sujeto a
+capacidad. FEBRERO: segundo encuentro y charla, revisión final y decisión de continuidad. No
+confundir asistentes con clientes ni prometer software aún no construido.
+VALIDACIÓN: registrar contactos autorizados, interesados, ofertas, ventas, cancelaciones, costo
+por ciclo y tiempo real de atención. Ingreso bruto = ciclos pagados × precio; margen de
+contribución = ingreso menos costos variables. Con 20 ciclos a $24.990, ingreso bruto hipotético
+$499.800, no utilidad.
+Metas de factibilidad propuestas: 80% con evaluación inicial y final; 70% de semanas con registro;
+80% comprende su progreso con apoyo elegido. Reportar denominadores y abandonos. No inferir
+eficacia clínica de un piloto sin comparación.
+Reunión semanal: revisar capacidad, seguridad, decisiones pendientes y ajustes. Suspender
+nuevas admisiones si no se pueden cumplir compromisos.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 19 / 20
+18 / Formularios y auditoría mínima
+F01 ACOGIDA: identificación mínima; contacto; preferencias; apoyos; explicación de servicio;
+decisión; consentimientos separados; fecha y responsable.
+F02 PLAN: meta en palabras de la persona; dimensión; línea basal; anclajes; acciones; apoyos;
+alternativas rechazadas; fecha de revisión; validación y copia entregada.
+F03 SEGUIMIENTO: fecha; acciones y estados; percepción; barreras; preferencia actual; ajuste
+acordado; responsable. F04 ALERTA: observación, contexto, prioridad, revisión humana, permiso,
+decisión, plazo y cierre.
+F05 REVISIÓN Y CIERRE: comparación equivalente, valoración personal, decisión, resumen,
+derivaciones y permisos. F06 INCIDENTE O RECLAMO: relato, medidas inmediatas,
+responsable, plazo, respuesta y aprendizaje. Ofrecer canal accesible sin represalias.
+AUDITORÍA MENSUAL: revisar todos los casos del piloto si son hasta 20. Indicadores: planes con
+meta propia / planes activos; decisiones con evidencia de alternativas / decisiones revisadas;
+permisos vigentes / accesos de terceros auditados; alertas revisadas en plazo / alertas no
+urgentes; cierres con resumen / cierres. Multiplicar por 100 y declarar denominador cero como no
+aplicable.
+Meta propuesta de derechos y permisos: 100%; cualquier incumplimiento requiere corrección y
+análisis de causa. Meta de alertas en plazo: 95%, sin tolerar omisión de urgencias. Complementar
+registros con entrevista breve voluntaria sobre si pudo decidir y rechazar.
+Cada hallazgo tendrá responsable, plazo y verificación de cierre. No premiar volumen de
+actividades por encima de calidad, seguridad y autonomía.
+CBC / DIRECCIÓN TÉCNICA
+BORRADOR PARA VALIDACIÓN · V0.1 20 / 20
+19 / Bibliografía y validación pendiente
+[1] OEA (2015). Convención Interamericana sobre la Protección de los Derechos Humanos de las
+Personas Mayores, arts. 7 y 11. oas.org
+[2] Martínez Rodríguez, T. (2011). La atención gerontológica centrada en la persona. Gobierno
+Vasco.
+[3] OMS (2020). Healthy ageing and functional ability.
+who.int/news-room/questions-and-answers/item/healthy-ageing-and-functional-ability
+[4] OMS (2025). Integrated care for older people (ICOPE): guidance for person-centred
+assessment and pathways in primary care, 2.ª ed. who.int
+[5] Comprehensive Gerontological Assessment: An Update on the Concept and Its Evaluation
+Tools in Latin America and the Caribbean (2025). PMC11727758.
+[6] Identification of decreased intrinsic capacity: VIMCI study (2023). BMC Geriatrics.
+doi:10.1186/s12877-023-03799-0.
+[7] Validación de la Escala Lubben-6 en Chile. MedUNAB. doi:10.29375/01237047.5070.
+[8] Espinoza et al. (2011). Validación WHOQOL-BREF en adultos mayores chilenos.
+PMID:22051707.
+[9] Livingston et al. (2024). Dementia prevention, intervention, and care: 2024 report of the Lancet
+standing Commission. doi:10.1016/S0140-6736(24)01296-0.
+[10] Hogar de Cristo (2022). Modelo técnico Programa de Apoyo Domiciliario al Adulto Mayor
+(PADAM), actualización 2022. Documento aportado por los fundadores.
+[11] CBC. Medir el progreso, respetar la autonomía. Marco técnico MVP, documento interno
+previo.
+Pendiente: verificar textos completos, licencias de instrumentos, referencias y normativa vigente;
+revisión por especialistas en gerontología, salud, protección de datos y personas mayores.
+Aprobar precio, dotación, protocolos y umbrales operativos antes de publicar la versión 1.0.

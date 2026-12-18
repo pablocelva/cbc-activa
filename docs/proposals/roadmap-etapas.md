@@ -1,8 +1,8 @@
 # Roadmap y Plan Maestro por Etapas — CBC Activa
 
 > **Última actualización:** 18 de diciembre de 2026  
-> **Estado actual:** Etapa 1 en curso (`1.1`–`1.4` completados; Etapa 0 en 5/6 con `0.5` en pausa por acceso a Supabase)  
-> **Stack objetivo (Propuesta A):** Next.js 16 + NestJS + TypeScript + Zod + PostgreSQL (Supabase) + React Native (Expo) + Resend + Supabase Storage (privado) / Cloudinary (público opcional)  
+> **Estado actual:** Etapa 1A por iniciar (Etapa 1 base `1.1`–`1.4` completados; Etapa 0 en 5/6 con `0.5` en pausa por acceso a Supabase)  
+> **Stack objetivo (Propuesta A):** Next.js 16 + NestJS + TypeScript + Zod + PostgreSQL (Supabase) + PWA (Etapa 1A) / React Native (Expo, Etapa 4) + Resend + Supabase Storage (privado) / Cloudinary (público opcional) · **Hosting: solo Netlify (nunca Vercel)**  
 > **Modo de trabajo:** 1 lead dev ejecutando las primeras fases en solitario; incorporación progresiva del colaborador en Etapa 1 (con PRs, CI y componentes base accesibles).  
 > **Mantenimiento:** este documento es vivo; actualizar los estados (`⬜` / `🔄` / `✅`) al completar cada bloque y registrar cualquier ajuste de alcance o arquitectura en la tabla de la sección final.
 
@@ -13,7 +13,7 @@
 | Etapa | Enfoque principal | Estimación* | Estado |
 | :--- | :--- | :---: | :---: |
 | **Etapa 0** | Base sólida, seguridad, a11y, SEO y CI | ~1–2 semanas | 🔄 **En curso (5/6; 0.5 en pausa)** |
-| **Etapa 1** | MVP Web funcional con Supabase | ~4–6 semanas | 🔄 **En curso (4/9)** |
+| **Etapa 1** | Base técnica (`1.1`–`1.4`) + **1A** Prototipo navegable/PWA + **1B** Supabase real | ~6–8 semanas | 🔄 **En curso (4/13)** |
 | **Etapa 2** | Backend dedicado (NestJS) + Pasarela de pagos | ~4–6 semanas | ⬜ Pendiente |
 | **Etapa 3** | Progreso, actividades y dinámicas/juegos | ~4–6 semanas | ⬜ Pendiente |
 | **Etapa 4** | App móvil con React Native (Expo) | ~6–8 semanas | ⬜ Pendiente |
@@ -37,20 +37,29 @@
 
 ---
 
-## Etapa 1 — MVP Web funcional con Supabase *(~4–6 semanas)*
-**Objetivo:** producto usable con usuarios piloto reales (personas mayores, profesionales y admin) bajo la arquitectura **Bulletproof React + Next.js App Router**, con plan básico/gratuito manual (sin pasarela todavía).
+## Etapa 1 — Base técnica, Prototipo Navegable (PWA) y MVP Web con Supabase *(~6–8 semanas)*
+**Objetivo:** primero entregar un **prototipo navegable (web comercial + área cliente + PWA) con datos ficticios** desplegado en **Netlify** (listo para validar con el equipo, personas mayores y la reunión de fondos con empresa, sin depender de Supabase), y luego conectar los datos reales cuando haya acceso a Supabase. *(Ver [contraste-documentos-producto.md](./contraste-documentos-producto.md)).*
+
+### Base técnica completada (`1.1`–`1.4`)
 
 - ✅ **1.1 Arquitectura y Route Groups:** adoptados `app/(public)` y `app/(dashboard)` con `DashboardLayout` compartido (`components/layout/Sidebar.tsx`, `DashboardFooter.tsx`), `app/error.tsx`, `app/not-found.tsx` y `app/loading.tsx`; enlace directo a *Personas mayores* en `/admin`; actualizado `typecheck` a `next typegen && tsc --noEmit` para CI limpio.
 - ✅ **1.2 Design tokens y UI accesible:** **Tailwind v4 + HTML5 semántico nativo** (0 dependencias nuevas). Unificada la paleta de marca en `app/globals.css` (`@theme`: verde bosque + neutros cálidos + estados semánticos con contraste WCAG AA/AAA) y creados primitivos en `components/ui/` (`Button`, `FormField`, `Input`, `Select`, `Textarea`, `Card`, `Alert`, `Badge`) adoptados en todas las vistas y layout. *(Ver criterio de `react-aria-components` más abajo.)*
 - ✅ **1.3 Auth y DAL centralizado (`features/auth`):** creados `types.ts`, `roles.ts` (`getHomeRouteForRole`, `resolvePrimaryMembership`, `hasRole`), `queries.ts` (`server-only`: `getCurrentUser`, `requireUser`, `getActiveMemberships` con join a `institutions`, `requireRole`), `actions.ts` (`signIn` con redirección según rol y `signOut` movido desde `app/actions/auth.ts`), y componentes (`LoginForm`, `SignOutButton`, `UnauthorizedState`). Actualizados `login`, `(dashboard)/layout`, `admin`, `personas-mayores/[id]` y `diagnostico`. Agregados tests unitarios en `tests/unit/auth-roles.test.ts`.
 - ✅ **1.4 Módulo Personas mayores (`features/seniors`):** agregado `zod@^4.6.7` (actualizado también `features/auth/schemas.ts` para `signIn`); creados `types.ts`, `constants.ts`, `schemas.ts` (`createSeniorSchema`), `queries.ts` (`server-only`: `getSeniorsList` sin `birth_date`, `getSeniorsCounts` en paralelo con `head: true`, `getSeniorById` filtrado por `institution_id`, `insertSeniorProfile`) y componentes (`SeniorStats`, `SeniorSearchForm`, `SeniorList`, `SeniorForm`, `SeniorDetailCard`). Migrados `/personas-mayores` (Server Component con `<Suspense>`, búsqueda, paginación y botón crear solo para `admin`), `/nuevo` (Server Action `createSeniorAction` + Zod + `UnauthorizedState` para no-admin) y `/[id]` (ficha real conectada a Supabase). Tests unitarios en `tests/unit/seniors-schemas.test.ts`. *(Verificado: `pnpm install`, `typecheck`, `lint`, `11/11` unit tests, `test:a11y`, `build` y `audit` en verde.)*
-- ⬜ **1.5 Consentimiento auditable y páginas legales (Ley 21.719):** flujo completo (`pending` / `granted` / `revoked`) con registro de quién, cuándo, método y versión del texto legal validado por gestión/trabajo social; publicar **4 rutas públicas sin login** en `app/(public)/`: `/privacidad`, `/terminos`, `/soporte` (contacto real) y **`/eliminar-cuenta`** *(requerida como URL pública por Google Play)*, incluyendo el **aviso de no diagnóstico médico**.
-- ⬜ **1.6 Emails con Resend + React Email:** configurar DNS (`SPF`, `DKIM`, `DMARC`), subdominio transaccional, conectar Resend como **SMTP personalizado de Supabase Auth**, plantillas accesibles en español (cero PII) y formulario de contacto protegido con Zod + rate limiting. *(Ver [estrategia-emails-resend.md](./estrategia-emails-resend.md)).*
-- ⬜ **1.7 Storage y planes base:** **Supabase Storage** (bucket privado con Signed URLs para documentos/PII) y, cuando haya multimedia público, **Cloudinary**; modelar plan `basic`/`premium` en BD con activación manual para el piloto y **confirmar el modelo de cobro** (B2B institucional vs. servicios reales 1:1 vs. digital B2C, que define si en Etapa 4 las tiendas exigirán IAP en Chile).
-- ⬜ **1.8 Vistas piloto adicionales:** métricas reales en `/admin` (y activar el enlace de *Personas mayores*), listado básico de profesionales/actividades y perfil inicial de usuario.
-- ⬜ **1.9 Validación real y onboarding:** prueba de usabilidad con **3–5 personas mayores reales**; cuando calce el horario, sumar al colaborador usando PRs + `AGENTS.md` + `components/ui/`.
+### Etapa 1A — Prototipo Navegable + Web Comercial + PWA *(sin Supabase, datos ficticios, despliegue en Netlify)*
+- ⬜ **1A.1 Identidad oficial, config centralizada y base PWA:** paleta oficial (`#126E73`, `#F4F1EB`, `#24363A`, `#16858B`, `#4389B0`, `#B68B36` + variantes oscurecidas `-ink` para WCAG 2.2 AA), tipografías **`Montserrat`** + **`Atkinson Hyperlegible`**, texto base `18px`, selector de tamaño de texto (`A-`/`A`/`A+`), `lib/site-config.ts` (`CBC` / `Mi CBC`), `lib/plans.ts` (`Básico $10.990` publicado, `Premium $39.990` con `isPublished: false`), `lib/dimensions.ts` (ambos sets guardados, `ACTIVE_DIMENSIONS` apuntando a `prompt maestro`), `app/manifest.ts` + íconos PWA, `PublicHeader` y `PublicFooter`.
+- ⬜ **1A.2 Web pública comercial y páginas legales:** portada oficial, `/quienes-somos`, `/metodologia` (ciclo de 7 pasos + 6 dimensiones + aviso de no diagnóstico médico), `/personas-y-familias` (plan + catálogo navegable de 24 actividades), `/encuentro-entre-aguas` (ene–feb 2027 por confirmar), `/empresas-y-convenios` (**Legado Activo** y *Escuela de Saberes Mineros*, sin logos falsos — **clave para reunión de fondos**), `/ciencia-y-sociedad` (blog base sin artículos ficticios), `/contacto` (3 formularios: Personas, Comunidad, Instituciones con Zod), `/preguntas-frecuentes`, `/privacidad`, `/terminos`, `/soporte` y `/eliminar-cuenta`.
+- ⬜ **1A.3 Prototipo del área cliente (`Mi CBC`) con datos ficticios:** menú cliente con las 6 secciones (*Mi perfil / Mi punto de partida*, *Mi Proyecto de Vida*, *Mis seis dimensiones* sin puntaje global, *Ludoteca* con vitrina de 7 juegos + **1 demo interactiva de *Memorias de nuestra costa***, *Mi progreso* sin rankings, *Mis puntos y canjes* + recordatorios *CBC Consciente*) y flujo visual de **PIEA** (ciclo 90 días).
+- ⬜ **1A.4 Despliegue en Netlify y validación:** publicar enlace navegable para PC y celular en **Netlify** (con guía de instalación PWA para Android/iPhone), actualizar `app/sitemap.ts`, sumar tests `axe-core` locales y validar con el equipo y 3–5 personas mayores.
 
-**Criterio de salida:** piloto funcionando con usuarios reales, consentimiento auditable y feedback recogido.
+### Etapa 1B — Conexión real a Supabase *(cuando haya acceso y `0.5` RLS)*
+- ⬜ **1.5 Consentimiento auditable (Ley 21.719 / Ley 20.584):** flujo completo (`pending` / `granted` / `revoked`) con registro de quién, cuándo, método y versión del texto legal validado por gestión/trabajo social; conectar las páginas legales de `1A.2` y activar **MFA** para profesionales y administradores.
+- ⬜ **1.6 Emails con Resend + React Email:** configurar DNS (`SPF`, `DKIM`, `DMARC`), subdominio transaccional, conectar Resend como **SMTP personalizado de Supabase Auth**, plantillas accesibles en español (cero PII) y conectar los 3 formularios de `/contacto` con Zod + rate limiting. *(Ver [estrategia-emails-resend.md](./estrategia-emails-resend.md)).*
+- ⬜ **1.7 Storage y planes base:** **Supabase Storage** (bucket privado con Signed URLs para documentos/PII) y, cuando haya multimedia público, **Cloudinary**; modelar planes en BD con activación manual para el piloto y **confirmar el modelo de cobro** (B2B institucional vs. servicios reales 1:1 vs. digital B2C, que define si en Etapa 4 las tiendas exigirán IAP en Chile).
+- ⬜ **1.8 Vistas piloto conectadas a BD:** métricas reales en `/admin`, listado básico de profesionales/actividades y conexión progresiva de los módulos de `Mi CBC` (caracterización, PIEA, proyecto de vida, sesiones de juego/puntos sin duplicados).
+- ⬜ **1.9 Onboarding y cierre piloto:** incorporar al colaborador cuando calce el horario usando PRs + `AGENTS.md` + `components/ui/`; recoger feedback de la reunión de fondos y usuarios piloto.
+
+**Criterio de salida:** (1A) prototipo navegable y PWA desplegados en Netlify aprobados por el equipo; (1B) piloto con usuarios reales, consentimiento auditable y RLS versionado.
 
 ---
 
@@ -103,6 +112,18 @@
 
 ## Decisiones Técnicas Clave
 
+### Pendientes de confirmación con el equipo *(centralizados para cambiar en 1 línea)*
+> **Nota importante:** estos ítems quedan implementados en modo configurable durante la **Etapa 1A** (datos ficticios). **Todos deben quedar confirmados antes de abrir la Etapa 1B con datos reales en Supabase.**
+
+| Ítem | Valor temporal en Etapa 1A | Dónde se cambia | Estado |
+| :--- | :--- | :--- | :---: |
+| **Nombre de marca / portal** | `CBC` (web) y `Mi CBC` (área privada) vs. `MiRuta CBC` | `lib/site-config.ts` | ⏳ Pendiente confirmación |
+| **Plan Premium visible** | `Básico $10.990` activo; `Premium $39.990` oculto (`isPublished: false`) | `lib/plans.ts` | ⏳ Pendiente confirmación |
+| **Las 6 dimensiones oficiales** | Ambos sets guardados; activo el de `prompt maestro` *(vs. `manual-web`)* | `lib/dimensions.ts` (`ACTIVE_DIMENSIONS`) | ⏳ Pendiente confirmación |
+| **Empresas / *Legado Activo*** | Incluido en `/empresas-y-convenios` (sin logos falsos) para reunión de fondos | `lib/site-config.ts` / navegación | ⏳ Pendiente confirmación post-reunión |
+| **Tipografía de texto** | `Atkinson Hyperlegible` *(alternativa: `Open Sans`)* | `app/layout.tsx` | 🧪 En prueba visual |
+| **Presupuesto de mantención** | En recálculo por el equipo *(antes: \$200.000 CLP/año)* | Define cuándo activar NestJS + tiendas | ⏳ En recálculo |
+
 ### Componentes UI: HTML5 semántico nativo vs. `react-aria-components`
 Para el sistema de diseño en `components/ui/` se adopta **HTML5 semántico nativo + Tailwind v4** (0 KB de JS extra) para controles simples, dejando `react-aria-components` como opción **bajo demanda** únicamente si aparecen widgets complejos en etapas futuras:
 
@@ -126,3 +147,4 @@ Para el sistema de diseño en `components/ui/` se adopta **HTML5 semántico nati
 | 2026-12-18 | Confirmado **Tailwind v4** como solución de estilos (descartado migrar a CSS Modules). | Ya está configurado y usado en todo el MVP; evita retrabajo siendo 1 lead dev. |
 | 2026-12-18 | Bloque `1.2`: usar **HTML5 semántico nativo + Tailwind v4** en `components/ui/` y evaluar `react-aria-components` solo bajo demanda. | Para controles simples HTML5 nativo es más liviano y directo (0 dependencias extra); `react-aria-components` se reserva para widgets complejos (`DatePicker`, `ComboBox`, `Tabs`, etc.). |
 | 2026-12-18 | Incorporados requisitos previos de publicación en tiendas (2027) en Etapas 1, 2, 3 (`3.5`) y 4. | Evitar retrabajo y bloqueos al lanzar la app móvil: páginas legales + `/eliminar-cuenta` web, endpoint de borrado in-app, `provider` listo para RevenueCat, trámite D-U-N-S previo, `expo-secure-store`, Sentry, Maestro y SDKs 2027. |
+| 2026-12-18 | Hosting fijado en **solo Netlify** (nunca Vercel); Etapa 1 dividida en **1A** (Prototipo navegable + PWA con datos ficticios) y **1B** (Supabase real); incluido *Legado Activo* para reunión de fondos. | Contraste de `manual-web.txt`, `primeras-10-tareas.txt` y `prompt maestro.txt` (ver `contraste-documentos-producto.md`): permite avanzar sin bloqueo de Supabase, validar con usuarios y presentar a empresa con costo \$0 en tiers gratuitos. |

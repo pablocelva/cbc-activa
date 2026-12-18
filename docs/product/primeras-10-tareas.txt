@@ -1,0 +1,52 @@
+Hola, te compartimos las primeras 10 tareas para comenzar el desarrollo del Centro de Bienestar Cerebral (CBC).
+
+Objetivo de la primera etapa: contar con un prototipo navegable de la página web y la aplicación que nos permita visualizar la experiencia completa de un cliente.
+
+1. Arquitectura tecnológica
+Definir las tecnologías que utilizaremos para la página web, aplicación, API y base de datos, priorizando una solución económica y escalable.
+
+2. Identidad visual
+Incorporar el logotipo del CBC, colores verde petróleo, beige y blanco. Diseñar interfaces accesibles, elegantes y fáciles de utilizar por personas mayores.
+
+3. Página web principal
+Diseñar la página de inicio con nuestra propuesta de valor, presentación del CBC, seis dimensiones, servicios y botones de contratación.
+
+4. Planes y suscripciones
+Diseñar la presentación de nuestros dos planes:
+
+- Básico: $10.990 mensuales.
+- Premium: $39.990 mensuales, incluyendo acompañamiento profesional y atención domiciliaria.
+
+5. Registro e inicio de sesión
+Diseñar las pantallas de inscripción, creación de cuenta, consentimiento informado e ingreso a la plataforma.
+
+6. Pantalla principal de la aplicación
+Diseñar el menú de navegación del cliente, incorporando:
+
+- Mi perfil.
+- Mi Proyecto de Vida.
+- Mis seis dimensiones.
+- Ludoteca.
+- Mi progreso.
+- Mis puntos y canjes.
+
+7. Plan Individual de Envejecimiento Activo
+Diseñar las pantallas de caracterización inicial, perfil de las seis dimensiones, definición de metas personales y actividades.
+
+8. Ludoteca digital
+Diseñar la vitrina de los siete juegos del CBC y una primera demostración interactiva del Solitario CBC o Memorias de nuestra costa.
+
+9. Seguimiento y recompensas
+Diseñar las pantallas de indicadores de avance, historial de actividades, puntos acumulados, vitrina de canjes y recordatorios de descanso de CBC Consciente.
+
+10. Integración del primer prototipo navegable
+Conectar todas las pantallas para simular el recorrido de un cliente: ingresar a la web, seleccionar un plan, registrarse, entrar a la aplicación, construir su proyecto vital, jugar y revisar sus avances.
+
+Primer entregable esperado:
+Un enlace que nos permita navegar por el prototipo de la web y la aplicación desde el computador y el celular.
+
+En esta primera etapa podemos trabajar con datos ficticios. No necesitamos todavía pagos reales, instrumentos clínicos activos ni todas las funcionalidades programadas.
+
+Validaremos juntos el diseño y la experiencia del cliente antes de avanzar al desarrollo funcional.
+
+Por favor, indícanos el plazo estimado para entregar este primer prototipo.
