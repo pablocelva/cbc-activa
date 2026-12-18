@@ -1,0 +1,10 @@
+# Configuración de despliegue en Netlify (Next.js 16 App Router)
+# Netlify detecta Next.js automáticamente y aplica el runtime oficial de Next.js.
+
+[build]
+  command = "pnpm build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24.24.0"
+  PNPM_FLAGS = "--frozen-lockfile"

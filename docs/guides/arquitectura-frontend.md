@@ -142,3 +142,21 @@ components/ + lib/ + types/   ──▶   features/   ──▶   app/
   - Usar `<Link>` de `next/link` para navegación interna (evitar `<a>` y `<button onClick={() => router.push(...)}>`).
 - **Accesibilidad (público adulto mayor):** objetivo mínimo **WCAG 2.2 AA** (contraste ≥ 4.5:1, `htmlFor`/`id` en todos los controles, `focus-visible`, `aria-hidden="true"` en iconos/emojis decorativos).
 - **Adopción gradual:** no mover todo de golpe en Etapa 0; migrar hacia `features/` y Route Groups progresivamente en Etapa 1 (empezando por `auth` y `seniors`).
+
+---
+
+## 8. Mapa Actual del Repositorio *(Referencia Etapa 1A)*
+
+| Capa / Ruta | Archivos clave | Responsabilidad |
+| :--- | :--- | :--- |
+| **`app/(public)/`** | `layout.tsx`, `page.tsx`, `quienes-somos`, `metodologia`, `personas-y-familias`, `encuentro-entre-aguas`, `empresas-y-convenios`, `ciencia-y-sociedad`, `contacto`, `preguntas-frecuentes`, `privacidad`, `terminos`, `soporte`, `eliminar-cuenta`, `login`, `registro` | Web pública comercial, SEO territorial (Antofagasta), captación, legales y acceso. |
+| **`app/(portal)/mi-cbc/`** | `layout.tsx`, `page.tsx`, `perfil`, `proyecto-de-vida`, `dimensiones`, `ludoteca`, `ludoteca/memorias-de-nuestra-costa`, `progreso`, `puntos` | Prototipo navegable del área cliente con datos ficticios (`noindex`). |
+| **`app/(dashboard)/`** | `layout.tsx`, `admin/page.tsx`, `personas-mayores/{page,nuevo,[id]}` | Panel institucional y gestión de personas mayores conectado a Supabase. |
+| **`app/` raíz** | `layout.tsx`, `globals.css`, `error.tsx`, `not-found.tsx`, `loading.tsx`, `icon.svg`, `favicon.ico`, `manifest.ts`, `robots.ts`, `sitemap.ts`, `diagnostico/page.tsx` | Raíz HTML, fuentes, tokens Tailwind v4, estados globales, PWA y SEO técnico. |
+| **`features/auth/`** | `types.ts`, `roles.ts`, `schemas.ts`, `queries.ts` (`server-only`), `actions.ts`, `components/{LoginForm,RegisterForm,SignOutButton,UnauthorizedState}.tsx` | Autenticación, DAL de membresías y redirección por rol. |
+| **`features/seniors/`** | `types.ts`, `constants.ts`, `schemas.ts`, `queries.ts` (`server-only`), `components/{SeniorStats,SeniorSearchForm,SeniorList,SeniorForm,SeniorDetailCard}.tsx` | Listado paginado, búsqueda, validación Zod, creación y ficha individual. |
+| **`features/contact/`** | `schemas.ts`, `actions.ts`, `components/ContactTabs.tsx` | 3 formularios públicos diferenciados (Personas, Comunidad, Instituciones). |
+| **`features/games/`** | `catalog.ts`, `memory-engine.ts`, `points.ts`, `components/MemoryGame.tsx` | Vitrina de 7 juegos, motor puro de memoria y reglas de puntos 5+5 idempotentes. |
+| **`features/portal/`** | `mock-data.ts`, `components/LifeProjectNotebook.tsx` | Fixtures ficticios de Etapa 1A y cuaderno privado interactivo. |
+| **`components/`** | `ui/*`, `layout/*`, `public/ActivityCatalog.tsx` | Primitivos accesibles sin lógica de negocio y estructura visual compartida. |
+| **`lib/`** | `site-config.ts`, `plans.ts`, `dimensions.ts`, `activities-catalog.ts`, `env.ts`, `supabase/{client,server,proxy}.ts` | Configuración centralizada, catálogos y clientes Supabase. |

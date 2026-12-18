@@ -1,7 +1,7 @@
 # Roadmap y Plan Maestro por Etapas — CBC Activa
 
 > **Última actualización:** 18 de diciembre de 2026  
-> **Estado actual:** Etapa 1A en curso (`1A.1`–`1A.3` completados; base `1.1`–`1.4` completados; Etapa 0 en 5/6 con `0.5` en pausa por acceso a Supabase)  
+> **Estado actual:** **Etapa 1A completada** (`1A.1`–`1A.4` ✅, listo para desplegar en Netlify); Etapa 1B y `0.5` en pausa por acceso a Supabase  
 > **Stack objetivo (Propuesta A):** Next.js 16 + NestJS + TypeScript + Zod + PostgreSQL (Supabase) + PWA (Etapa 1A) / React Native (Expo, Etapa 4) + Resend + Supabase Storage (privado) / Cloudinary (público opcional) · **Hosting: solo Netlify (nunca Vercel)**  
 > **Modo de trabajo:** 1 lead dev ejecutando las primeras fases en solitario; incorporación progresiva del colaborador en Etapa 1 (con PRs, CI y componentes base accesibles).  
 > **Mantenimiento:** este documento es vivo; actualizar los estados (`⬜` / `🔄` / `✅`) al completar cada bloque y registrar cualquier ajuste de alcance o arquitectura en la tabla de la sección final.
@@ -13,7 +13,7 @@
 | Etapa | Enfoque principal | Estimación* | Estado |
 | :--- | :--- | :---: | :---: |
 | **Etapa 0** | Base sólida, seguridad, a11y, SEO y CI | ~1–2 semanas | 🔄 **En curso (5/6; 0.5 en pausa)** |
-| **Etapa 1** | Base técnica (`1.1`–`1.4`) + **1A** Prototipo navegable/PWA + **1B** Supabase real | ~6–8 semanas | 🔄 **En curso (7/13)** |
+| **Etapa 1** | Base técnica (`1.1`–`1.4`) + **1A** Prototipo navegable/PWA + **1B** Supabase real | ~6–8 semanas | 🔄 **En curso (8/13 — 1A completa ✅)** |
 | **Etapa 2** | Backend dedicado (NestJS) + Pasarela de pagos | ~4–6 semanas | ⬜ Pendiente |
 | **Etapa 3** | Progreso, actividades y dinámicas/juegos | ~4–6 semanas | ⬜ Pendiente |
 | **Etapa 4** | App móvil con React Native (Expo) | ~6–8 semanas | ⬜ Pendiente |
@@ -50,7 +50,7 @@
 - ✅ **1A.1 Identidad oficial, config centralizada y base PWA:** paleta oficial (`#126E73`, `#F4F1EB`, `#24363A`, `#16858B`, `#4389B0`, `#B68B36` + variantes oscurecidas `-ink` para WCAG 2.2 AA), tipografías **`Montserrat`** + **`Atkinson Hyperlegible`**, texto base `18px`, selector de tamaño de texto (`FontSizeControl`: `A-`/`A`/`A+` persistido en `localStorage`), `lib/site-config.ts` (`CBC` / `Mi CBC`), `lib/plans.ts` (`Básico $10.990` publicado, `Premium $39.990` con `isPublished: false`), `lib/dimensions.ts` (ambos sets guardados, `ACTIVE_DIMENSIONS` apuntando a `prompt maestro`), `app/manifest.ts` + íconos PWA (`180`/`192`/`512`), `PublicHeader`, `PublicFooter` y `app/(public)/layout.tsx`. Tests en `tests/unit/site-config.test.ts`.
 - ✅ **1A.2 Web pública comercial y páginas legales:** completadas **1A.2a** (`/quienes-somos`, `/metodologia`, `/personas-y-familias` + catálogo de 24 actividades con TDD, `/encuentro-entre-aguas`, `/empresas-y-convenios` con **Legado Activo**, `/ciencia-y-sociedad`) y **1A.2b** (`/contacto` con 3 formularios —Personas, Comunidad, Instituciones— en `features/contact/` con TDD en Zod, sin campos clínicos y en modo prototipo sin loguear PII; `/preguntas-frecuentes`, `/privacidad`, `/terminos`, `/soporte` con guía PWA, `/eliminar-cuenta` y `app/sitemap.ts` actualizado).
 - ✅ **1A.3 Prototipo del área cliente (`Mi CBC`) y registro con datos ficticios:** creada página `/registro` (enlazada desde `/login`, con `registerSchema` TDD, toggle de contraseña `aria-pressed` y consentimiento informado en modo prototipo sin guardar PII); creado Route Group `app/(portal)/mi-cbc/` (`PortalSidebar`, banner fijo de datos ficticios, `robots.txt` disallow) con los 6 módulos (*Inicio* con *CBC Consciente*, *Mi perfil*, *Mi Proyecto de Vida* cuaderno privado interactivo, *Mis seis dimensiones y PIEA* sin puntaje global, *Ludoteca* con vitrina de los 7 juegos + **demo jugable de *Memorias de nuestra costa***, *Mi progreso* sin rankings, *Mis puntos y canjes*). Motores puros `memory-engine.ts` y `points.ts` (5+5 pts idempotentes) con TDD.
-- ⬜ **1A.4 Despliegue en Netlify y validación:** publicar enlace navegable para PC y celular en **Netlify** (con guía de instalación PWA para Android/iPhone), actualizar `app/sitemap.ts`, sumar tests `axe-core` locales y validar con el equipo y 3–5 personas mayores.
+- ✅ **1A.4 Despliegue en Netlify y validación:** creados `netlify.toml` (Node `24.24.0`, `pnpm build`), favicon oficial `CBC` (`app/icon.svg` + `app/favicon.ico`), `README.md` actualizado con guía de despliegue en Netlify y suite ampliada de tests `axe-core` locales (`tests/a11y/pages.a11y.test.tsx`). *(Pendiente solo conectar el repo en Netlify y validar el enlace con el equipo y 3–5 personas mayores.)*
 
 ### Etapa 1B — Conexión real a Supabase *(cuando haya acceso y `0.5` RLS)*
 - ⬜ **1.5 Consentimiento auditable (Ley 21.719 / Ley 20.584):** flujo completo (`pending` / `granted` / `revoked`) con registro de quién, cuándo, método y versión del texto legal validado por gestión/trabajo social; conectar las páginas legales de `1A.2` y activar **MFA** para profesionales y administradores.
@@ -117,10 +117,10 @@
 
 | Ítem | Valor temporal en Etapa 1A | Dónde se cambia | Estado |
 | :--- | :--- | :--- | :---: |
-| **Nombre de marca / portal** | `CBC` (web) y `Mi CBC` (área privada) vs. `MiRuta CBC` | `lib/site-config.ts` | ⏳ Pendiente confirmación |
+| **Nombre de marca / portal** | Sitio **`CBC`** confirmado; `MiRuta CBC` descartado. Portal temporal `Mi CBC` *(nombre definitivo de la app por definir)* | `lib/site-config.ts` | ✅ Sitio / ⏳ Nombre app |
 | **Plan Premium visible** | `Básico $10.990` activo; `Premium $39.990` oculto (`isPublished: false`) | `lib/plans.ts` | ⏳ Pendiente confirmación |
-| **Las 6 dimensiones oficiales** | Ambos sets guardados; activo el de `prompt maestro` *(vs. `manual-web`)* | `lib/dimensions.ts` (`ACTIVE_DIMENSIONS`) | ⏳ Pendiente confirmación |
-| **Empresas / *Legado Activo*** | Incluido en `/empresas-y-convenios` (sin logos falsos) para reunión de fondos | `lib/site-config.ts` / navegación | ⏳ Pendiente confirmación post-reunión |
+| **Las 6 dimensiones oficiales** | **Opción 1 (`prompt maestro`) confirmada** *(activa en `ACTIVE_DIMENSIONS`)* | `lib/dimensions.ts` | ✅ Confirmado |
+| **Empresas / *Legado Activo*** | **Confirmado visible** en portada, menú y `/empresas-y-convenios` (sin logos falsos) | `lib/site-config.ts` / navegación | ✅ Confirmado |
 | **Tipografía de texto** | `Atkinson Hyperlegible` *(alternativa: `Open Sans`)* | `app/layout.tsx` | 🧪 En prueba visual |
 | **Presupuesto de mantención** | En recálculo por el equipo *(antes: \$200.000 CLP/año)* | Define cuándo activar NestJS + tiendas | ⏳ En recálculo |
 
@@ -161,3 +161,5 @@ Para el sistema de diseño en `components/ui/` se adopta **HTML5 semántico nati
 | 2026-12-18 | Incorporados requisitos previos de publicación en tiendas (2027) en Etapas 1, 2, 3 (`3.5`) y 4. | Evitar retrabajo y bloqueos al lanzar la app móvil: páginas legales + `/eliminar-cuenta` web, endpoint de borrado in-app, `provider` listo para RevenueCat, trámite D-U-N-S previo, `expo-secure-store`, Sentry, Maestro y SDKs 2027. |
 | 2026-12-18 | Hosting fijado en **solo Netlify** (nunca Vercel); Etapa 1 dividida en **1A** (Prototipo navegable + PWA con datos ficticios) y **1B** (Supabase real); incluido *Legado Activo* para reunión de fondos. | Contraste de `manual-web.txt`, `primeras-10-tareas.txt` y `prompt maestro.txt` (ver `contraste-documentos-producto.md`): permite avanzar sin bloqueo de Supabase, validar con usuarios y presentar a empresa con costo \$0 en tiers gratuitos. |
 | 2026-12-18 | Integrado **`@vitest/coverage-v8`** (`pnpm test:coverage`, umbral ≥ 70% sobre lógica pura) y política de **TDD pragmático** en CI y `AGENTS.md`. | Proteger validaciones Zod, roles, juegos y puntos desde los siguientes bloques sin frenar páginas estáticas de contenido. |
+| 2026-12-18 | Confirmaciones del equipo: **6 dimensiones Opción 1 (`prompt maestro`)**, **sitio `CBC`** (`MiRuta CBC` descartado; nombre definitivo de la app pendiente) y **pestaña Empresas / *Legado Activo* visible**. | Confirmación directa del equipo; coincide con la configuración ya activa en `lib/dimensions.ts` y `lib/site-config.ts`. |
+| 2026-12-18 | **Etapa 1A completada (`1A.4`).** Agregados `netlify.toml`, favicon oficial `CBC`, `README.md` y tests `axe-core` locales ampliados. | Dejar el prototipo navegable y PWA listo para publicar en Netlify y presentar a empresa y usuarios piloto. |

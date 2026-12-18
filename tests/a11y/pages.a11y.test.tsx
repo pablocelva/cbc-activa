@@ -1,0 +1,68 @@
+import { render } from "@testing-library/react";
+import { describe, it, vi } from "vitest";
+
+vi.mock("@/features/auth/actions", () => ({
+  signUpDemo: vi.fn(),
+  signIn: vi.fn(),
+  signOut: vi.fn(),
+}));
+import EmpresasYConveniosPage from "@/app/(public)/empresas-y-convenios/page";
+import MetodologiaPage from "@/app/(public)/metodologia/page";
+import PersonasYFamiliasPage from "@/app/(public)/personas-y-familias/page";
+import PreguntasFrecuentesPage from "@/app/(public)/preguntas-frecuentes/page";
+import QuienesSomosPage from "@/app/(public)/quienes-somos/page";
+import RegistroPage from "@/app/(public)/registro/page";
+import DimensionesPage from "@/app/(portal)/mi-cbc/dimensiones/page";
+import LudotecaPage from "@/app/(portal)/mi-cbc/ludoteca/page";
+import MiCbcHomePage from "@/app/(portal)/mi-cbc/page";
+import PuntosYCanjesPage from "@/app/(portal)/mi-cbc/puntos/page";
+import { ContactTabs } from "@/features/contact/components/ContactTabs";
+import { MemoryGame } from "@/features/games/components/MemoryGame";
+import { expectNoA11yViolations } from "./axe";
+
+describe("Accesibilidad — páginas públicas y prototipo Mi CBC", () => {
+  const staticPages = [
+    ["Quiénes somos", <QuienesSomosPage key="qs" />],
+    ["Metodología", <MetodologiaPage key="met" />],
+    ["Personas y familias (con catálogo)", <PersonasYFamiliasPage key="pf" />],
+    ["Empresas y convenios", <EmpresasYConveniosPage key="ec" />],
+    ["Preguntas frecuentes", <PreguntasFrecuentesPage key="faq" />],
+    ["Registro", <RegistroPage key="reg" />],
+    ["Mi CBC — Inicio", <MiCbcHomePage key="mc" />],
+    ["Mi CBC — Dimensiones y PIEA", <DimensionesPage key="dim" />],
+    ["Mi CBC — Ludoteca", <LudotecaPage key="lud" />],
+    ["Mi CBC — Puntos y canjes", <PuntosYCanjesPage key="pts" />],
+  ] as const;
+
+  for (const [name, element] of staticPages) {
+    it(`${name} no tiene violaciones de axe-core`, async () => {
+      const { container } = render(
+        <main id="contenido-principal">{element}</main>
+      );
+      await expectNoA11yViolations(container);
+    });
+  }
+
+  it.each(["personas", "comunidad", "instituciones"] as const)(
+    "Contacto (%s) no tiene violaciones de axe-core",
+    async (type) => {
+      const { container } = render(
+        <main id="contenido-principal">
+          <h1>Contacto</h1>
+          <ContactTabs initialType={type} />
+        </main>
+      );
+      await expectNoA11yViolations(container);
+    }
+  );
+
+  it("Juego Memorias de nuestra costa no tiene violaciones de axe-core", async () => {
+    const { container } = render(
+      <main id="contenido-principal">
+        <h1>Memorias de nuestra costa</h1>
+        <MemoryGame />
+      </main>
+    );
+    await expectNoA11yViolations(container);
+  });
+});
