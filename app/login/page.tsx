@@ -35,20 +35,22 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gray-50 p-6">
+    <main
+      id="contenido-principal"
+      tabIndex={-1}
+      className="flex min-h-screen items-center justify-center bg-gray-50 p-6"
+    >
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-sm">
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-gray-900">
-            CBC Activa
-          </h1>
-          <p className="mt-2 text-gray-500">
+          <p className="text-3xl font-bold text-gray-900">CBC Activa</p>
+          <p className="mt-2 text-gray-600">
             Bienestar · Autonomía · Participación
           </p>
         </div>
 
-        <h2 className="mb-2 text-xl font-semibold text-gray-900">
+        <h1 className="mb-2 text-xl font-semibold text-gray-900">
           Iniciar sesión
-        </h2>
+        </h1>
 
         <p className="mb-6 text-sm text-gray-600">
           Ingresa con tu cuenta para acceder a la plataforma.
@@ -56,37 +58,55 @@ export default function LoginPage() {
 
         <form onSubmit={handleLogin} className="space-y-5">
           <div>
-            <label className="mb-2 block text-sm font-medium text-gray-700">
-              Correo electrónico
+            <label
+              htmlFor="login-email"
+              className="mb-2 block text-sm font-medium text-gray-800"
+            >
+              Correo electrónico <span aria-hidden="true">*</span>
             </label>
             <input
+              id="login-email"
+              name="email"
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               required
               autoComplete="email"
-              className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-blue-600"
-              placeholder="tu correo electrónico"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="next"
+              className="min-h-12 w-full rounded-lg border border-gray-500 p-3 text-base text-gray-900"
+              placeholder="nombre@correo.cl"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-gray-700">
-              Contraseña
+            <label
+              htmlFor="login-password"
+              className="mb-2 block text-sm font-medium text-gray-800"
+            >
+              Contraseña <span aria-hidden="true">*</span>
             </label>
             <input
+              id="login-password"
+              name="password"
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               required
               autoComplete="current-password"
-              className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-blue-600"
+              enterKeyHint="done"
+              className="min-h-12 w-full rounded-lg border border-gray-500 p-3 text-base text-gray-900"
               placeholder="Tu contraseña"
             />
           </div>
 
           {error && (
-            <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+            <p
+              role="alert"
+              className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800"
+            >
               {error}
             </p>
           )}
@@ -94,7 +114,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-blue-700 p-3 font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+            className="min-h-12 w-full rounded-lg bg-blue-700 p-3 text-base font-semibold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "Ingresando..." : "Ingresar"}
           </button>

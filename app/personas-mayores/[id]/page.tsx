@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+
+export const metadata: Metadata = {
+  title: "Ficha de persona mayor",
+  robots: { index: false, follow: false },
+};
 
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -41,7 +47,11 @@ async function ContenidoFichaPersonaMayor({
 
   if (!memberships || memberships.length === 0) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-gray-50 p-6">
+      <main
+        id="contenido-principal"
+        tabIndex={-1}
+        className="flex min-h-screen items-center justify-center bg-gray-50 p-6"
+      >
         <div className="max-w-md rounded-2xl bg-white p-8 text-center shadow-sm">
           <h1 className="text-2xl font-bold text-gray-900">
             Acceso no autorizado
@@ -61,7 +71,11 @@ async function ContenidoFichaPersonaMayor({
   }
 
   return (
-    <main className="min-h-screen bg-gray-50 p-6 md:p-10">
+    <main
+      id="contenido-principal"
+      tabIndex={-1}
+      className="min-h-screen bg-gray-50 p-6 md:p-10"
+    >
       <div className="mx-auto max-w-5xl">
         <Link
           href="/personas-mayores"
@@ -108,8 +122,12 @@ export default function FichaPersonaMayorPage({
   return (
     <Suspense
       fallback={
-        <main className="min-h-screen bg-gray-50 p-10">
-          <p className="text-gray-600" role="status" aria-live="polite">
+        <main
+          id="contenido-principal"
+          tabIndex={-1}
+          className="min-h-screen bg-gray-50 p-10"
+        >
+          <p className="text-gray-600">
             Cargando ficha de persona mayor...
           </p>
         </main>

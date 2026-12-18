@@ -51,7 +51,11 @@ export default async function DiagnosticoPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-50 p-8">
+    <main
+      id="contenido-principal"
+      tabIndex={-1}
+      className="min-h-screen bg-gray-50 p-8"
+    >
       <div className="mx-auto max-w-xl rounded-2xl bg-white p-8 shadow-sm">
         <h1 className="mb-6 text-2xl font-bold text-gray-900">
           Diagnóstico CBC Activa
