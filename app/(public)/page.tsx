@@ -37,41 +37,65 @@ export default function Home() {
       </div>
 
       <ul className="mt-14 grid w-full max-w-4xl list-none gap-5 text-left md:grid-cols-3">
-        <li className="rounded-2xl border border-border border-t-4 border-t-personas bg-surface-card p-6 shadow-sm">
-          <div className="mb-3 text-3xl" aria-hidden="true">
-            🌱
+        <li className="flex flex-col justify-between rounded-2xl border border-border border-t-4 border-t-personas bg-surface-card p-6 shadow-sm">
+          <div>
+            <div className="mb-3 text-3xl" aria-hidden="true">
+              🌱
+            </div>
+            <h2 className="text-lg font-semibold text-ink">
+              Mi Plan de Bienestar Cerebral
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-ink-muted">
+              Acompañamiento personalizado para envejecer activamente, a tu
+              ritmo y respetando tus decisiones.
+            </p>
           </div>
-          <h2 className="text-lg font-semibold text-ink">
-            Mi Plan de Bienestar Cerebral
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-ink-muted">
-            Acompañamiento personalizado para envejecer activamente, a tu ritmo
-            y respetando tus decisiones.
-          </p>
+          <Link
+            href="/personas-y-familias"
+            className="mt-4 inline-block text-sm font-semibold text-personas-ink underline"
+          >
+            Ver programa <span aria-hidden="true">→</span>
+          </Link>
         </li>
 
-        <li className="rounded-2xl border border-border border-t-4 border-t-comunidad bg-surface-card p-6 shadow-sm">
-          <div className="mb-3 text-3xl" aria-hidden="true">
-            🤝
+        <li className="flex flex-col justify-between rounded-2xl border border-border border-t-4 border-t-comunidad bg-surface-card p-6 shadow-sm">
+          <div>
+            <div className="mb-3 text-3xl" aria-hidden="true">
+              🤝
+            </div>
+            <h2 className="text-lg font-semibold text-ink">
+              Encuentro Entre Aguas
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-ink-muted">
+              Espacios abiertos de aprendizaje, bienestar y participación
+              comunitaria entre generaciones.
+            </p>
           </div>
-          <h2 className="text-lg font-semibold text-ink">
-            Encuentro Entre Aguas
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-ink-muted">
-            Espacios abiertos de aprendizaje, bienestar y participación
-            comunitaria entre generaciones.
-          </p>
+          <Link
+            href="/encuentro-entre-aguas"
+            className="mt-4 inline-block text-sm font-semibold text-comunidad-ink underline"
+          >
+            Ver encuentros <span aria-hidden="true">→</span>
+          </Link>
         </li>
 
-        <li className="rounded-2xl border border-border border-t-4 border-t-empresas bg-surface-card p-6 shadow-sm">
-          <div className="mb-3 text-3xl" aria-hidden="true">
-            🧭
+        <li className="flex flex-col justify-between rounded-2xl border border-border border-t-4 border-t-empresas bg-surface-card p-6 shadow-sm">
+          <div>
+            <div className="mb-3 text-3xl" aria-hidden="true">
+              🧭
+            </div>
+            <h2 className="text-lg font-semibold text-ink">Legado Activo</h2>
+            <p className="mt-2 text-sm leading-6 text-ink-muted">
+              Preparación para la jubilación y transferencia intergeneracional
+              de saberes para empresas e instituciones.
+            </p>
           </div>
-          <h2 className="text-lg font-semibold text-ink">Legado Activo</h2>
-          <p className="mt-2 text-sm leading-6 text-ink-muted">
-            Preparación para la jubilación y transferencia intergeneracional de
-            saberes para empresas e instituciones.
-          </p>
+          <Link
+            href="/empresas-y-convenios"
+            className="mt-4 inline-block text-sm font-semibold text-empresas-ink underline"
+          >
+            Ver convenios <span aria-hidden="true">→</span>
+          </Link>
         </li>
       </ul>
 
