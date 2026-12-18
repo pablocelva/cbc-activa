@@ -8,17 +8,19 @@
     "pnpm": ">=10.33.2"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -H 127.0.0.1",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.1",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.5",
@@ -29,5 +31,11 @@
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.5",
     "typescript": "^6"
+  },
+  "pnpm": {
+    "overrides": {
+      "cross-spawn": ">=7.1.1",
+      "minimatch": ">=11.0.10"
+    }
   }
 }

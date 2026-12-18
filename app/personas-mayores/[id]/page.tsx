@@ -4,12 +4,21 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 async function ContenidoFichaPersonaMayor({
-  id,
+  params,
 }: {
-  id: string;
+  params: Promise<{ id: string }>;
 }) {
   await connection();
+
+  const { id } = await params;
+
+  if (!UUID_REGEX.test(id)) {
+    notFound();
+  }
 
   const supabase = await createClient();
 
@@ -21,10 +30,39 @@ async function ContenidoFichaPersonaMayor({
   if (authError || !user) {
     redirect("/login");
   }
+
+  const { data: memberships } = await supabase
+    .from("institution_memberships")
+    .select("institution_id")
+    .eq("user_id", user.id)
+    .eq("membership_status", "active")
+    .in("role", ["admin", "professional"])
+    .limit(1);
+
+  if (!memberships || memberships.length === 0) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-gray-50 p-6">
+        <div className="max-w-md rounded-2xl bg-white p-8 text-center shadow-sm">
+          <h1 className="text-2xl font-bold text-gray-900">
+            Acceso no autorizado
+          </h1>
+          <p className="mt-3 text-gray-600">
+            Tu cuenta no tiene permisos para consultar esta ficha.
+          </p>
+          <Link
+            href="/personas-mayores"
+            className="mt-6 inline-block font-semibold text-teal-700 hover:underline"
+          >
+            Volver a Personas mayores
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="min-h-screen bg-gray-50 p-6 md:p-10">
       <div className="mx-auto max-w-5xl">
-
         <Link
           href="/personas-mayores"
           className="text-sm font-medium text-teal-700 hover:underline"
@@ -42,8 +80,8 @@ async function ContenidoFichaPersonaMayor({
           </h1>
 
           <p className="mt-3 text-gray-600">
-            Información personal, preferencias y acompañamiento
-            para un envejecimiento activo.
+            Información personal, preferencias y acompañamiento para un
+            envejecimiento activo.
           </p>
         </header>
 
@@ -53,32 +91,31 @@ async function ContenidoFichaPersonaMayor({
           </h2>
 
           <p className="mt-4 text-gray-600">
-            En el siguiente paso conectaremos esta ficha con
-            los datos registrados en Supabase.
+            En el siguiente paso conectaremos esta ficha con los datos
+            registrados en Supabase.
           </p>
         </section>
-
       </div>
     </main>
   );
 }
-export default async function FichaPersonaMayorPage({
+
+export default function FichaPersonaMayorPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const { id } = await params;
   return (
     <Suspense
       fallback={
         <main className="min-h-screen bg-gray-50 p-10">
-          <p className="text-gray-600">
+          <p className="text-gray-600" role="status" aria-live="polite">
             Cargando ficha de persona mayor...
           </p>
         </main>
       }
     >
-      <ContenidoFichaPersonaMayor id={id} />
+      <ContenidoFichaPersonaMayor params={params} />
     </Suspense>
   );
 }

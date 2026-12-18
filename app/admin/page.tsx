@@ -4,6 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { signOut } from "@/app/actions/auth";
 
 const sections = [
   {
@@ -101,9 +102,9 @@ export default async function AdminPage() {
           <a href="#resumen" className="block rounded-lg bg-slate-700 px-4 py-3 text-sm font-medium">
             ◫ Resumen general
           </a>
-          <a href="/personas-mayores" className="block rounded-lg px-4 py-3 text-sm text-slate-200 hover:bg-slate-800">
+          <Link href="/personas-mayores" className="block rounded-lg px-4 py-3 text-sm text-slate-200 hover:bg-slate-800">
             🌱 Personas mayores
-          </a>
+          </Link>
           <a href="#profesionales" className="block rounded-lg px-4 py-3 text-sm text-slate-200 hover:bg-slate-800">
             🤝 Profesionales
           </a>
@@ -121,9 +122,14 @@ export default async function AdminPage() {
         <div className="mt-10 border-t border-slate-700 pt-5">
           <p className="text-xs text-slate-400">Sesión iniciada como</p>
           <p className="mt-1 break-all text-sm">{user.email}</p>
-          <Link href="/login" className="mt-4 inline-block text-sm text-slate-300 underline">
-            Ir al inicio de sesión
-          </Link>
+          <form action={signOut} className="mt-4">
+            <button
+              type="submit"
+              className="text-sm text-slate-300 underline hover:text-white"
+            >
+              Cerrar sesión
+            </button>
+          </form>
         </div>
       </aside>
 

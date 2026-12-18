@@ -56,7 +56,8 @@ export default function NuevoPerfilPage() {
       } = await supabase.auth.getUser();
 
       if (userError || !user) {
-        throw new Error("Tu sesión no está activa. Vuelve a iniciar sesión.");
+        setError("Tu sesión no está activa. Vuelve a iniciar sesión.");
+        return;
       }
 
       const { data: memberships, error: membershipError } = await supabase
@@ -67,12 +68,16 @@ export default function NuevoPerfilPage() {
         .eq("membership_status", "active")
         .limit(2);
 
-      if (membershipError) throw membershipError;
+      if (membershipError) {
+        setError("No se pudo verificar tu institución. Inténtalo nuevamente.");
+        return;
+      }
 
       if (!memberships || memberships.length !== 1) {
-        throw new Error(
+        setError(
           "No se pudo determinar una institución administrable para este usuario."
         );
+        return;
       }
 
       const interests = form.interests
@@ -99,16 +104,15 @@ export default function NuevoPerfilPage() {
           participation_modality: form.participation_modality || null,
         });
 
-      if (insertError) throw insertError;
+      if (insertError) {
+        setError("No fue posible guardar el perfil. Inténtalo nuevamente.");
+        return;
+      }
 
       router.push("/personas-mayores");
       router.refresh();
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "No fue posible guardar el perfil."
-      );
+    } catch {
+      setError("No fue posible guardar el perfil. Inténtalo nuevamente.");
     } finally {
       setLoading(false);
     }

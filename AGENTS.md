@@ -7,3 +7,38 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## CBC Activa — Convenciones y Arquitectura
+
+### Arquitectura (Bulletproof React + Next.js App Router)
+Seguir la guía completa en `docs/guides/arquitectura-frontend.md` (adopción gradual a partir de Etapa 1; no reorganizar de golpe sin confirmación):
+- **`app/` delgado:** solo routing, layouts, metadata, `<Suspense>` y composición. Evitar lógica de negocio, queries extensas o formularios grandes inline en `page.tsx`.
+- **Route Groups:** usar `(public)` y `(dashboard)` para agrupar rutas y compartir `layout.tsx` sin alterar la URL. Los componentes visuales de layout (`Sidebar`, `Header`, `Footer`) viven en `components/layout/`.
+- **`features/<dominio>/`:** vertical slices (`auth`, `seniors`, `activities`, `games`, `billing`). Crear subcarpetas (`api/`, `components/`, `hooks/`, `schemas/`, `types/`, `utils/`, `stores/`) **solo bajo demanda** (sin carpetas vacías).
+- **Flujo de dependencias unidireccional:** `components/ + lib/ + types/` → `features/` → `app/`.
+  - `components/ui/`, `lib/` y `types/` **nunca** importan desde `features/` ni `app/`.
+  - Una `feature` **no** importa directamente de otra `feature` (componer en `app/` o extraer lo común a `lib/` o `components/`).
+- **Ubicación de componentes:**
+  - Exclusivo de una ruta → `app/<ruta>/_components/` (o dentro de su `feature`).
+  - Compartido en un dominio → `features/<dominio>/components/`.
+  - Primitivo UI genérico sin lógica de negocio → `components/ui/`.
+  - Estructura de navegación compartida → `components/layout/`.
+
+### Seguridad, PII y Privacidad
+- El proyecto maneja PII de personas mayores y consentimiento (Ley 21.719 en Chile).
+- **Autorización:** `proxy.ts` solo refresca sesión (`getClaims()`) y realiza redirecciones optimistas de UX. La autorización real (`getUser()` + verificación de membresía/rol + RLS) siempre vive en el servidor (Server Components, Server Actions, DAL o API).
+- **Frontera servidor/cliente:** usar `import "server-only"` en módulos de servidor (como `lib/supabase/server.ts` y futuros DAL/queries). No usar non-null assertions (`!`) en variables de entorno; leer desde `lib/env.ts`.
+- **Errores:** nunca mostrar `error.message` crudo de Postgres/Supabase en la UI; mostrar mensajes genéricos seguros y registrar detalles técnicos solo en logs del servidor (sin PII).
+- **Rutas internas:** mantener `/diagnostico` bloqueada con `notFound()` en producción y protegida por rol `admin` en desarrollo.
+- **Storage y correos:** documentos privados/PII solo en buckets privados con Signed URLs (no Cloudinary). Nunca enviar PII ni datos sensibles en el cuerpo de correos electrónicos (ver `docs/proposals/estrategia-emails-resend.md`).
+
+### Next.js 16 y Accesibilidad (a11y)
+- Con `cacheComponents: true`, envolver cualquier acceso a `params`, `searchParams`, `cookies()`, `headers()`, `connection()` o datos dinámicos dentro de `<Suspense>`.
+- Usar `<Link>` de `next/link` para navegación interna (no `<a>` ni `<button onClick={() => router.push(...)}>`).
+- Público objetivo adulto mayor: cumplir mínimo **WCAG 2.2 AA** (contraste ≥ 4.5:1, `<label htmlFor>` + `id` en todos los controles, `focus-visible`, landmarks semánticos correctos, `aria-hidden="true"` en iconos/emojis decorativos).
+
+### Flujo de trabajo y herramientas
+- Gestor de paquetes: **`pnpm`** (`Node 24.24.0`, definido en `.nvmrc`, `.node-version` y `package.json`). No usar `npm` ni `yarn`.
+- **No** cambiar versiones globales de herramientas/Node ni ejecutar `pnpm install` sin consultar primero al usuario.
+- **No** eliminar archivos/vistas existentes del MVP sin confirmación; priorizar endurecer y refactorizar sobre lo existente.
+- Verificación antes de cerrar cambios: `pnpm typecheck`, `pnpm lint`, `pnpm build` y `pnpm audit`.
