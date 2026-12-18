@@ -2,12 +2,12 @@ export const instant = false;
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Alert } from "@/components/ui/Alert";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
-import { createClient } from "@/lib/supabase/server";
+import { UnauthorizedState } from "@/features/auth/components/UnauthorizedState";
+import { requireRole } from "@/features/auth/queries";
 
 export const metadata: Metadata = {
   title: "Panel de administración",
@@ -51,49 +51,19 @@ const sections = [
 export default async function AdminPage() {
   await connection();
 
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    redirect("/login");
-  }
-
-  const { data: membership } = await supabase
-    .from("institution_memberships")
-    .select("institution_id, role, membership_status")
-    .eq("user_id", user.id)
-    .eq("role", "admin")
-    .eq("membership_status", "active")
-    .maybeSingle();
+  const { membership } = await requireRole(["admin"]);
 
   if (!membership) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <Card className="max-w-md p-8 text-center">
-          <h1 className="text-2xl font-bold text-ink">Acceso no autorizado</h1>
-          <p className="mt-3 text-ink-muted">
-            Tu cuenta no tiene permisos de administrador para acceder a esta
-            sección.
-          </p>
-          <Link
-            href="/"
-            className="mt-6 inline-block font-semibold text-brand underline hover:text-brand-hover"
-          >
-            Volver al inicio
-          </Link>
-        </Card>
-      </div>
+      <UnauthorizedState
+        message="Tu cuenta no tiene permisos de administrador para acceder a esta sección."
+        backHref="/"
+        backLabel="Volver al inicio"
+      />
     );
   }
 
-  const { data: institution } = await supabase
-    .from("institutions")
-    .select("name, slug")
-    .eq("id", membership.institution_id)
-    .maybeSingle();
+  const institution = membership.institution;
 
   return (
     <>

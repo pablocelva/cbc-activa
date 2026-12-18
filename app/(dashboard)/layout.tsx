@@ -1,18 +1,14 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { signOut } from "@/app/actions/auth";
 import { DashboardFooter } from "@/components/layout/DashboardFooter";
 import { Sidebar } from "@/components/layout/Sidebar";
-import { createClient } from "@/lib/supabase/server";
+import { SignOutButton } from "@/features/auth/components/SignOutButton";
+import { getCurrentUser } from "@/features/auth/queries";
 
 async function SidebarSessionFooter() {
   await connection();
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
+  const user = await getCurrentUser();
   if (!user) {
     return null;
   }
@@ -21,14 +17,7 @@ async function SidebarSessionFooter() {
     <>
       <p className="text-xs text-brand-soft">Sesión iniciada como</p>
       <p className="mt-1 break-all text-sm text-white">{user.email}</p>
-      <form action={signOut} className="mt-4">
-        <button
-          type="submit"
-          className="min-h-10 text-sm text-brand-soft underline hover:text-white"
-        >
-          Cerrar sesión
-        </button>
-      </form>
+      <SignOutButton />
     </>
   );
 }
@@ -40,7 +29,9 @@ export default function DashboardLayout({
 }) {
   return (
     <div className="min-h-screen bg-surface md:flex">
-      <Suspense fallback={<div className="w-full bg-sidebar md:w-64 md:shrink-0" />}>
+      <Suspense
+        fallback={<div className="w-full bg-sidebar md:w-64 md:shrink-0" />}
+      >
         <Sidebar
           footer={
             <Suspense

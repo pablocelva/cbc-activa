@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Card } from "@/components/ui/Card";
-import { createClient } from "@/lib/supabase/server";
+import { UnauthorizedState } from "@/features/auth/components/UnauthorizedState";
+import { requireRole } from "@/features/auth/queries";
 
 export const metadata: Metadata = {
   title: "Ficha de persona mayor",
@@ -27,41 +28,15 @@ async function ContenidoFichaPersonaMayor({
     notFound();
   }
 
-  const supabase = await createClient();
+  const { membership } = await requireRole(["admin", "professional"]);
 
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
-
-  if (authError || !user) {
-    redirect("/login");
-  }
-
-  const { data: memberships } = await supabase
-    .from("institution_memberships")
-    .select("institution_id")
-    .eq("user_id", user.id)
-    .eq("membership_status", "active")
-    .in("role", ["admin", "professional"])
-    .limit(1);
-
-  if (!memberships || memberships.length === 0) {
+  if (!membership) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <Card className="max-w-md p-8 text-center">
-          <h1 className="text-2xl font-bold text-ink">Acceso no autorizado</h1>
-          <p className="mt-3 text-ink-muted">
-            Tu cuenta no tiene permisos para consultar esta ficha.
-          </p>
-          <Link
-            href="/personas-mayores"
-            className="mt-6 inline-block font-semibold text-brand underline hover:text-brand-hover"
-          >
-            Volver a Personas mayores
-          </Link>
-        </Card>
-      </div>
+      <UnauthorizedState
+        message="Tu cuenta no tiene permisos para consultar esta ficha."
+        backHref="/personas-mayores"
+        backLabel="Volver a Personas mayores"
+      />
     );
   }
 
