@@ -1,3 +1,5 @@
+/* Hallmark · v2.0.0 · mode: redesign · depth: full · genre: editorial · theme: brand (CBC Antofagasta) · hero: Split Editorial (/) */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 · weakest: R, replaced repeated card walls and emojis with editorial bands, hairlines, and native accordions */
 @import "tailwindcss";
 
 @theme {
@@ -59,6 +61,7 @@
 html {
   font-size: 112.5%;
   scroll-padding-top: 5.5rem;
+  overflow-x: clip;
 }
 
 html[data-font-scale="sm"] {
@@ -74,6 +77,7 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   line-height: 1.6;
+  overflow-x: clip;
 }
 
 h1,
@@ -81,6 +85,23 @@ h2,
 h3,
 h4 {
   font-family: var(--font-heading);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+/* Acordeones nativos <details>/<summary> */
+.cbc-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.cbc-accordion[open] .cbc-accordion-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cbc-accordion-chevron {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 :where(a:any-link, button, input, select, textarea, [tabindex="-1"]):focus-visible {

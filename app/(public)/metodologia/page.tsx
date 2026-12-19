@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Accordion } from "@/components/ui/Accordion";
 import { Alert } from "@/components/ui/Alert";
-import { Badge } from "@/components/ui/Badge";
 import { buttonStyles } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { ACTIVE_DIMENSIONS } from "@/lib/dimensions";
 import { siteConfig } from "@/lib/site-config";
 
@@ -59,99 +58,110 @@ const METHODOLOGY_STEPS = [
 ] as const;
 
 export default function MetodologiaPage() {
+  const dimensionAccordionItems = ACTIVE_DIMENSIONS.map((dimension, index) => ({
+    id: dimension.id,
+    meta: `Dimensión ${dimension.order}`,
+    title: dimension.name,
+    defaultOpen: index === 0,
+    content: <p>{dimension.shortDescription}</p>,
+  }));
+
   return (
-    <div className="mx-auto max-w-5xl px-6 py-14 md:py-18">
-      <header className="max-w-3xl">
-        <Badge variant="brand">Nuestra metodología</Badge>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-          Tu vida, tus decisiones, tu plan.
-        </h1>
-        <p className="mt-5 text-lg leading-8 text-ink-muted">
-          En el {siteConfig.fullName} entendemos que cada persona tiene una
-          historia, intereses, capacidades y proyectos diferentes. Por eso
-          construimos planes personalizados de envejecimiento activo,
-          considerando seis dimensiones del bienestar y respetando las
-          decisiones, preferencias y ritmos de cada participante.
-        </p>
-      </header>
-
-      <section className="mt-14">
-        <h2 className="text-2xl font-bold text-ink">
-          Un ciclo continuo con la persona al centro
-        </h2>
-        <p className="mt-2 text-base text-ink-muted">
-          Principio rector: “{siteConfig.seal}”
-        </p>
-
-        <ol className="mt-8 grid list-none gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {METHODOLOGY_STEPS.map((item) => (
-            <li key={item.step}>
-              <Card className="h-full p-5">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand font-heading text-sm font-bold text-white">
-                  {item.step}
-                </span>
-                <h3 className="mt-3 text-lg font-semibold text-ink">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-ink-muted">
-                  {item.description}
-                </p>
-              </Card>
-            </li>
-          ))}
-        </ol>
+    <div>
+      {/* Apertura editorial */}
+      <section className="mx-auto max-w-5xl px-6 py-14 md:py-20">
+        <div className="max-w-3xl">
+          <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            Tu vida, tus decisiones, tu plan.
+          </h1>
+          <p className="mt-5 text-lg leading-8 text-ink-muted">
+            En el {siteConfig.fullName} construimos planes personalizados de
+            envejecimiento activo a partir de seis dimensiones del bienestar,
+            respetando siempre las decisiones, preferencias y ritmos de cada
+            participante.
+          </p>
+        </div>
       </section>
 
-      <section className="mt-16">
-        <h2 className="text-2xl font-bold text-ink">
-          Las seis dimensiones del bienestar
-        </h2>
-        <p className="mt-2 max-w-3xl text-base text-ink-muted">
-          Abordamos el envejecimiento activo de forma integral, mirando a la
-          persona completa y no solo un aspecto aislado.
-        </p>
+      {/* Ciclo continuo en recorrido vertical numerado (reemplaza grilla de 7 cards) */}
+      <section className="border-y border-border bg-surface-card">
+        <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <h2 className="text-2xl font-bold leading-snug text-ink sm:text-3xl">
+                Un ciclo continuo con la persona al centro
+              </h2>
+              <p className="mt-4 text-base leading-7 text-ink-muted">
+                Principio rector: “{siteConfig.seal}”
+              </p>
+            </div>
 
-        <ol className="mt-8 grid list-none gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {ACTIVE_DIMENSIONS.map((dimension) => (
-            <li key={dimension.id}>
-              <Card className="h-full border-t-4 border-t-brand p-5">
-                <p className="text-xs font-semibold uppercase tracking-wide text-brand">
-                  Dimensión {dimension.order}
-                </p>
-                <h3 className="mt-2 text-lg font-semibold text-ink">
-                  {dimension.name}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-ink-muted">
-                  {dimension.shortDescription}
-                </p>
-              </Card>
-            </li>
-          ))}
-        </ol>
+            <ol className="list-none space-y-6 lg:col-span-8">
+              {METHODOLOGY_STEPS.map((item) => (
+                <li
+                  key={item.step}
+                  className="flex items-start gap-4 border-b border-border pb-6 last:border-b-0 last:pb-0"
+                >
+                  <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand font-heading text-sm font-bold text-white">
+                    {item.step}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-lg font-bold text-ink">{item.title}</h3>
+                    <p className="mt-1 text-base leading-7 text-ink-muted">
+                      {item.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </section>
 
-      <Alert
-        variant="info"
-        title="Alcance de nuestro acompañamiento"
-        className="mt-12 p-6"
-      >
-        {siteConfig.medicalDisclaimer}
-      </Alert>
+      {/* Seis dimensiones dosificadas en acordeón accesible (reemplaza 6 cards repetidas) */}
+      <section className="mx-auto max-w-5xl px-6 py-16 md:py-20">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <h2 className="text-2xl font-bold leading-snug text-ink sm:text-3xl">
+              Las seis dimensiones del bienestar
+            </h2>
+            <p className="mt-4 text-base leading-7 text-ink-muted">
+              Abordamos el envejecimiento activo de forma integral, mirando a la
+              persona completa. Selecciona cada dimensión para leer su enfoque.
+            </p>
+          </div>
 
-      <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-        <Link
-          href="/personas-y-familias"
-          className={buttonStyles({ variant: "primary", size: "lg" })}
+          <div className="lg:col-span-8">
+            <Accordion
+              items={dimensionAccordionItems}
+              groupName="dimensiones-cbc"
+            />
+          </div>
+        </div>
+
+        <Alert
+          variant="info"
+          title="Alcance de nuestro acompañamiento"
+          className="mt-14 p-6"
         >
-          Explorar Mi Plan de Bienestar Cerebral
-        </Link>
-        <Link
-          href="/contacto?tipo=personas"
-          className={buttonStyles({ variant: "secondary", size: "lg" })}
-        >
-          Solicitar orientación
-        </Link>
-      </div>
+          {siteConfig.medicalDisclaimer}
+        </Alert>
+
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <Link
+            href="/personas-y-familias"
+            className={buttonStyles({ variant: "primary", size: "lg" })}
+          >
+            Explorar Mi Plan de Bienestar Cerebral
+          </Link>
+          <Link
+            href="/contacto?tipo=personas"
+            className={buttonStyles({ variant: "secondary", size: "lg" })}
+          >
+            Solicitar orientación
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

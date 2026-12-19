@@ -1,107 +1,219 @@
 import Link from "next/link";
 import { buttonStyles } from "@/components/ui/Button";
+import { IconCompass, IconSprout, IconWaves } from "@/components/ui/Icons";
 import { siteConfig } from "@/lib/site-config";
 
+const PROGRAMS = [
+  {
+    id: "personas",
+    title: "Mi Plan de Bienestar Cerebral",
+    audience: "Personas y familias",
+    description:
+      "Acompañamiento personalizado para envejecer activamente, a tu ritmo y respetando tus decisiones.",
+    href: "/personas-y-familias",
+    cta: "Explorar Mi Plan",
+    accentBorder: "border-l-personas",
+    accentText: "text-personas-ink",
+    accentBg: "bg-personas-soft",
+    Icon: IconSprout,
+  },
+  {
+    id: "comunidad",
+    title: "Encuentro Entre Aguas",
+    audience: "Comunidad y territorio",
+    description:
+      "Espacios abiertos de aprendizaje, bienestar y participación comunitaria entre generaciones.",
+    href: "/encuentro-entre-aguas",
+    cta: "Ver encuentros comunitarios",
+    accentBorder: "border-l-comunidad",
+    accentText: "text-comunidad-ink",
+    accentBg: "bg-comunidad-soft",
+    Icon: IconWaves,
+  },
+  {
+    id: "empresas",
+    title: "Legado Activo",
+    audience: "Empresas e instituciones",
+    description:
+      "Preparación para la jubilación y transferencia intergeneracional de saberes para empresas e instituciones.",
+    href: "/empresas-y-convenios",
+    cta: "Conocer convenios institucionales",
+    accentBorder: "border-l-empresas",
+    accentText: "text-empresas-ink",
+    accentBg: "bg-empresas-soft",
+    Icon: IconCompass,
+  },
+] as const;
+
 export default function Home() {
+  const visiblePrograms = siteConfig.features.showCompaniesProgram
+    ? PROGRAMS
+    : PROGRAMS.filter((item) => item.id !== "empresas");
+
   return (
-    <section className="mx-auto flex max-w-5xl flex-col items-center px-6 py-16 text-center md:py-20">
-      <div className="mb-6 rounded-full bg-brand-soft px-5 py-2 text-sm font-medium text-brand-strong">
-        {siteConfig.tagline}
-      </div>
+    <div>
+      {/* Hero editorial asimétrico: mensaje + acciones a la izquierda, mapa de programas a la derecha */}
+      <section className="mx-auto max-w-6xl px-6 py-12 md:py-20">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
+            <h1 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
+              Tu historia continúa. Tu bienestar cerebral también.
+            </h1>
 
-      <h1 className="max-w-3xl text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
-        Tu historia continúa. Tu bienestar cerebral también.
-      </h1>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-ink-muted">
+              Acompañamos a las personas a construir una vida activa, autónoma y
+              con sentido, integrando ciencia, tecnología y comunidad en{" "}
+              {siteConfig.location}.
+            </p>
 
-      <p className="mt-6 max-w-2xl text-lg leading-8 text-ink-muted">
-        Acompañamos a las personas a construir una vida activa, autónoma y con
-        sentido, integrando ciencia, tecnología y comunidad en{" "}
-        {siteConfig.location}.
-      </p>
-
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <Link
-          href="/personas-y-familias"
-          className={buttonStyles({ variant: "primary", size: "lg" })}
-        >
-          Conoce nuestros programas
-        </Link>
-        {siteConfig.features.showCompaniesProgram && (
-          <Link
-            href="/empresas-y-convenios"
-            className={buttonStyles({ variant: "secondary", size: "lg" })}
-          >
-            Solicitar una propuesta institucional
-          </Link>
-        )}
-      </div>
-
-      <ul className="mt-14 grid w-full max-w-4xl list-none gap-5 text-left md:grid-cols-3">
-        <li className="flex flex-col justify-between rounded-2xl border border-border border-t-4 border-t-personas bg-surface-card p-6 shadow-sm">
-          <div>
-            <div className="mb-3 text-3xl" aria-hidden="true">
-              🌱
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/personas-y-familias"
+                className={buttonStyles({ variant: "primary", size: "lg" })}
+              >
+                Conoce nuestros programas
+              </Link>
+              {siteConfig.features.showCompaniesProgram && (
+                <Link
+                  href="/empresas-y-convenios"
+                  className={buttonStyles({ variant: "secondary", size: "lg" })}
+                >
+                  Solicitar una propuesta institucional
+                </Link>
+              )}
             </div>
-            <h2 className="text-lg font-semibold text-ink">
-              Mi Plan de Bienestar Cerebral
+          </div>
+
+          <aside
+            aria-label="Accesos directos a programas del CBC"
+            className="rounded-2xl border border-border bg-surface-card p-6 shadow-sm lg:col-span-5"
+          >
+            <p className="text-sm font-semibold text-ink-muted">
+              Tres caminos según tu necesidad
+            </p>
+
+            <ul className="mt-4 list-none divide-y divide-border">
+              {visiblePrograms.map((program) => {
+                const { Icon } = program;
+                return (
+                  <li key={program.id} className="py-3.5 first:pt-1 last:pb-1">
+                    <Link
+                      href={program.href}
+                      className="group flex items-start gap-3.5 rounded-lg p-1.5 transition-colors hover:bg-surface"
+                    >
+                      <span
+                        className={[
+                          "mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg",
+                          program.accentBg,
+                          program.accentText,
+                        ].join(" ")}
+                      >
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block font-heading text-base font-bold text-ink group-hover:text-brand">
+                          {program.title}
+                        </span>
+                        <span className="mt-0.5 block text-sm text-ink-muted">
+                          {program.audience}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      {/* Banda editorial sobre papel claro: detalle escaneable de los programas sin tarjetas repetidas */}
+      <section className="border-y border-border bg-surface-card">
+        <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <h2 className="text-2xl font-bold leading-snug text-ink sm:text-3xl">
+                Programas pensados para cada etapa
+              </h2>
+              <p className="mt-4 text-base leading-7 text-ink-muted">
+                {siteConfig.tagline}. Cada programa comparte nuestra metodología
+                centrada en la persona y su proyecto de vida.
+              </p>
+              <Link
+                href="/metodologia"
+                className="mt-6 inline-block text-base font-semibold text-brand underline underline-offset-4 hover:text-brand-hover"
+              >
+                Conocer la metodología CBC
+              </Link>
+            </div>
+
+            <ul className="list-none divide-y divide-border lg:col-span-8">
+              {visiblePrograms.map((program) => {
+                const { Icon } = program;
+                return (
+                  <li
+                    key={program.id}
+                    className={[
+                      "border-l-4 py-6 pl-5 first:pt-2 last:pb-2 sm:pl-6",
+                      program.accentBorder,
+                    ].join(" ")}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Icon className={["h-5 w-5", program.accentText].join(" ")} />
+                      <h3 className="text-xl font-bold text-ink">
+                        {program.title}
+                      </h3>
+                    </div>
+
+                    <p className="mt-2.5 max-w-2xl text-base leading-7 text-ink-muted">
+                      {program.description}
+                    </p>
+
+                    <Link
+                      href={program.href}
+                      className={[
+                        "mt-3 inline-block text-sm font-semibold underline underline-offset-4",
+                        program.accentText,
+                      ].join(" ")}
+                    >
+                      {program.cta}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Banda de cierre en verde petróleo profundo: propósito e invitación directa */}
+      <section className="bg-sidebar text-white">
+        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-16 md:flex-row md:items-center md:justify-between md:py-20">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-bold leading-snug text-white sm:text-3xl">
+              {siteConfig.purpose}
             </h2>
-            <p className="mt-2 text-sm leading-6 text-ink-muted">
-              Acompañamiento personalizado para envejecer activamente, a tu
-              ritmo y respetando tus decisiones.
+            <p className="mt-3 text-base leading-7 text-brand-soft">
+              “{siteConfig.seal}”
             </p>
           </div>
-          <Link
-            href="/personas-y-familias"
-            className="mt-4 inline-block text-sm font-semibold text-personas-ink underline"
-          >
-            Ver programa <span aria-hidden="true">→</span>
-          </Link>
-        </li>
 
-        <li className="flex flex-col justify-between rounded-2xl border border-border border-t-4 border-t-comunidad bg-surface-card p-6 shadow-sm">
-          <div>
-            <div className="mb-3 text-3xl" aria-hidden="true">
-              🤝
-            </div>
-            <h2 className="text-lg font-semibold text-ink">
-              Encuentro Entre Aguas
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-ink-muted">
-              Espacios abiertos de aprendizaje, bienestar y participación
-              comunitaria entre generaciones.
-            </p>
+          <div className="flex flex-col gap-3 sm:flex-row md:shrink-0">
+            <Link
+              href="/login"
+              className={buttonStyles({ variant: "primary", size: "lg" })}
+            >
+              Ingresar a {siteConfig.portalName}
+            </Link>
+            <Link
+              href="/contacto"
+              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-sidebar-border bg-sidebar-hover px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-brand"
+            >
+              Conversar con el equipo
+            </Link>
           </div>
-          <Link
-            href="/encuentro-entre-aguas"
-            className="mt-4 inline-block text-sm font-semibold text-comunidad-ink underline"
-          >
-            Ver encuentros <span aria-hidden="true">→</span>
-          </Link>
-        </li>
-
-        <li className="flex flex-col justify-between rounded-2xl border border-border border-t-4 border-t-empresas bg-surface-card p-6 shadow-sm">
-          <div>
-            <div className="mb-3 text-3xl" aria-hidden="true">
-              🧭
-            </div>
-            <h2 className="text-lg font-semibold text-ink">Legado Activo</h2>
-            <p className="mt-2 text-sm leading-6 text-ink-muted">
-              Preparación para la jubilación y transferencia intergeneracional
-              de saberes para empresas e instituciones.
-            </p>
-          </div>
-          <Link
-            href="/empresas-y-convenios"
-            className="mt-4 inline-block text-sm font-semibold text-empresas-ink underline"
-          >
-            Ver convenios <span aria-hidden="true">→</span>
-          </Link>
-        </li>
-      </ul>
-
-      <p className="mt-12 text-sm font-medium text-ink-muted">
-        {siteConfig.purpose}
-      </p>
-    </section>
+        </div>
+      </section>
+    </div>
   );
 }
