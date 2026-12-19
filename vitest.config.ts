@@ -13,7 +13,7 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./tests/setup.ts"],
     include: ["**/*.test.{ts,tsx}"],
-    exclude: ["node_modules", ".next", "tests/a11y/**"],
+    exclude: ["node_modules", ".next", "tests/a11y/**", "tests/e2e/**"],
     coverage: {
       provider: "v8",
       reportsDirectory: "./coverage",

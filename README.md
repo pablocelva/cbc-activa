@@ -9,6 +9,7 @@ Plataforma web institucional, prototipo **PWA** instalable y base de gestión pa
 ![Zod](https://img.shields.io/badge/Zod-4-3E67B1?style=flat-square&logo=zod&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-5-6E9F18?style=flat-square&logo=vitest&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-1.66-2EAD33?style=flat-square&logo=playwright&logoColor=white)
 ![axe-core](https://img.shields.io/badge/axe--core-4.14-126E73?style=flat-square)
 ![Node.js](https://img.shields.io/badge/Node.js-24.24.0-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)
 ![pnpm](https://img.shields.io/badge/pnpm-10-F69220?style=flat-square&logo=pnpm&logoColor=white)
@@ -24,7 +25,7 @@ Plataforma web institucional, prototipo **PWA** instalable y base de gestión pa
 El proyecto se ejecuta bajo una estrategia evolutiva por etapas ([ver roadmap completo](docs/proposals/roadmap-etapas.md)):
 
 - **Etapa 0 (5/6 ✅):** endurecimiento de seguridad, accesibilidad base, SEO, CI/CD y testing. *(`0.5` migraciones/RLS de Supabase en pausa a la espera de acceso directo al proyecto).*
-- **Etapa 1A — Prototipo navegable + PWA (4/4 ✅):** sitio público comercial completo (13 rutas), catálogo filtrable de 24 actividades, 3 formularios de contacto con Zod, página de registro (`/registro`), prototipo del área cliente **Mi CBC** (`/mi-cbc/**`) con 6 módulos y demo jugable de **Memorias de nuestra costa** (datos 100% ficticios). Listo para despliegue en **Netlify**.
+- **Etapa 1A — Prototipo navegable + PWA (`1A.1`–`1A.7` ✅):** sitio público comercial completo (13 rutas con sistema editorial y acordeones accesibles), catálogo filtrable de 24 actividades, 3 formularios de contacto con Zod, registro (`/registro`), prototipo del área cliente **Mi CBC** (`/mi-cbc/**`) con 6 módulos, **5 de 7 juegos jugables** con 3 niveles de dificultad y persistencia local de demo, menú overlay móvil, sidebar contraíble con `@container` y borrador de modelo de datos. Desplegado en **Netlify**.
 - **Etapa 1B (en pausa por Supabase):** conexión real a PostgreSQL/RLS, consentimiento auditable, Resend (emails) y MFA para staff.
 - **Etapas 2–4 (planificadas):** API dedicada en NestJS (monorepo `pnpm`), pasarelas de pago (Flow / Mercado Pago), auditoría PII/ARCOP y app móvil con React Native (Expo).
 
@@ -48,8 +49,8 @@ flowchart TB
     AUTH["auth<br/>DAL, roles, actions, schemas"]
     SEN["seniors<br/>queries, schemas, UI"]
     CON["contact<br/>3 formularios Zod"]
-    GAM["games<br/>motor memoria + puntos"]
-    POR["portal<br/>fixtures y cuaderno"]
+    GAM["games<br/>5 motores + puntos"]
+    POR["portal<br/>demo-store y cuaderno"]
   end
 
   subgraph SHARED["Capa compartida (sin lógica de negocio)"]
@@ -69,11 +70,11 @@ flowchart TB
 ├── app/                 # Routing, layouts, metadata, Suspense, error/not-found/loading, manifest, robots, sitemap
 ├── features/            # Módulos de dominio (auth, seniors, contact, games, portal)
 ├── components/
-│   ├── ui/              # Primitivos accesibles (Button, Input, Select, Textarea, Card, Alert, Badge)
-│   ├── layout/          # PublicHeader, PublicFooter, Sidebar, PortalSidebar, FontSizeControl
+│   ├── ui/              # Primitivos accesibles (Button, Input, Select, Textarea, Card, Alert, Badge, Accordion, Icons)
+│   ├── layout/          # PublicHeader, PublicFooter, Sidebar, PortalSidebar, MobileNavDrawer, ScrollToTop, FontSizeControl
 │   └── public/          # ActivityCatalog (24 actividades)
 ├── lib/                 # site-config, plans, dimensions, activities-catalog, env, supabase/
-├── tests/               # unit/ (CI + coverage) y a11y/ (axe-core local)
+├── tests/               # unit/ (CI + coverage), a11y/ (axe-core jsdom) y e2e/ (Playwright + contraste real local)
 ├── docs/                # guides/, proposals/ y product/
 ├── .github/workflows/   # Pipeline CI (GitHub Actions)
 ├── netlify.toml         # Configuración de despliegue en Netlify
@@ -120,7 +121,7 @@ flowchart TB
 
 - **Enfoque TDD pragmático:** se aplica test-primero en **lógica de negocio** (esquemas Zod, motores de juegos, reglas de puntos idempotentes 5+5, roles/permisos, helpers puros). Las páginas estáticas de contenido se cubren con `typecheck`, `lint` y `axe-core`.
 - **Coverage (`@vitest/coverage-v8`):** medido únicamente sobre `lib/**/*.ts` y `features/**/*.ts` (excluyendo `types.ts`, fixtures y wrappers delgados de SDK/IO). **Umbral mínimo actual: 70%** en `statements`, `branches`, `functions` y `lines` *(Etapa 2: ≥ 85% en pagos y puntos)*.
-- **Accesibilidad automatizada:** `axe-core` `4.14.1` directo con 15 pruebas locales (`pnpm test:a11y`). El contraste real en navegador y flujos E2E (Playwright) se reservan para ejecución local en etapas posteriores para cuidar recursos de CI.
+- **Accesibilidad automatizada y E2E (solo local):** `axe-core` `4.14.1` en `jsdom` (`19` pruebas con `pnpm test:a11y`) + **Playwright** (`28` pruebas en Chromium escritorio y móvil con `pnpm test:e2e`, incluyendo auditoría real de `color-contrast` WCAG 2.2 AA y flujos críticos; fuera de CI para cuidar minutos).
 - **CI (GitHub Actions — `.github/workflows/ci.yml`):** se ejecuta en push/PR a `main` con `concurrency` y caché de `pnpm`. Corre: `pnpm install --frozen-lockfile` → `pnpm typecheck` (`next typegen && tsc --noEmit`) → `pnpm lint` → `pnpm test:coverage` → `pnpm build` → `pnpm audit --audit-level=high`.
 
 > Ver guía detallada de cómo escribir tests, exclusiones y pipeline en [docs/guides/testing-y-calidad.md](docs/guides/testing-y-calidad.md).
@@ -152,7 +153,9 @@ pnpm dev                     # Escucha solo en http://127.0.0.1:3000
 | `pnpm test` | Tests unitarios con Vitest |
 | `pnpm test:watch` | Vitest en modo interactivo |
 | `pnpm test:coverage` | Tests unitarios + reporte V8 (umbral ≥ 70%) |
-| `pnpm test:a11y` | Suite local de accesibilidad con `axe-core` |
+| `pnpm test:a11y` | Suite local de accesibilidad con `axe-core` (`jsdom`) |
+| `pnpm test:e2e` | Suite local E2E + contraste WCAG 2.2 AA real (Playwright) |
+| `pnpm test:e2e:ui` | Interfaz interactiva de Playwright en local |
 | `pnpm audit` | Auditoría de vulnerabilidades en dependencias |
 
 ### Variables de entorno y despliegue en Netlify
@@ -170,5 +173,5 @@ pnpm dev                     # Escucha solo en http://127.0.0.1:3000
 ## Documentación del proyecto
 
 - **Guías técnicas (`docs/guides/`):** [Arquitectura frontend](docs/guides/arquitectura-frontend.md) · [Testing y calidad](docs/guides/testing-y-calidad.md)
-- **Propuestas y roadmaps (`docs/proposals/`):** [Roadmap por etapas](docs/proposals/roadmap-etapas.md) · [Auditoría técnica 2026](docs/proposals/auditoria-tecnica-2026.md) · [Contraste de documentos de producto](docs/proposals/contraste-documentos-producto.md) · [Estrategia de correos (Resend)](docs/proposals/estrategia-emails-resend.md) · [Publicación en tiendas 2027](docs/proposals/roadmap-publicacion-tiendas-2027.md)
+- **Propuestas y roadmaps (`docs/proposals/`):** [Roadmap por etapas](docs/proposals/roadmap-etapas.md) · [Modelo de datos v1](docs/proposals/modelo-datos-v1.md) · [Auditoría técnica 2026](docs/proposals/auditoria-tecnica-2026.md) · [Contraste de documentos de producto](docs/proposals/contraste-documentos-producto.md) · [Estrategia de correos (Resend)](docs/proposals/estrategia-emails-resend.md) · [Publicación en tiendas 2027](docs/proposals/roadmap-publicacion-tiendas-2027.md)
 - **Producto (`docs/product/`):** documentos funcionales y manuales del equipo CBC.

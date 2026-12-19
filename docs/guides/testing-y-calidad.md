@@ -1,7 +1,7 @@
 # Guía de Testing, TDD, Coverage y CI/CD — CBC
 
-> **Stack de pruebas:** Vitest `5.1.x` · `@vitest/coverage-v8` · `@testing-library/react` · `@testing-library/jest-dom` · `axe-core` `4.14.x` · `jsdom`  
-> **Última actualización:** 18 de diciembre de 2026
+> **Stack de pruebas:** Vitest `5.1.x` · `@vitest/coverage-v8` · `@testing-library/react` · `@testing-library/jest-dom` · `axe-core` `4.14.x` · Playwright `1.66.x` + `@axe-core/playwright` · `jsdom`  
+> **Última actualización:** 19 de diciembre de 2026
 
 ---
 
@@ -29,17 +29,25 @@ tests/
 │   ├── activities-catalog.test.ts
 │   ├── auth-roles.test.ts
 │   ├── auth-schemas.test.ts
+│   ├── connections-engine.test.ts
 │   ├── contact-schemas.test.ts
+│   ├── demo-store.test.ts
 │   ├── env.test.ts
 │   ├── memory-engine.test.ts
 │   ├── points.test.ts
+│   ├── route-engine.test.ts
 │   ├── seniors-constants.test.ts
 │   ├── seniors-schemas.test.ts
-│   └── site-config.test.ts
-└── a11y/                            # Auditoría local con axe-core (NO corre en CI)
-    ├── axe.ts                       # Helper expectNoA11yViolations(container)
-    ├── home.a11y.test.tsx
-    └── pages.a11y.test.tsx
+│   ├── site-config.test.ts
+│   ├── stories-engine.test.ts
+│   └── words-engine.test.ts
+├── a11y/                            # Auditoría local rápida con axe-core en jsdom (NO corre en CI)
+│   ├── axe.ts                       # Helper expectNoA11yViolations(container)
+│   ├── home.a11y.test.tsx
+│   └── pages.a11y.test.tsx
+└── e2e/                             # Playwright solo local (Chromium escritorio + móvil, NO corre en CI)
+    ├── a11y-contrast.spec.ts        # Auditoría WCAG 2.2 AA real (incluye color-contrast)
+    └── critical-flows.spec.ts       # Flujos críticos: nav móvil, juego + puntos, contacto
 ```
 
 > **Por qué `afterEach(cleanup)` en `tests/setup.ts`:** Vitest está configurado sin `globals: true`. Sin `cleanup()` explícito, los renders de `@testing-library/react` permanecen montados entre tests y provocarían falsos positivos (por ejemplo `landmark-no-duplicate-main` en `axe-core`).
@@ -68,7 +76,17 @@ Si algún archivo de lógica cae por debajo del umbral, `pnpm test:coverage` fal
 En lugar de `vitest-axe` (`0.1.0`, wrapper antiguo), se usa **`axe-core` directo (`4.14.1`)** mediante `tests/a11y/axe.ts`.
 
 - **Ejecución:** `pnpm test:a11y` (usa `vitest.a11y.config.ts`, separado del script de CI).
-- **Regla desactivada en `jsdom`:** `color-contrast` está desactivada porque `jsdom` no renderiza CSS ni canvas para calcular contraste real. El contraste se audita en navegador real (DevTools / Playwright en local).
+- **Regla desactivada en `jsdom`:** `color-contrast` está desactivada porque `jsdom` no renderiza CSS ni canvas para calcular contraste real. El contraste real se valida con **Playwright** en Chromium (`tests/e2e/a11y-contrast.spec.ts`).
+
+### 4.1 Pruebas E2E y contraste real (Playwright solo local)
+
+Configurado en `playwright.config.ts` con dos proyectos (`chromium-desktop` 1280×800 y `chromium-mobile` Pixel 7), `workers: 2` y reutilización automática de `pnpm dev`.
+
+```bash
+pnpm exec playwright install chromium   # Solo la primera vez
+pnpm test:e2e                           # Corre 28 pruebas (22 contraste WCAG 2.2 AA + 6 flujos críticos)
+pnpm test:e2e:ui                        # Modo visual interactivo
+```
 - **Aislamiento de `server-only`:** al renderizar páginas/componentes que importan Server Actions con `import "server-only"`, mockear el módulo de acciones en el test:
   ```ts
   vi.mock("@/features/auth/actions", () => ({
@@ -127,4 +145,4 @@ describe("MiPagina — accesibilidad", () => {
   5. `pnpm build` *(con variables públicas placeholder para `NEXT_PUBLIC_SUPABASE_*`)*
   6. `pnpm audit --audit-level=high`
 
-> **Tests E2E (Playwright):** postergados para ejecución local en etapas posteriores para evitar consumo elevado de minutos en CI.
+> **Tests E2E (Playwright):** configurados en local (`pnpm test:e2e`), fuera de CI para evitar consumo elevado de minutos en GitHub Actions.

@@ -29,6 +29,7 @@ export function MobileNavDrawer({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLElement>(null);
+  const isOpeningRef = useRef(false);
   const [isOpen, setIsOpen] = useState(false);
 
   const openDrawer = useCallback(async () => {
@@ -36,6 +37,7 @@ export function MobileNavDrawer({
     const scroller = scrollerRef.current;
     if (!dialog || !scroller || dialog.open) return;
 
+    isOpeningRef.current = true;
     dialog.showModal();
 
     // Fallback para navegadores sin `scroll-initial-target: nearest` (Firefox/Safari).
@@ -56,6 +58,8 @@ export function MobileNavDrawer({
     const dialog = dialogRef.current;
     const scroller = scrollerRef.current;
     if (!dialog || !scroller || !dialog.open) return;
+
+    isOpeningRef.current = false;
 
     // En jsdom o entornos sin layout real (`offsetWidth === 0`), cerrar directo.
     if (scroller.offsetWidth === 0) {
@@ -83,9 +87,12 @@ export function MobileNavDrawer({
           const entry = entries.at(-1);
           if (!entry) return;
           if (entry.intersectionRatio < visibleThreshold) {
-            if (dialog.open) dialog.close();
-            setIsOpen(false);
+            if (!isOpeningRef.current) {
+              if (dialog.open) dialog.close();
+              setIsOpen(false);
+            }
           } else if (entry.intersectionRatio >= 0.99) {
+            isOpeningRef.current = false;
             setIsOpen(true);
           }
         },
