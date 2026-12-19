@@ -4,10 +4,28 @@ import { Alert } from "@/components/ui/Alert";
 import { Badge } from "@/components/ui/Badge";
 import { buttonStyles } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { IconPuzzle, IconWaves } from "@/components/ui/Icons";
+import {
+  IconBook,
+  IconGrid,
+  IconPuzzle,
+  IconWaves,
+} from "@/components/ui/Icons";
 import { GAMES_CATALOG } from "@/features/games/catalog";
 
 export const metadata: Metadata = { title: "Ludoteca digital" };
+
+function renderGameIcon(gameId: string) {
+  switch (gameId) {
+    case "memorias-de-nuestra-costa":
+      return <IconWaves className="h-5 w-5" />;
+    case "palabras-del-norte":
+      return <IconBook className="h-5 w-5" />;
+    case "conexiones":
+      return <IconGrid className="h-5 w-5" />;
+    default:
+      return <IconPuzzle className="h-5 w-5" />;
+  }
+}
 
 export default function LudotecaPage() {
   const playableGames = GAMES_CATALOG.filter((game) => game.available);
@@ -19,7 +37,8 @@ export default function LudotecaPage() {
         <h1 className="text-3xl font-bold text-ink">Ludoteca digital</h1>
         <p className="mt-2 text-base leading-7 text-ink-muted">
           Siete juegos diseñados para disfrutar, estimular la mente y jugar sin
-          apuro. Prueba las demos disponibles y explora lo que viene en camino.
+          apuro. Ya puedes probar tres dinámicas jugables con niveles de
+          dificultad ajustables.
         </p>
       </header>
 
@@ -32,8 +51,10 @@ export default function LudotecaPage() {
 
       {/* Juegos jugables destacados */}
       <section>
-        <h2 className="text-2xl font-bold text-ink">Disponibles para jugar</h2>
-        <div className="mt-5 grid gap-5 md:grid-cols-2">
+        <h2 className="text-2xl font-bold text-ink">
+          Disponibles para jugar ({playableGames.length})
+        </h2>
+        <div className="mt-5 grid gap-5 md:grid-cols-3">
           {playableGames.map((game) => (
             <Card
               key={game.id}
@@ -42,9 +63,9 @@ export default function LudotecaPage() {
               <div>
                 <div className="flex items-center justify-between gap-3">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-soft text-brand">
-                    <IconWaves className="h-5 w-5" />
+                    {renderGameIcon(game.id)}
                   </span>
-                  <Badge variant="success">Demo jugable</Badge>
+                  <Badge variant="success">3 niveles</Badge>
                 </div>
 
                 <h3 className="mt-4 text-xl font-bold text-ink">
@@ -53,7 +74,7 @@ export default function LudotecaPage() {
                 <p className="mt-1 text-sm font-semibold text-brand">
                   {game.focus}
                 </p>
-                <p className="mt-2 text-base leading-7 text-ink-muted">
+                <p className="mt-2 text-sm leading-6 text-ink-muted">
                   {game.description}
                 </p>
               </div>
@@ -63,7 +84,7 @@ export default function LudotecaPage() {
                   href={game.href}
                   className={buttonStyles({
                     variant: "primary",
-                    size: "lg",
+                    size: "md",
                     fullWidth: true,
                     className: "mt-6",
                   })}

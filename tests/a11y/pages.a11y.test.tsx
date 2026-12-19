@@ -17,7 +17,9 @@ import LudotecaPage from "@/app/(portal)/mi-cbc/ludoteca/page";
 import MiCbcHomePage from "@/app/(portal)/mi-cbc/page";
 import PuntosYCanjesPage from "@/app/(portal)/mi-cbc/puntos/page";
 import { ContactTabs } from "@/features/contact/components/ContactTabs";
+import { ConnectionsGame } from "@/features/games/components/ConnectionsGame";
 import { MemoryGame } from "@/features/games/components/MemoryGame";
+import { WordsGame } from "@/features/games/components/WordsGame";
 import { expectNoA11yViolations } from "./axe";
 
 describe("Accesibilidad — páginas públicas y prototipo Mi CBC", () => {
@@ -61,6 +63,26 @@ describe("Accesibilidad — páginas públicas y prototipo Mi CBC", () => {
       <main id="contenido-principal">
         <h1>Memorias de nuestra costa</h1>
         <MemoryGame />
+      </main>
+    );
+    await expectNoA11yViolations(container);
+  });
+
+  it("Juego Palabras del norte no tiene violaciones de axe-core", async () => {
+    const { container } = render(
+      <main id="contenido-principal">
+        <h1>Palabras del norte</h1>
+        <WordsGame />
+      </main>
+    );
+    await expectNoA11yViolations(container);
+  });
+
+  it("Juego Conexiones no tiene violaciones de axe-core", async () => {
+    const { container } = render(
+      <main id="contenido-principal">
+        <h1>Conexiones</h1>
+        <ConnectionsGame />
       </main>
     );
     await expectNoA11yViolations(container);

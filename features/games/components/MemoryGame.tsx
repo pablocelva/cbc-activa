@@ -6,10 +6,13 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import {
+  MEMORY_DIFFICULTIES,
   createMemoryState,
   flipMemoryCard,
+  getMemoryPairsForDifficulty,
   isMemoryGameWon,
   resolveMemoryMismatch,
+  type MemoryDifficulty,
   type MemoryGameState,
 } from "../memory-engine";
 import { awardSessionPoints, type PointsEntry } from "../points";
@@ -24,14 +27,18 @@ function createSeededRng(seed: number): () => number {
 }
 
 export function MemoryGame() {
-  const [pairsCount, setPairsCount] = useState<4 | 6>(4);
+  const [difficulty, setDifficulty] = useState<MemoryDifficulty>("desafio");
   const [sessionNumber, setSessionNumber] = useState(1);
   const [game, setGame] = useState<MemoryGameState>(() =>
-    createMemoryState(4, createSeededRng(42))
+    createMemoryState(
+      getMemoryPairsForDifficulty("desafio"),
+      createSeededRng(42)
+    )
   );
   const [ledger, setLedger] = useState<PointsEntry[]>([]);
   const [lastAwarded, setLastAwarded] = useState<number>(0);
 
+  const pairsCount = getMemoryPairsForDifficulty(difficulty);
   const won = isMemoryGameWon(game);
 
   useEffect(() => {
@@ -42,10 +49,10 @@ export function MemoryGame() {
     return () => window.clearTimeout(timer);
   }, [game.isMismatch]);
 
-  function startNewGame(nextPairs: 4 | 6 = pairsCount) {
-    setPairsCount(nextPairs);
+  function startNewGame(nextDifficulty: MemoryDifficulty = difficulty) {
+    setDifficulty(nextDifficulty);
     setSessionNumber((n) => n + 1);
-    setGame(createMemoryState(nextPairs));
+    setGame(createMemoryState(getMemoryPairsForDifficulty(nextDifficulty)));
     setLastAwarded(0);
   }
 
@@ -75,10 +82,17 @@ export function MemoryGame() {
       ? `Par encontrado: ${game.lastMatchedLabel}.`
       : "";
 
+  const gridCols =
+    pairsCount === 4
+      ? "grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
+      : pairsCount === 6
+        ? "grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4"
+        : "grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4";
+
   return (
     <div className="space-y-6">
       <Card className="p-5">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="brand">
               Pares: {matchedPairs} / {pairsCount}
@@ -89,25 +103,20 @@ export function MemoryGame() {
 
           <div
             role="group"
-            aria-label="Dificultad del juego"
+            aria-label="Nivel de dificultad"
             className="flex flex-wrap gap-2"
           >
-            <Button
-              variant={pairsCount === 4 ? "primary" : "secondary"}
-              size="md"
-              aria-pressed={pairsCount === 4}
-              onClick={() => startNewGame(4)}
-            >
-              Suave (4 pares)
-            </Button>
-            <Button
-              variant={pairsCount === 6 ? "primary" : "secondary"}
-              size="md"
-              aria-pressed={pairsCount === 6}
-              onClick={() => startNewGame(6)}
-            >
-              Estándar (6 pares)
-            </Button>
+            {MEMORY_DIFFICULTIES.map((option) => (
+              <Button
+                key={option.id}
+                variant={difficulty === option.id ? "primary" : "secondary"}
+                size="md"
+                aria-pressed={difficulty === option.id}
+                onClick={() => startNewGame(option.id)}
+              >
+                {option.label}
+              </Button>
+            ))}
           </div>
         </div>
       </Card>
@@ -117,7 +126,11 @@ export function MemoryGame() {
       </div>
 
       {won && (
-        <Alert variant="success" title="¡Felicitaciones, partida completada!" className="p-6">
+        <Alert
+          variant="success"
+          title="¡Felicitaciones, partida completada!"
+          className="p-6"
+        >
           <p>
             Encontraste los <strong>{pairsCount} pares</strong> en{" "}
             <strong>{game.moves} intentos</strong>.{" "}
@@ -129,20 +142,14 @@ export function MemoryGame() {
             )}
           </p>
           <div className="mt-4">
-            <Button onClick={() => startNewGame(pairsCount)}>
+            <Button onClick={() => startNewGame(difficulty)}>
               Jugar otra partida
             </Button>
           </div>
         </Alert>
       )}
 
-      <div
-        className={
-          pairsCount === 4
-            ? "grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
-            : "grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4"
-        }
-      >
+      <div className={`grid ${gridCols}`}>
         {game.cards.map((card, index) => {
           const isFaceUp = card.matched || game.flippedIds.includes(card.id);
           return (
@@ -178,22 +185,13 @@ export function MemoryGame() {
                   </span>
                 </>
               ) : (
-                <span className="font-heading text-2xl font-bold" aria-hidden="true">
-                  ?
+                <span className="font-heading text-lg font-bold tracking-wide text-white/90">
+                  CBC
                 </span>
               )}
             </button>
           );
         })}
-      </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-ink-muted">
-          Tómate tu tiempo; no hay cronómetro ni penalización.
-        </p>
-        <Button variant="secondary" size="md" onClick={() => startNewGame(pairsCount)}>
-          Reiniciar tablero
-        </Button>
       </div>
     </div>
   );

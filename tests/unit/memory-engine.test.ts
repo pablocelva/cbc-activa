@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  MEMORY_DIFFICULTIES,
   createMemoryState,
   flipMemoryCard,
+  getMemoryPairsForDifficulty,
   isMemoryGameWon,
   resolveMemoryMismatch,
 } from "@/features/games/memory-engine";
@@ -10,6 +12,19 @@ import {
 const identityRng = () => 0.99;
 
 describe("features/games/memory-engine", () => {
+  it("soporta 3 niveles de dificultad (calma 4, desafio 6, experto 8 pares)", () => {
+    expect(MEMORY_DIFFICULTIES).toHaveLength(3);
+    expect(getMemoryPairsForDifficulty("calma")).toBe(4);
+    expect(getMemoryPairsForDifficulty("desafio")).toBe(6);
+    expect(getMemoryPairsForDifficulty("experto")).toBe(8);
+
+    const expertState = createMemoryState(
+      getMemoryPairsForDifficulty("experto"),
+      identityRng
+    );
+    expect(expertState.cards).toHaveLength(16);
+  });
+
   it("crea un tablero con el doble de cartas según la cantidad de pares", () => {
     const state = createMemoryState(4, identityRng);
     expect(state.cards).toHaveLength(8);

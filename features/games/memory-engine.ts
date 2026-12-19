@@ -1,3 +1,24 @@
+export type MemoryDifficulty = "calma" | "desafio" | "experto";
+
+export type MemoryDifficultyOption = {
+  id: MemoryDifficulty;
+  label: string;
+  pairs: 4 | 6 | 8;
+};
+
+export const MEMORY_DIFFICULTIES: readonly MemoryDifficultyOption[] = [
+  { id: "calma", label: "Calma (4 pares)", pairs: 4 },
+  { id: "desafio", label: "Desafío (6 pares)", pairs: 6 },
+  { id: "experto", label: "Experto (8 pares)", pairs: 8 },
+] as const;
+
+export function getMemoryPairsForDifficulty(
+  difficulty: MemoryDifficulty
+): 4 | 6 | 8 {
+  const found = MEMORY_DIFFICULTIES.find((item) => item.id === difficulty);
+  return found ? found.pairs : 6;
+}
+
 export type MemoryThemeItem = {
   pairId: string;
   label: string;
@@ -24,6 +45,8 @@ const COAST_THEMES: readonly MemoryThemeItem[] = [
   { pairId: "barco", label: "Barco pesquero", symbol: "⛵" },
   { pairId: "atardecer", label: "Atardecer nortino", symbol: "🌅" },
   { pairId: "concha", label: "Concha marina", symbol: "🐚" },
+  { pairId: "faro", label: "Faro costero", symbol: "🗼" },
+  { pairId: "estrella", label: "Estrella de mar", symbol: "⭐" },
 ];
 
 function shuffle<T>(items: readonly T[], rng: () => number): T[] {

@@ -43,9 +43,10 @@ export const GAMES_CATALOG: readonly GameCatalogItem[] = [
     title: "Palabras del norte",
     symbol: "🔤",
     description:
-      "Explora vocabulario, lugares y expresiones del norte grande en desafíos simples.",
+      "Explora vocabulario, lugares y expresiones del norte grande en desafíos progresivos.",
     focus: "Lenguaje y memoria semántica",
-    available: false,
+    available: true,
+    href: "/mi-cbc/ludoteca/palabras-del-norte",
   },
   {
     id: "mi-ruta-por-la-ciudad",
@@ -61,9 +62,10 @@ export const GAMES_CATALOG: readonly GameCatalogItem[] = [
     title: "Conexiones",
     symbol: "🧩",
     description:
-      "Agrupa ideas, objetos o recuerdos que comparten un tema en común.",
+      "Agrupa cuatro conceptos, lugares o recuerdos que comparten un tema en común.",
     focus: "Asociación y razonamiento",
-    available: false,
+    available: true,
+    href: "/mi-cbc/ludoteca/conexiones",
   },
   {
     id: "solitario",

@@ -12,9 +12,9 @@ export default function MemoriasDeNuestraCostaPage() {
       <div>
         <Link
           href="/mi-cbc/ludoteca"
-          className="text-sm font-semibold text-brand underline hover:text-brand-hover"
+          className="text-sm font-semibold text-brand underline underline-offset-4 hover:text-brand-hover"
         >
-          ← Volver a la Ludoteca
+          Volver a la Ludoteca
         </Link>
       </div>
 
