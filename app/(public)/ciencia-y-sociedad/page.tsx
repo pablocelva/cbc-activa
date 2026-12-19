@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Alert } from "@/components/ui/Alert";
 import { Badge } from "@/components/ui/Badge";
 import { buttonStyles } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { IconBook } from "@/components/ui/Icons";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -35,62 +35,74 @@ const UPCOMING_TOPICS = [
 
 export default function CienciaYSociedadPage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-14 md:py-18">
-      <header className="max-w-3xl">
-        <Badge variant="brand">Divulgación y comunidad</Badge>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-          Ciencia, sociedad y envejecimiento
-        </h1>
-        <p className="mt-5 text-lg leading-8 text-ink-muted">
-          Próximamente publicaremos aquí artículos, notas y reflexiones con
-          fecha, autoría y fuentes científicas verificadas para acercar el
-          conocimiento sobre bienestar cerebral a toda la comunidad.
-        </p>
-      </header>
+    <div>
+      <section className="mx-auto max-w-5xl px-6 py-14 md:py-20">
+        <header className="max-w-3xl">
+          <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            Ciencia, sociedad y envejecimiento
+          </h1>
+          <p className="mt-5 text-lg leading-8 text-ink-muted">
+            Próximamente publicaremos aquí artículos, notas y reflexiones con
+            fecha, autoría y fuentes científicas verificadas para acercar el
+            conocimiento sobre bienestar cerebral a toda la comunidad.
+          </p>
+        </header>
 
-      <Alert variant="info" className="mt-8 p-5">
-        Esta sección editorial está en preparación. Los siguientes temas son
-        líneas iniciales planificadas (no corresponden todavía a artículos
-        publicados).
-      </Alert>
-
-      <section className="mt-12">
-        <h2 className="text-2xl font-bold text-ink">
-          Líneas temáticas en preparación
-        </h2>
-        <ul className="mt-6 grid list-none gap-5 md:grid-cols-3">
-          {UPCOMING_TOPICS.map((topic) => (
-            <li key={topic.id}>
-              <Card className="h-full">
-                <Badge variant="neutral">En preparación</Badge>
-                <h3 className="mt-3 text-lg font-semibold text-ink">
-                  {topic.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-ink-muted">
-                  {topic.description}
-                </p>
-              </Card>
-            </li>
-          ))}
-        </ul>
+        <Alert variant="info" className="mt-8 max-w-3xl p-5">
+          Esta sección editorial está en preparación. Los siguientes temas son
+          líneas iniciales planificadas (no corresponden todavía a artículos
+          publicados).
+        </Alert>
       </section>
 
-      <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-        <a
-          href={siteConfig.instagramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={buttonStyles({ variant: "primary", size: "lg" })}
-        >
-          Seguir a @{siteConfig.instagramHandle}
-        </a>
-        <Link
-          href="/contacto"
-          className={buttonStyles({ variant: "secondary", size: "lg" })}
-        >
-          Sugerir un tema
-        </Link>
-      </div>
+      <section className="border-y border-border bg-surface-card">
+        <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">
+          <h2 className="text-2xl font-bold text-ink sm:text-3xl">
+            Líneas temáticas en preparación
+          </h2>
+
+          <ul className="mt-8 list-none divide-y divide-border border-y border-border">
+            {UPCOMING_TOPICS.map((topic) => (
+              <li
+                key={topic.id}
+                className="flex flex-col gap-3 py-6 sm:flex-row sm:items-start sm:justify-between"
+              >
+                <div className="flex max-w-2xl items-start gap-3.5">
+                  <IconBook className="mt-1 h-5 w-5 text-brand" />
+                  <div>
+                    <h3 className="text-lg font-bold text-ink">
+                      {topic.title}
+                    </h3>
+                    <p className="mt-1.5 text-base leading-7 text-ink-muted">
+                      {topic.description}
+                    </p>
+                  </div>
+                </div>
+                <Badge variant="neutral" className="w-fit shrink-0">
+                  En preparación
+                </Badge>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-12 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={siteConfig.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonStyles({ variant: "primary", size: "lg" })}
+            >
+              Seguir a @{siteConfig.instagramHandle}
+            </a>
+            <Link
+              href="/contacto"
+              className={buttonStyles({ variant: "secondary", size: "lg" })}
+            >
+              Sugerir un tema
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

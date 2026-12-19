@@ -188,26 +188,30 @@ export default function Home() {
 
       {/* Banda de cierre en verde petróleo profundo: propósito e invitación directa */}
       <section className="bg-sidebar text-white">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-16 md:flex-row md:items-center md:justify-between md:py-20">
-          <div className="max-w-2xl">
+        <div className="mx-auto grid max-w-6xl gap-8 px-6 py-16 md:grid-cols-12 md:items-center md:py-20 lg:flex lg:items-center lg:justify-between">
+          <div className="md:col-span-7 lg:max-w-2xl">
             <h2 className="text-2xl font-bold leading-snug text-white sm:text-3xl">
               {siteConfig.purpose}
             </h2>
-            <p className="mt-3 text-base leading-7 text-brand-soft">
+            <p className="mt-3 max-w-2xl text-base leading-7 text-brand-soft">
               “{siteConfig.seal}”
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row md:shrink-0">
+          <div className="flex flex-col gap-3 md:col-span-5 lg:shrink-0 lg:flex-row">
             <Link
               href="/login"
-              className={buttonStyles({ variant: "primary", size: "lg" })}
+              className={buttonStyles({
+                variant: "primary",
+                size: "lg",
+                className: "w-full lg:w-auto",
+              })}
             >
               Ingresar a {siteConfig.portalName}
             </Link>
             <Link
               href="/contacto"
-              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-sidebar-border bg-sidebar-hover px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-brand"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-sidebar-border bg-sidebar-hover px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-brand lg:w-auto"
             >
               Conversar con el equipo
             </Link>

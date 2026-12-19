@@ -47,11 +47,6 @@ export function RegisterForm() {
 
   return (
     <form action={formAction} className="space-y-5">
-      <Alert variant="info">
-        Modo prototipo: usa datos de prueba. El registro real se activará junto
-        con el consentimiento versionado en la siguiente etapa.
-      </Alert>
-
       <Input
         id="register-name"
         name="fullName"
@@ -173,6 +168,11 @@ export function RegisterForm() {
           Iniciar sesión
         </Link>
       </p>
+
+      <Alert variant="info">
+        Modo prototipo: usa datos de prueba. El registro real se activará junto
+        con el consentimiento versionado en la siguiente etapa.
+      </Alert>
     </form>
   );
 }

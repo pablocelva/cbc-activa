@@ -10,22 +10,28 @@ export const metadata: Metadata = {
 
 export default function RegistroPage() {
   return (
-    <div className="flex min-h-[75vh] items-center justify-center px-6 py-12">
-      <Card className="w-full max-w-md p-8">
-        <div className="mb-6 text-center">
-          <p className="font-heading text-3xl font-bold text-brand">
+    <div className="mx-auto flex min-h-[75dvh] max-w-5xl items-center px-6 py-12 md:py-16">
+      <div className="grid w-full items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-5 lg:pt-6">
+          <p className="font-heading text-2xl font-bold text-brand">
             {siteConfig.portalName}
           </p>
-          <p className="mt-2 text-sm text-ink-muted">{siteConfig.fullName}</p>
+          <h1 className="mt-3 text-3xl font-bold leading-tight text-ink">
+            Crear cuenta
+          </h1>
+          <p className="mt-4 text-base leading-7 text-ink-muted">
+            Inicia tu recorrido en {siteConfig.portalName} con calma, respeto a
+            tu privacidad y consentimiento informado.
+          </p>
+          <p className="mt-6 border-l-2 border-brand pl-4 text-sm text-ink-muted">
+            {siteConfig.purpose}
+          </p>
         </div>
 
-        <h1 className="mb-2 text-xl font-semibold text-ink">Crear cuenta</h1>
-        <p className="mb-6 text-sm text-ink-muted">
-          Inicia tu recorrido en {siteConfig.portalName}.
-        </p>
-
-        <RegisterForm />
-      </Card>
+        <Card className="w-full p-7 sm:p-8 lg:col-span-7">
+          <RegisterForm />
+        </Card>
+      </div>
     </div>
   );
 }
