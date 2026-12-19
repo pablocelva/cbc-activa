@@ -1,11 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   IconBook,
   IconCompass,
   IconHome,
+  IconPanelLeftClose,
+  IconPanelLeftOpen,
   IconPuzzle,
   IconStar,
   IconTrend,
@@ -35,13 +38,14 @@ const PORTAL_NAV = [
 
 export function PortalSidebar() {
   const pathname = usePathname();
+  const [collapsed, setCollapsed] = useState(false);
 
   function isActive(href: string, exact?: boolean): boolean {
     if (exact) return pathname === href;
     return pathname === href || pathname.startsWith(`${href}/`);
   }
 
-  function renderNavLinks() {
+  function renderNavLinks(isCompact = false) {
     return (
       <ul className="list-none space-y-1.5">
         {PORTAL_NAV.map((item) => {
@@ -55,14 +59,22 @@ export function PortalSidebar() {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={
+                aria-label={isCompact ? item.label : undefined}
+                title={isCompact ? item.label : undefined}
+                className={[
+                  "flex min-h-11 items-center rounded-lg text-sm transition-colors",
+                  isCompact ? "justify-center px-2 py-2.5" : "gap-3 px-3.5 py-2.5",
                   active
-                    ? "flex min-h-11 items-center gap-3 rounded-lg bg-sidebar-active px-3.5 py-2.5 text-sm font-semibold text-white transition-colors"
-                    : "flex min-h-11 items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm text-brand-soft transition-colors hover:bg-sidebar-hover hover:text-white"
-                }
+                    ? "bg-sidebar-active font-semibold text-white"
+                    : "text-brand-soft hover:bg-sidebar-hover hover:text-white",
+                ].join(" ")}
               >
-                <Icon className="h-4.5 w-4.5 shrink-0" />
-                <span>{item.label}</span>
+                <Icon className="h-5 w-5 shrink-0" />
+                {!isCompact && (
+                  <span className="cbc-sidebar-content truncate whitespace-nowrap">
+                    {item.label}
+                  </span>
+                )}
               </Link>
             </li>
           );
@@ -120,37 +132,74 @@ export function PortalSidebar() {
               <FontSizeControl tone="dark" />
             </div>
 
-            {renderNavLinks()}
+            {renderNavLinks(false)}
             {renderFooterLinks()}
           </div>
         </MobileNavDrawer>
       </header>
 
-      {/* Sidebar fijo en escritorio */}
+      {/* Sidebar fijo (sticky) con scroll independiente y modo contraíble en tablet/escritorio */}
       <aside
         style={{ viewTransitionName: "cbc-portal-sidebar" }}
-        className="hidden bg-sidebar p-6 text-white md:block md:min-h-screen md:w-72 md:shrink-0"
+        className={[
+          "cbc-sidebar-rail cbc-sidebar-scroll hidden overflow-x-hidden bg-sidebar text-white md:sticky md:top-0 md:flex md:h-dvh md:shrink-0 md:flex-col md:overflow-y-auto md:overscroll-y-contain",
+          collapsed ? "md:w-20 md:px-3 md:py-5" : "md:w-72 md:p-6",
+        ].join(" ")}
       >
-        <div className="mb-6">
-          <Link
-            href="/mi-cbc"
-            className="block font-heading text-2xl font-bold text-white"
+        <div
+          className={[
+            "mb-6 flex items-start gap-2",
+            collapsed ? "flex-col items-center" : "justify-between",
+          ].join(" ")}
+        >
+          {!collapsed && (
+            <div className="cbc-sidebar-content min-w-0">
+              <Link
+                href="/mi-cbc"
+                className="block truncate whitespace-nowrap font-heading text-2xl font-bold text-white"
+              >
+                {siteConfig.portalName}
+              </Link>
+              <p className="mt-1 whitespace-nowrap text-xs text-brand-soft">
+                Espacio personal (prototipo)
+              </p>
+            </div>
+          )}
+
+          <button
+            type="button"
+            aria-expanded={!collapsed}
+            aria-label={
+              collapsed ? "Expandir menú lateral" : "Contraer menú lateral"
+            }
+            title={collapsed ? "Expandir menú" : "Contraer menú"}
+            onClick={() => setCollapsed((prev) => !prev)}
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-sidebar-border bg-sidebar-hover text-brand-soft transition-colors hover:bg-brand hover:text-white"
           >
-            {siteConfig.portalName}
-          </Link>
-          <p className="mt-1 text-xs text-brand-soft">
-            Espacio personal (prototipo)
-          </p>
-          <div className="mt-4">
-            <FontSizeControl tone="dark" />
-          </div>
+            {collapsed ? (
+              <IconPanelLeftOpen className="h-5 w-5" />
+            ) : (
+              <IconPanelLeftClose className="h-5 w-5" />
+            )}
+          </button>
         </div>
 
-        <nav aria-label={`Navegación de ${siteConfig.portalName}`}>
-          {renderNavLinks()}
+        {!collapsed && (
+          <div className="cbc-sidebar-content mb-6">
+            <FontSizeControl tone="dark" />
+          </div>
+        )}
+
+        <nav
+          aria-label={`Navegación de ${siteConfig.portalName}`}
+          className="flex-1"
+        >
+          {renderNavLinks(collapsed)}
         </nav>
 
-        <div className="mt-8">{renderFooterLinks()}</div>
+        {!collapsed && (
+          <div className="cbc-sidebar-content mt-8">{renderFooterLinks()}</div>
+        )}
       </aside>
     </>
   );

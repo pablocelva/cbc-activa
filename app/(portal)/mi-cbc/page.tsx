@@ -19,7 +19,7 @@ export default function MiCbcHomePage() {
   return (
     <div className="mx-auto max-w-5xl space-y-10">
       {/* Cabecera de bienvenida + barra de progreso PIEA integrada */}
-      <header className="flex flex-col gap-6 border-b border-border pb-8 lg:flex-row lg:items-end lg:justify-between">
+      <header className="flex flex-col gap-6 border-b border-border pb-8 @2xl:flex-row @2xl:items-end @2xl:justify-between">
         <div className="max-w-2xl">
           <h1 className="text-3xl font-bold text-ink">
             Hola, {MOCK_PARTICIPANT.preferredName}
@@ -55,7 +55,7 @@ export default function MiCbcHomePage() {
       </Alert>
 
       {/* Próxima actividad y seguimiento en 2 columnas equilibradas */}
-      <section aria-label="Agenda y seguimiento" className="grid gap-6 md:grid-cols-2">
+      <section aria-label="Agenda y seguimiento" className="grid gap-6 @xl:grid-cols-2">
         <Card className="flex flex-col justify-between border-l-4 border-l-personas p-6">
           <div>
             <p className="text-sm font-semibold text-personas-ink">

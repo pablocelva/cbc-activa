@@ -162,3 +162,23 @@ export function IconSettings({ className, ...props }: IconProps) {
     </svg>
   );
 }
+
+export function IconPanelLeftClose({ className, ...props }: IconProps) {
+  return (
+    <svg {...baseProps(className)} {...props}>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M9 4v16" />
+      <path d="m15 9-3 3 3 3" />
+    </svg>
+  );
+}
+
+export function IconPanelLeftOpen({ className, ...props }: IconProps) {
+  return (
+    <svg {...baseProps(className)} {...props}>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M9 4v16" />
+      <path d="m13 9 3 3-3 3" />
+    </svg>
+  );
+}

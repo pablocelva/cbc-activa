@@ -22,7 +22,7 @@ export default function MiProgresoPage() {
         </p>
       </header>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 @xl:grid-cols-3">
         <Card className="p-5">
           <p className="text-sm text-ink-muted">Ciclo PIEA</p>
           <p className="mt-2 font-heading text-2xl font-bold text-ink">

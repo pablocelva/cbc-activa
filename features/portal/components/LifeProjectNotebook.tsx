@@ -37,7 +37,7 @@ export function LifeProjectNotebook() {
         </Alert>
       )}
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-5 @xl:grid-cols-2">
         {LIFE_PROJECT_SECTIONS.map((section) => (
           <Card key={section.id} className="p-5">
             <Textarea

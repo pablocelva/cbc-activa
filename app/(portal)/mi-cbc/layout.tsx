@@ -38,7 +38,7 @@ export default function PortalLayout({
         <main
           id="contenido-principal"
           tabIndex={-1}
-          className="flex-1 p-6 md:p-10"
+          className="@container flex-1 p-6 md:p-10"
         >
           {children}
         </main>

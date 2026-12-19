@@ -65,7 +65,7 @@ export default function PuntosYCanjesPage() {
         </div>
       </Card>
 
-      <div className="grid gap-8 md:grid-cols-2">
+      <div className="grid gap-8 @xl:grid-cols-2">
         <section>
           <h2 className="text-xl font-bold text-ink">Historial de ejemplo</h2>
           <ul className="mt-4 list-none divide-y divide-border border-y border-border bg-surface-card px-4">

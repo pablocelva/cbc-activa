@@ -54,7 +54,7 @@ export default function LudotecaPage() {
         <h2 className="text-2xl font-bold text-ink">
           Disponibles para jugar ({playableGames.length})
         </h2>
-        <div className="mt-5 grid gap-5 md:grid-cols-3">
+        <div className="mt-5 grid gap-5 @xl:grid-cols-2 @4xl:grid-cols-3">
           {playableGames.map((game) => (
             <Card
               key={game.id}

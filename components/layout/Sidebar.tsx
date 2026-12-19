@@ -1,10 +1,12 @@
 "use client";
 
-import type { ComponentType, SVGProps } from "react";
+import { useState, type ComponentType, type SVGProps } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   IconGrid,
+  IconPanelLeftClose,
+  IconPanelLeftOpen,
   IconSettings,
   IconShield,
   IconSprout,
@@ -42,6 +44,7 @@ const NAV_ITEMS: NavItem[] = [
 
 export function Sidebar({ footer }: { footer?: React.ReactNode }) {
   const pathname = usePathname();
+  const [collapsed, setCollapsed] = useState(false);
 
   function isActive(item: NavItem): boolean {
     if (item.matchPrefix) {
@@ -53,7 +56,7 @@ export function Sidebar({ footer }: { footer?: React.ReactNode }) {
     return pathname === item.href;
   }
 
-  function renderNavLinks() {
+  function renderNavLinks(isCompact = false) {
     return (
       <ul className="list-none space-y-2">
         {NAV_ITEMS.map((item) => {
@@ -64,14 +67,22 @@ export function Sidebar({ footer }: { footer?: React.ReactNode }) {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={
+                aria-label={isCompact ? item.label : undefined}
+                title={isCompact ? item.label : undefined}
+                className={[
+                  "flex min-h-11 items-center rounded-lg text-sm transition-colors",
+                  isCompact ? "justify-center px-2 py-2.5" : "gap-3 px-3.5 py-2.5",
                   active
-                    ? "flex min-h-11 items-center gap-3 rounded-lg bg-sidebar-active px-3.5 py-2.5 text-sm font-medium text-white transition-colors"
-                    : "flex min-h-11 items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm text-brand-soft transition-colors hover:bg-sidebar-hover hover:text-white"
-                }
+                    ? "bg-sidebar-active font-medium text-white"
+                    : "text-brand-soft hover:bg-sidebar-hover hover:text-white",
+                ].join(" ")}
               >
-                <Icon className="h-4.5 w-4.5 shrink-0" />
-                <span>{item.label}</span>
+                <Icon className="h-5 w-5 shrink-0" />
+                {!isCompact && (
+                  <span className="cbc-sidebar-content truncate whitespace-nowrap">
+                    {item.label}
+                  </span>
+                )}
               </Link>
             </li>
           );
@@ -110,7 +121,7 @@ export function Sidebar({ footer }: { footer?: React.ReactNode }) {
               <FontSizeControl tone="dark" />
             </div>
 
-            {renderNavLinks()}
+            {renderNavLinks(false)}
 
             {footer && (
               <div className="border-t border-sidebar-border pt-5">
@@ -121,32 +132,78 @@ export function Sidebar({ footer }: { footer?: React.ReactNode }) {
         </MobileNavDrawer>
       </header>
 
-      {/* Sidebar fijo en escritorio */}
+      {/* Sidebar fijo (sticky) con scroll independiente y modo contraíble en tablet/escritorio */}
       <aside
         style={{ viewTransitionName: "cbc-admin-sidebar" }}
-        className="hidden bg-sidebar p-6 text-white md:block md:min-h-screen md:w-64 md:shrink-0"
+        className={[
+          "cbc-sidebar-rail cbc-sidebar-scroll hidden overflow-x-hidden bg-sidebar text-white md:sticky md:top-0 md:flex md:h-dvh md:shrink-0 md:flex-col md:overflow-y-auto md:overscroll-y-contain",
+          collapsed ? "md:w-20 md:px-3 md:py-5" : "md:w-64 md:p-6",
+        ].join(" ")}
       >
-        <div className="mb-8">
-          <Link
-            href="/admin"
-            className="block font-heading text-2xl font-bold text-white"
+        <div
+          className={[
+            "mb-6 flex items-start gap-2",
+            collapsed ? "flex-col items-center" : "justify-between",
+          ].join(" ")}
+        >
+          {!collapsed && (
+            <div className="cbc-sidebar-content min-w-0">
+              <Link
+                href="/admin"
+                className="block truncate whitespace-nowrap font-heading text-2xl font-bold text-white"
+              >
+                {siteConfig.portalName}
+              </Link>
+              <p className="mt-1 truncate whitespace-nowrap text-sm text-brand-soft">
+                {siteConfig.fullName}
+              </p>
+            </div>
+          )}
+
+          <button
+            type="button"
+            aria-expanded={!collapsed}
+            aria-label={
+              collapsed
+                ? "Expandir menú de administración"
+                : "Contraer menú de administración"
+            }
+            title={collapsed ? "Expandir menú" : "Contraer menú"}
+            onClick={() => setCollapsed((prev) => !prev)}
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-sidebar-border bg-sidebar-hover text-brand-soft transition-colors hover:bg-brand hover:text-white"
           >
-            {siteConfig.portalName}
-          </Link>
-          <p className="mt-1 text-sm text-brand-soft">{siteConfig.fullName}</p>
-          <div className="mt-4">
-            <FontSizeControl tone="dark" />
-          </div>
+            {collapsed ? (
+              <IconPanelLeftOpen className="h-5 w-5" />
+            ) : (
+              <IconPanelLeftClose className="h-5 w-5" />
+            )}
+          </button>
         </div>
 
-        <p id="nav-admin-heading" className="mb-3 text-sm font-semibold text-brand-soft">
-          Administración
-        </p>
+        {!collapsed && (
+          <div className="cbc-sidebar-content">
+            <div className="mb-6">
+              <FontSizeControl tone="dark" />
+            </div>
+            <p
+              id="nav-admin-heading"
+              className="mb-3 whitespace-nowrap text-sm font-semibold text-brand-soft"
+            >
+              Administración
+            </p>
+          </div>
+        )}
 
-        <nav aria-labelledby="nav-admin-heading">{renderNavLinks()}</nav>
+        <nav
+          aria-labelledby={collapsed ? undefined : "nav-admin-heading"}
+          aria-label={collapsed ? "Navegación de administración" : undefined}
+          className="flex-1"
+        >
+          {renderNavLinks(collapsed)}
+        </nav>
 
-        {footer && (
-          <div className="mt-10 border-t border-sidebar-border pt-6">
+        {!collapsed && footer && (
+          <div className="cbc-sidebar-content mt-8 border-t border-sidebar-border pt-6">
             {footer}
           </div>
         )}
