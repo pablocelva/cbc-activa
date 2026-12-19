@@ -27,7 +27,16 @@ function createSeededRng(seed: number): () => number {
   };
 }
 
-export function WordsGame() {
+export function WordsGame({
+  onSessionComplete,
+}: {
+  onSessionComplete?: (payload: {
+    sessionId: string;
+    gameTitle: string;
+    difficultyLabel: string;
+    won: boolean;
+  }) => void;
+} = {}) {
   const [difficulty, setDifficulty] = useState<WordsDifficulty>("desafio");
   const [sessionNumber, setSessionNumber] = useState(1);
   const [game, setGame] = useState<WordsGameState>(() =>
@@ -53,14 +62,23 @@ export function WordsGame() {
     setGame(next);
 
     if (isWordsGameWon(next)) {
+      const difficultyLabel =
+        WORDS_DIFFICULTIES.find((d) => d.id === difficulty)?.label ?? difficulty;
+      const sessionId = `palabras-${Date.now()}-${sessionNumber}`;
       const result = awardSessionPoints(ledger, {
-        sessionId: `palabras-demo-${sessionNumber}`,
+        sessionId,
         label: "Palabras del norte",
         completed: true,
         won: true,
       });
       setLedger(result.ledger);
       setLastAwarded(result.awarded);
+      onSessionComplete?.({
+        sessionId,
+        gameTitle: "Palabras del norte",
+        difficultyLabel,
+        won: true,
+      });
     }
   }
 

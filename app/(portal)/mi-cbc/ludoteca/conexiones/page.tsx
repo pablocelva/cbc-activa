@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ConnectionsGame } from "@/features/games/components/ConnectionsGame";
+import { PortalGameRunner } from "../_components/PortalGameRunner";
 
 export const metadata: Metadata = {
   title: "Conexiones",
@@ -26,7 +26,7 @@ export default function ConexionesPage() {
         </p>
       </header>
 
-      <ConnectionsGame />
+      <PortalGameRunner game="conexiones" />
     </div>
   );
 }

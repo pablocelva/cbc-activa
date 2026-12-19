@@ -26,7 +26,22 @@ function createSeededRng(seed: number): () => number {
   };
 }
 
-export function MemoryGame() {
+function buildSessionId(prefix: string, sessionNumber: number): string {
+  return `${prefix}-${Date.now()}-${sessionNumber}`;
+}
+
+export type GameCompletionPayload = {
+  sessionId: string;
+  gameTitle: string;
+  difficultyLabel: string;
+  won: boolean;
+};
+
+export function MemoryGame({
+  onSessionComplete,
+}: {
+  onSessionComplete?: (payload: GameCompletionPayload) => void;
+} = {}) {
   const [difficulty, setDifficulty] = useState<MemoryDifficulty>("desafio");
   const [sessionNumber, setSessionNumber] = useState(1);
   const [game, setGame] = useState<MemoryGameState>(() =>
@@ -62,14 +77,24 @@ export function MemoryGame() {
     setGame(next);
 
     if (isMemoryGameWon(next)) {
+      const difficultyLabel =
+        MEMORY_DIFFICULTIES.find((d) => d.id === difficulty)?.label ??
+        `${pairsCount} pares`;
+      const sessionId = buildSessionId("memorias", sessionNumber);
       const result = awardSessionPoints(ledger, {
-        sessionId: `memorias-demo-${sessionNumber}`,
+        sessionId,
         label: "Memorias de nuestra costa",
         completed: true,
         won: true,
       });
       setLedger(result.ledger);
       setLastAwarded(result.awarded);
+      onSessionComplete?.({
+        sessionId,
+        gameTitle: "Memorias de nuestra costa",
+        difficultyLabel,
+        won: true,
+      });
     }
   }
 

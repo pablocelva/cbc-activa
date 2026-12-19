@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { WordsGame } from "@/features/games/components/WordsGame";
+import { PortalGameRunner } from "../_components/PortalGameRunner";
 
 export const metadata: Metadata = {
   title: "Palabras del norte",
@@ -26,7 +26,7 @@ export default function PalabrasDelNortePage() {
         </p>
       </header>
 
-      <WordsGame />
+      <PortalGameRunner game="palabras" />
     </div>
   );
 }

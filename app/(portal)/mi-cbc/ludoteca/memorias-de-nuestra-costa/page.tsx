@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MemoryGame } from "@/features/games/components/MemoryGame";
+import { PortalGameRunner } from "../_components/PortalGameRunner";
 
 export const metadata: Metadata = {
   title: "Memorias de nuestra costa",
@@ -28,7 +28,7 @@ export default function MemoriasDeNuestraCostaPage() {
         </p>
       </header>
 
-      <MemoryGame />
+      <PortalGameRunner game="memorias" />
     </div>
   );
 }

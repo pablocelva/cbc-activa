@@ -32,7 +32,16 @@ const SOLVED_STYLES = [
   "border-brand bg-brand-soft text-brand-strong",
 ] as const;
 
-export function ConnectionsGame() {
+export function ConnectionsGame({
+  onSessionComplete,
+}: {
+  onSessionComplete?: (payload: {
+    sessionId: string;
+    gameTitle: string;
+    difficultyLabel: string;
+    won: boolean;
+  }) => void;
+} = {}) {
   const [difficulty, setDifficulty] =
     useState<ConnectionsDifficulty>("desafio");
   const [sessionNumber, setSessionNumber] = useState(1);
@@ -58,14 +67,24 @@ export function ConnectionsGame() {
     setGame(next);
 
     if (isConnectionsGameWon(next)) {
+      const difficultyLabel =
+        CONNECTIONS_DIFFICULTIES.find((d) => d.id === difficulty)?.label ??
+        difficulty;
+      const sessionId = `conexiones-${Date.now()}-${sessionNumber}`;
       const result = awardSessionPoints(ledger, {
-        sessionId: `conexiones-demo-${sessionNumber}`,
+        sessionId,
         label: "Conexiones",
         completed: true,
         won: true,
       });
       setLedger(result.ledger);
       setLastAwarded(result.awarded);
+      onSessionComplete?.({
+        sessionId,
+        gameTitle: "Conexiones",
+        difficultyLabel,
+        won: true,
+      });
     }
   }
 

@@ -6,19 +6,27 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Textarea } from "@/components/ui/Textarea";
+import { useDemoPortal } from "../hooks/useDemoPortal";
 import { LIFE_PROJECT_SECTIONS } from "../mock-data";
 
 export function LifeProjectNotebook() {
-  const [notes, setNotes] = useState<Record<string, string>>({
-    historia:
-      "Nací y crecí en el norte. Me encanta caminar cerca del mar y compartir mate en la tarde.",
-    fortalezas: "Paciencia, buena memoria para las recetas y ganas de aprender.",
-  });
+  const { state, saveLifeProject, resetDemo } = useDemoPortal();
+  const [draft, setDraft] = useState<Record<string, string> | null>(null);
   const [savedNotice, setSavedNotice] = useState(false);
+
+  const notes = draft ?? state.lifeProjectNotes;
 
   function handleSave(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    saveLifeProject(notes);
+    setDraft(null);
     setSavedNotice(true);
+  }
+
+  function handleReset() {
+    resetDemo();
+    setDraft(null);
+    setSavedNotice(false);
   }
 
   return (
@@ -26,14 +34,15 @@ export function LifeProjectNotebook() {
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant="brand">Cuaderno privado</Badge>
         <span className="text-sm text-ink-muted">
-          No se comparte automáticamente con familiares ni terceros.
+          Se guarda localmente en este navegador (no se comparte con terceros).
         </span>
       </div>
 
       {savedNotice && (
         <Alert variant="success" role="status">
-          Borrador guardado en esta sesión de demostración *(en Etapa 1B se
-          guardará cifrado y privado en tu cuenta)*.
+          Borrador guardado en este navegador. Puedes cambiar de sección o
+          recargar y tus notas permanecerán aquí (en Etapa 1B se guardarán en tu
+          cuenta privada).
         </Alert>
       )}
 
@@ -49,19 +58,24 @@ export function LifeProjectNotebook() {
               value={notes[section.id] ?? ""}
               onChange={(event) => {
                 setSavedNotice(false);
-                setNotes((prev) => ({
-                  ...prev,
+                setDraft({
+                  ...notes,
                   [section.id]: event.target.value,
-                }));
+                });
               }}
             />
           </Card>
         ))}
       </div>
 
-      <Button type="submit" size="lg">
-        Guardar borrador (prototipo)
-      </Button>
+      <div className="flex flex-wrap gap-3">
+        <Button type="submit" size="lg">
+          Guardar borrador
+        </Button>
+        <Button type="button" variant="secondary" size="lg" onClick={handleReset}>
+          Restaurar ejemplo
+        </Button>
+      </div>
     </form>
   );
 }

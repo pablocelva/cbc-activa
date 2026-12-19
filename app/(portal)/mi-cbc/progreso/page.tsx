@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 import { Alert } from "@/components/ui/Alert";
-import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
-import {
-  MOCK_GOALS,
-  MOCK_PARTICIPANT,
-  MOCK_RECENT_ACTIVITIES,
-} from "@/features/portal/mock-data";
+import { ProgressOverview } from "@/features/portal/components/ProgressOverview";
+import { MOCK_GOALS, MOCK_PARTICIPANT } from "@/features/portal/mock-data";
 
 export const metadata: Metadata = { title: "Mi progreso" };
 
@@ -43,25 +39,10 @@ export default function MiProgresoPage() {
         </Card>
       </div>
 
-      <section>
-        <h2 className="text-xl font-bold text-ink">Actividades recientes</h2>
-        <ul className="mt-4 list-none space-y-3">
-          {MOCK_RECENT_ACTIVITIES.map((item) => (
-            <li key={item.id}>
-              <Card className="flex flex-wrap items-center justify-between gap-2 p-4">
-                <div>
-                  <p className="font-semibold text-ink">{item.title}</p>
-                  <p className="text-sm text-ink-muted">{item.note}</p>
-                </div>
-                <Badge variant="neutral">{item.date}</Badge>
-              </Card>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <ProgressOverview />
 
       <Alert variant="info">
-        Estos registros reflejan participación y cumplimiento de metas
+        Estos registros muestran tu participación y seguimiento de metas
         personales, <strong>no puntuaciones clínicas</strong>.
       </Alert>
     </div>
