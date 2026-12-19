@@ -1,4 +1,4 @@
-import { Suspense, ViewTransition } from "react";
+import { Suspense } from "react";
 import { PublicFooter } from "@/components/layout/PublicFooter";
 import { PublicHeader } from "@/components/layout/PublicHeader";
 
@@ -13,13 +13,7 @@ export default function PublicLayout({
         <PublicHeader />
       </Suspense>
       <main id="contenido-principal" tabIndex={-1} className="flex-1">
-        <ViewTransition
-          enter="cbc-page-enter"
-          exit="cbc-page-exit"
-          default="none"
-        >
-          {children}
-        </ViewTransition>
+        {children}
       </main>
       <PublicFooter />
     </div>

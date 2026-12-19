@@ -73,7 +73,10 @@ export function Sidebar({ footer }: { footer?: React.ReactNode }) {
   return (
     <>
       {/* Barra compacta móvil con menú hamburguesa en overlay */}
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-sidebar-border bg-sidebar px-4 py-3 text-white md:hidden">
+      <header
+        style={{ viewTransitionName: "cbc-admin-mobile-bar" }}
+        className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-sidebar-border bg-sidebar px-4 py-3 text-white md:hidden"
+      >
         <Link href="/admin" className="min-w-0">
           <span className="block truncate font-heading text-lg font-bold text-white">
             {siteConfig.portalName}
@@ -109,7 +112,10 @@ export function Sidebar({ footer }: { footer?: React.ReactNode }) {
       </header>
 
       {/* Sidebar fijo en escritorio */}
-      <aside className="hidden bg-sidebar p-6 text-white md:block md:min-h-screen md:w-64 md:shrink-0">
+      <aside
+        style={{ viewTransitionName: "cbc-admin-sidebar" }}
+        className="hidden bg-sidebar p-6 text-white md:block md:min-h-screen md:w-64 md:shrink-0"
+      >
         <div className="mb-8">
           <Link
             href="/admin"

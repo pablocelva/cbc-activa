@@ -82,7 +82,10 @@ export function PortalSidebar() {
   return (
     <>
       {/* Barra compacta móvil con menú hamburguesa en overlay */}
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-sidebar-border bg-sidebar px-4 py-3 text-white md:hidden">
+      <header
+        style={{ viewTransitionName: "cbc-portal-mobile-bar" }}
+        className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-sidebar-border bg-sidebar px-4 py-3 text-white md:hidden"
+      >
         <Link href="/mi-cbc" className="min-w-0">
           <span className="block truncate font-heading text-lg font-bold text-white">
             {siteConfig.portalName}
@@ -113,7 +116,10 @@ export function PortalSidebar() {
       </header>
 
       {/* Sidebar fijo en escritorio */}
-      <aside className="hidden bg-sidebar p-6 text-white md:block md:min-h-screen md:w-72 md:shrink-0">
+      <aside
+        style={{ viewTransitionName: "cbc-portal-sidebar" }}
+        className="hidden bg-sidebar p-6 text-white md:block md:min-h-screen md:w-72 md:shrink-0"
+      >
         <div className="mb-6">
           <Link
             href="/mi-cbc"

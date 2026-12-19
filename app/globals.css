@@ -188,45 +188,76 @@ h4 {
     scroll-behavior: smooth;
   }
 
-  @keyframes cbc-page-enter {
-    from {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  /* Mantener fijas las barras de navegación como ancla espacial durante la transición */
+  ::view-transition-group(cbc-public-header),
+  ::view-transition-group(cbc-portal-mobile-bar),
+  ::view-transition-group(cbc-portal-sidebar),
+  ::view-transition-group(cbc-admin-mobile-bar),
+  ::view-transition-group(cbc-admin-sidebar) {
+    animation: none;
+    z-index: 100;
   }
 
+  ::view-transition-old(cbc-public-header),
+  ::view-transition-old(cbc-portal-mobile-bar),
+  ::view-transition-old(cbc-portal-sidebar),
+  ::view-transition-old(cbc-admin-mobile-bar),
+  ::view-transition-old(cbc-admin-sidebar) {
+    display: none;
+  }
+
+  ::view-transition-new(cbc-public-header),
+  ::view-transition-new(cbc-portal-mobile-bar),
+  ::view-transition-new(cbc-portal-sidebar),
+  ::view-transition-new(cbc-admin-mobile-bar),
+  ::view-transition-new(cbc-admin-sidebar) {
+    animation: none;
+  }
+
+  /* Transición entre páginas: salida rápida hacia la izquierda, entrada calma desde la derecha */
   @keyframes cbc-page-exit {
     from {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateX(0);
     }
     to {
       opacity: 0;
-      transform: translateY(-4px);
+      transform: translateX(-14px);
     }
   }
 
-  ::view-transition-new(.cbc-page-enter) {
-    animation: cbc-page-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  @keyframes cbc-page-enter {
+    from {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Transición vertical sutil para pestañas y filtros dentro de la misma página */
+  @keyframes cbc-panel-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   ::view-transition-old(.cbc-page-exit) {
     animation: cbc-page-exit 160ms ease-out both;
   }
 
-  ::view-transition-new(.cbc-section-fade) {
-    animation: cbc-page-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  ::view-transition-old(.cbc-section-fade) {
-    animation: cbc-page-exit 140ms ease-out both;
+  ::view-transition-new(.cbc-page-enter) {
+    animation: cbc-page-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) 50ms both;
   }
 
   .cbc-panel-enter {
-    animation: cbc-page-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: cbc-panel-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }

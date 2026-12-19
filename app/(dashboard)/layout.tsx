@@ -1,4 +1,4 @@
-import { Suspense, ViewTransition } from "react";
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { DashboardFooter } from "@/components/layout/DashboardFooter";
 import { Sidebar } from "@/components/layout/Sidebar";
@@ -53,13 +53,7 @@ export default function DashboardLayout({
           tabIndex={-1}
           className="flex-1 p-6 md:p-10"
         >
-          <ViewTransition
-            enter="cbc-page-enter"
-            exit="cbc-page-exit"
-            default="none"
-          >
-            {children}
-          </ViewTransition>
+          {children}
         </main>
         <DashboardFooter />
       </div>

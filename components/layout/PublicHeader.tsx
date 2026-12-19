@@ -35,7 +35,10 @@ export function PublicHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-surface-card/95 backdrop-blur-sm">
+    <header
+      style={{ viewTransitionName: "cbc-public-header" }}
+      className="sticky top-0 z-30 border-b border-border bg-surface-card/95 backdrop-blur-sm"
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 md:px-6">
         <Link href="/" className="min-w-0 shrink-0">
           <span className="block font-heading text-xl font-bold tracking-tight text-brand">

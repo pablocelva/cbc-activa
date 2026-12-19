@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense, ViewTransition } from "react";
+import { Suspense } from "react";
 import { DashboardFooter } from "@/components/layout/DashboardFooter";
 import { PortalSidebar } from "@/components/layout/PortalSidebar";
 import { siteConfig } from "@/lib/site-config";
@@ -40,13 +40,7 @@ export default function PortalLayout({
           tabIndex={-1}
           className="flex-1 p-6 md:p-10"
         >
-          <ViewTransition
-            enter="cbc-page-enter"
-            exit="cbc-page-exit"
-            default="none"
-          >
-            {children}
-          </ViewTransition>
+          {children}
         </main>
 
         <DashboardFooter />
