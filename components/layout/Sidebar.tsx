@@ -1,7 +1,16 @@
 "use client";
 
+import type { ComponentType, SVGProps } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  IconGrid,
+  IconSettings,
+  IconShield,
+  IconSprout,
+  IconUser,
+  IconUsers,
+} from "@/components/ui/Icons";
 import { siteConfig } from "@/lib/site-config";
 import { FontSizeControl } from "./FontSizeControl";
 import { MobileNavDrawer } from "./MobileNavDrawer";
@@ -9,33 +18,32 @@ import { MobileNavDrawer } from "./MobileNavDrawer";
 type NavItem = {
   href: string;
   label: string;
-  symbol: string;
+  Icon: ComponentType<SVGProps<SVGSVGElement>>;
   matchPrefix?: string;
 };
 
 const NAV_ITEMS: NavItem[] = [
-  { href: "/admin", label: "Resumen general", symbol: "◫" },
+  { href: "/admin", label: "Resumen general", Icon: IconGrid },
   {
     href: "/personas-mayores",
     label: "Personas mayores",
-    symbol: "🌱",
+    Icon: IconSprout,
     matchPrefix: "/personas-mayores",
   },
-  { href: "/admin#profesionales", label: "Profesionales", symbol: "🤝" },
+  { href: "/admin#profesionales", label: "Profesionales", Icon: IconUser },
   {
     href: "/admin#familias",
     label: "Familias y cuidadores",
-    symbol: "💚",
+    Icon: IconUsers,
   },
-  { href: "/admin#usuarios", label: "Usuarios y permisos", symbol: "🔐" },
-  { href: "/admin#configuracion", label: "Configuración", symbol: "⚙️" },
+  { href: "/admin#usuarios", label: "Usuarios y permisos", Icon: IconShield },
+  { href: "/admin#configuracion", label: "Configuración", Icon: IconSettings },
 ];
 
 export function Sidebar({ footer }: { footer?: React.ReactNode }) {
   const pathname = usePathname();
 
   function isActive(item: NavItem): boolean {
-    if (item.href.includes("#")) return false;
     if (item.matchPrefix) {
       return (
         pathname === item.matchPrefix ||
@@ -50,6 +58,7 @@ export function Sidebar({ footer }: { footer?: React.ReactNode }) {
       <ul className="list-none space-y-2">
         {NAV_ITEMS.map((item) => {
           const active = isActive(item);
+          const { Icon } = item;
           return (
             <li key={item.href}>
               <Link
@@ -57,11 +66,12 @@ export function Sidebar({ footer }: { footer?: React.ReactNode }) {
                 aria-current={active ? "page" : undefined}
                 className={
                   active
-                    ? "block min-h-11 rounded-lg bg-sidebar-active px-4 py-3 text-sm font-medium text-white transition-colors"
-                    : "block min-h-11 rounded-lg px-4 py-3 text-sm text-brand-soft transition-colors hover:bg-sidebar-hover hover:text-white"
+                    ? "flex min-h-11 items-center gap-3 rounded-lg bg-sidebar-active px-3.5 py-2.5 text-sm font-medium text-white transition-colors"
+                    : "flex min-h-11 items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm text-brand-soft transition-colors hover:bg-sidebar-hover hover:text-white"
                 }
               >
-                <span aria-hidden="true">{item.symbol}</span> {item.label}
+                <Icon className="h-4.5 w-4.5 shrink-0" />
+                <span>{item.label}</span>
               </Link>
             </li>
           );
@@ -129,17 +139,14 @@ export function Sidebar({ footer }: { footer?: React.ReactNode }) {
           </div>
         </div>
 
-        <p
-          id="nav-admin-heading"
-          className="mb-3 text-xs font-semibold uppercase tracking-wider text-brand-soft"
-        >
+        <p id="nav-admin-heading" className="mb-3 text-sm font-semibold text-brand-soft">
           Administración
         </p>
 
         <nav aria-labelledby="nav-admin-heading">{renderNavLinks()}</nav>
 
         {footer && (
-          <div className="mt-10 border-t border-sidebar-border pt-5">
+          <div className="mt-10 border-t border-sidebar-border pt-6">
             {footer}
           </div>
         )}

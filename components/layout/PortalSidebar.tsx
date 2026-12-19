@@ -2,26 +2,35 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  IconBook,
+  IconCompass,
+  IconHome,
+  IconPuzzle,
+  IconStar,
+  IconTrend,
+  IconUser,
+} from "@/components/ui/Icons";
 import { siteConfig } from "@/lib/site-config";
 import { FontSizeControl } from "./FontSizeControl";
 import { MobileNavDrawer } from "./MobileNavDrawer";
 
 const PORTAL_NAV = [
-  { href: "/mi-cbc", label: "Inicio", symbol: "🏠", exact: true },
-  { href: "/mi-cbc/perfil", label: "Mi perfil", symbol: "👤" },
+  { href: "/mi-cbc", label: "Inicio", Icon: IconHome, exact: true },
+  { href: "/mi-cbc/perfil", label: "Mi perfil", Icon: IconUser },
   {
     href: "/mi-cbc/proyecto-de-vida",
     label: "Mi Proyecto de Vida",
-    symbol: "📓",
+    Icon: IconBook,
   },
   {
     href: "/mi-cbc/dimensiones",
     label: "Mis seis dimensiones",
-    symbol: "🧭",
+    Icon: IconCompass,
   },
-  { href: "/mi-cbc/ludoteca", label: "Ludoteca", symbol: "🎲" },
-  { href: "/mi-cbc/progreso", label: "Mi progreso", symbol: "📈" },
-  { href: "/mi-cbc/puntos", label: "Mis puntos y canjes", symbol: "⭐" },
+  { href: "/mi-cbc/ludoteca", label: "Ludoteca", Icon: IconPuzzle },
+  { href: "/mi-cbc/progreso", label: "Mi progreso", Icon: IconTrend },
+  { href: "/mi-cbc/puntos", label: "Mis puntos y canjes", Icon: IconStar },
 ] as const;
 
 export function PortalSidebar() {
@@ -40,6 +49,7 @@ export function PortalSidebar() {
             item.href,
             "exact" in item ? item.exact : false
           );
+          const { Icon } = item;
           return (
             <li key={item.href}>
               <Link
@@ -47,11 +57,12 @@ export function PortalSidebar() {
                 aria-current={active ? "page" : undefined}
                 className={
                   active
-                    ? "block min-h-11 rounded-lg bg-sidebar-active px-4 py-2.5 text-sm font-semibold text-white transition-colors"
-                    : "block min-h-11 rounded-lg px-4 py-2.5 text-sm text-brand-soft transition-colors hover:bg-sidebar-hover hover:text-white"
+                    ? "flex min-h-11 items-center gap-3 rounded-lg bg-sidebar-active px-3.5 py-2.5 text-sm font-semibold text-white transition-colors"
+                    : "flex min-h-11 items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm text-brand-soft transition-colors hover:bg-sidebar-hover hover:text-white"
                 }
               >
-                <span aria-hidden="true">{item.symbol}</span> {item.label}
+                <Icon className="h-4.5 w-4.5 shrink-0" />
+                <span>{item.label}</span>
               </Link>
             </li>
           );
@@ -65,13 +76,13 @@ export function PortalSidebar() {
       <div className="space-y-2 border-t border-sidebar-border pt-5 text-sm">
         <Link
           href="/"
-          className="block min-h-10 py-1 text-brand-soft underline hover:text-white"
+          className="block min-h-10 py-1 text-brand-soft underline underline-offset-4 hover:text-white"
         >
-          ← Volver a la web pública
+          Volver a la web pública
         </Link>
         <Link
           href="/soporte"
-          className="block min-h-10 py-1 text-brand-soft underline hover:text-white"
+          className="block min-h-10 py-1 text-brand-soft underline underline-offset-4 hover:text-white"
         >
           Ayuda e instalación
         </Link>
@@ -91,14 +102,14 @@ export function PortalSidebar() {
             {siteConfig.portalName}
           </span>
           <span className="block truncate text-xs text-brand-soft">
-            Espacio personal · Prototipo
+            Espacio personal (prototipo)
           </span>
         </Link>
 
         <MobileNavDrawer
           label={`Menú de ${siteConfig.portalName}`}
           title={siteConfig.portalName}
-          subtitle="Espacio personal · Prototipo"
+          subtitle="Espacio personal (prototipo)"
           tone="dark"
         >
           <div className="space-y-6">
@@ -128,21 +139,16 @@ export function PortalSidebar() {
             {siteConfig.portalName}
           </Link>
           <p className="mt-1 text-xs text-brand-soft">
-            Espacio personal · Prototipo
+            Espacio personal (prototipo)
           </p>
           <div className="mt-4">
             <FontSizeControl tone="dark" />
           </div>
         </div>
 
-        <p
-          id="nav-portal-heading"
-          className="mb-3 text-xs font-semibold uppercase tracking-wider text-brand-soft"
-        >
-          Mi espacio
-        </p>
-
-        <nav aria-labelledby="nav-portal-heading">{renderNavLinks()}</nav>
+        <nav aria-label={`Navegación de ${siteConfig.portalName}`}>
+          {renderNavLinks()}
+        </nav>
 
         <div className="mt-8">{renderFooterLinks()}</div>
       </aside>

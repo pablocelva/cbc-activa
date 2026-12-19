@@ -20,10 +20,10 @@ export default function PuntosYCanjesPage() {
   const progress = getProgressToThreshold(total);
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8">
-      <header>
+    <div className="mx-auto max-w-5xl space-y-10">
+      <header className="max-w-3xl">
         <h1 className="text-3xl font-bold text-ink">Mis puntos y canjes</h1>
-        <p className="mt-2 max-w-3xl text-base text-ink-muted">
+        <p className="mt-2 text-base leading-7 text-ink-muted">
           Reconocimiento a tu participación: sumas{" "}
           <strong>{POINTS_PER_COMPLETION} puntos</strong> por completar una
           partida y <strong>+{POINTS_PER_WIN_BONUS} puntos</strong> adicionales
@@ -31,10 +31,12 @@ export default function PuntosYCanjesPage() {
         </p>
       </header>
 
-      <Card className="p-6">
+      <Card className="border-l-4 border-l-brand p-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-sm text-ink-muted">Saldo actual (ejemplo)</p>
+            <p className="text-sm font-medium text-ink-muted">
+              Saldo actual (ejemplo)
+            </p>
             <p className="mt-1 font-heading text-4xl font-bold text-brand">
               {total} pts
             </p>
@@ -63,16 +65,17 @@ export default function PuntosYCanjesPage() {
         </div>
       </Card>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-8 md:grid-cols-2">
         <section>
           <h2 className="text-xl font-bold text-ink">Historial de ejemplo</h2>
-          <ul className="mt-4 list-none space-y-2.5">
+          <ul className="mt-4 list-none divide-y divide-border border-y border-border bg-surface-card px-4">
             {MOCK_POINTS_LEDGER.map((entry) => (
-              <li key={entry.sessionId}>
-                <Card className="flex items-center justify-between gap-3 p-4">
-                  <span className="text-sm text-ink">{entry.label}</span>
-                  <Badge variant="success">+{entry.points} pts</Badge>
-                </Card>
+              <li
+                key={entry.sessionId}
+                className="flex items-center justify-between gap-3 py-3.5"
+              >
+                <span className="text-sm text-ink">{entry.label}</span>
+                <Badge variant="success">+{entry.points} pts</Badge>
               </li>
             ))}
           </ul>
@@ -80,18 +83,19 @@ export default function PuntosYCanjesPage() {
 
         <section>
           <h2 className="text-xl font-bold text-ink">Vitrina de canjes</h2>
-          <ul className="mt-4 list-none space-y-2.5">
+          <ul className="mt-4 list-none divide-y divide-border border-y border-border bg-surface-card px-4">
             {MOCK_REWARDS.map((reward) => (
-              <li key={reward.id}>
-                <Card className="flex items-center justify-between gap-3 p-4">
-                  <div>
-                    <p className="text-sm font-semibold text-ink">
-                      {reward.title}
-                    </p>
-                    <p className="text-xs text-ink-muted">{reward.status}</p>
-                  </div>
-                  <Badge variant="neutral">{reward.points} pts</Badge>
-                </Card>
+              <li
+                key={reward.id}
+                className="flex items-center justify-between gap-3 py-3.5"
+              >
+                <div>
+                  <p className="text-sm font-semibold text-ink">
+                    {reward.title}
+                  </p>
+                  <p className="text-xs text-ink-muted">{reward.status}</p>
+                </div>
+                <Badge variant="neutral">{reward.points} pts</Badge>
               </li>
             ))}
           </ul>

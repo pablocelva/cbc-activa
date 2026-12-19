@@ -133,3 +133,32 @@ export function IconStar({ className, ...props }: IconProps) {
     </svg>
   );
 }
+
+export function IconUsers({ className, ...props }: IconProps) {
+  return (
+    <svg {...baseProps(className)} {...props}>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 19.5a6.5 6.5 0 0 1 13 0" />
+      <circle cx="17" cy="9" r="2.5" />
+      <path d="M16.5 14.5a5 5 0 0 1 5 5" />
+    </svg>
+  );
+}
+
+export function IconShield({ className, ...props }: IconProps) {
+  return (
+    <svg {...baseProps(className)} {...props}>
+      <path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z" />
+      <path d="m9.5 12 1.8 1.8 3.7-3.8" />
+    </svg>
+  );
+}
+
+export function IconSettings({ className, ...props }: IconProps) {
+  return (
+    <svg {...baseProps(className)} {...props}>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 3v2.2M12 18.8V21M4.2 7.5l1.9 1.1M17.9 15.4l1.9 1.1M4.2 16.5l1.9-1.1M17.9 8.6l1.9-1.1" />
+    </svg>
+  );
+}
