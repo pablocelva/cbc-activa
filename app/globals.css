@@ -58,6 +58,7 @@
 /* Tamaño de texto base 18px (112.5% de 16px) — respeta zoom del navegador */
 html {
   font-size: 112.5%;
+  scroll-padding-top: 5.5rem;
 }
 
 html[data-font-scale="sm"] {
