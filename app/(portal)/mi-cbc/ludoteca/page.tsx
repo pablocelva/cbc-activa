@@ -6,8 +6,10 @@ import { buttonStyles } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import {
   IconBook,
+  IconCompass,
   IconGrid,
   IconPuzzle,
+  IconTrend,
   IconWaves,
 } from "@/components/ui/Icons";
 import { GAMES_CATALOG } from "@/features/games/catalog";
@@ -22,6 +24,10 @@ function renderGameIcon(gameId: string) {
       return <IconBook className="h-5 w-5" />;
     case "conexiones":
       return <IconGrid className="h-5 w-5" />;
+    case "historias-desordenadas":
+      return <IconTrend className="h-5 w-5" />;
+    case "mi-ruta-por-la-ciudad":
+      return <IconCompass className="h-5 w-5" />;
     default:
       return <IconPuzzle className="h-5 w-5" />;
   }
@@ -37,7 +43,7 @@ export default function LudotecaPage() {
         <h1 className="text-3xl font-bold text-ink">Ludoteca digital</h1>
         <p className="mt-2 text-base leading-7 text-ink-muted">
           Siete juegos diseñados para disfrutar, estimular la mente y jugar sin
-          apuro. Ya puedes probar tres dinámicas jugables con niveles de
+          apuro. Ya puedes probar cinco dinámicas jugables con niveles de
           dificultad ajustables.
         </p>
       </header>

@@ -36,7 +36,8 @@ export const GAMES_CATALOG: readonly GameCatalogItem[] = [
     description:
       "Ordena breves relatos paso a paso para devolverles su secuencia natural.",
     focus: "Secuenciación y lenguaje",
-    available: false,
+    available: true,
+    href: "/mi-cbc/ludoteca/historias-desordenadas",
   },
   {
     id: "palabras-del-norte",
@@ -55,7 +56,8 @@ export const GAMES_CATALOG: readonly GameCatalogItem[] = [
     description:
       "Planifica recorridos sencillos conectando puntos de interés y actividades.",
     focus: "Planificación y orientación",
-    available: false,
+    available: true,
+    href: "/mi-cbc/ludoteca/mi-ruta-por-la-ciudad",
   },
   {
     id: "conexiones",

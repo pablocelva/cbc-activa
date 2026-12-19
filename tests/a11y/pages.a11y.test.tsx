@@ -19,6 +19,8 @@ import PuntosYCanjesPage from "@/app/(portal)/mi-cbc/puntos/page";
 import { ContactTabs } from "@/features/contact/components/ContactTabs";
 import { ConnectionsGame } from "@/features/games/components/ConnectionsGame";
 import { MemoryGame } from "@/features/games/components/MemoryGame";
+import { RouteGame } from "@/features/games/components/RouteGame";
+import { StoriesGame } from "@/features/games/components/StoriesGame";
 import { WordsGame } from "@/features/games/components/WordsGame";
 import { expectNoA11yViolations } from "./axe";
 
@@ -83,6 +85,26 @@ describe("Accesibilidad — páginas públicas y prototipo Mi CBC", () => {
       <main id="contenido-principal">
         <h1>Conexiones</h1>
         <ConnectionsGame />
+      </main>
+    );
+    await expectNoA11yViolations(container);
+  });
+
+  it("Juego Historias desordenadas no tiene violaciones de axe-core", async () => {
+    const { container } = render(
+      <main id="contenido-principal">
+        <h1>Historias desordenadas</h1>
+        <StoriesGame />
+      </main>
+    );
+    await expectNoA11yViolations(container);
+  });
+
+  it("Juego Mi ruta por la ciudad no tiene violaciones de axe-core", async () => {
+    const { container } = render(
+      <main id="contenido-principal">
+        <h1>Mi ruta por la ciudad</h1>
+        <RouteGame />
       </main>
     );
     await expectNoA11yViolations(container);
