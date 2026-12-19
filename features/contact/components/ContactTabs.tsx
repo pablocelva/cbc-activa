@@ -324,12 +324,12 @@ export function ContactTabs({ initialType }: { initialType: ContactType }) {
         })}
       </div>
 
-      <Card className="mt-6 p-6 md:p-8">
+      <Card key={activeType} className="cbc-panel-enter mt-6 p-6 md:p-8">
         <h2 className="text-xl font-bold text-ink">{currentTab.label}</h2>
         <p className="mt-1 mb-6 text-sm text-ink-muted">
           {currentTab.description}
         </p>
-        <ContactFormBody key={activeType} type={activeType} />
+        <ContactFormBody type={activeType} />
       </Card>
     </div>
   );

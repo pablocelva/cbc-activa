@@ -86,3 +86,139 @@ h4 {
   outline: 3px solid var(--color-brand);
   outline-offset: 2px;
 }
+
+/* ==========================================================================
+   Navigation Drawer (overlay nativo en top-layer con scroll-snap)
+   ========================================================================== */
+.cbc-drawer {
+  --drawer-width: min(20rem, 84dvw, calc(100dvw - 24px));
+  --drawer-backdrop: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.cbc-drawer::backdrop {
+  background: #0f1d20;
+  opacity: calc(var(--drawer-backdrop) * 0.55);
+}
+
+.cbc-drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--drawer-width) 100%;
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.cbc-drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cbc-drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.cbc-drawer-scroller::after {
+  content: "";
+  scroll-snap-align: end;
+  scroll-initial-target: nearest;
+}
+
+.cbc-drawer-sheet {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100svh;
+  overflow-y: auto;
+  scroll-snap-align: start;
+  scrollbar-width: none;
+}
+
+@property --drawer-backdrop {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@supports (animation-timeline: scroll()) {
+  .cbc-drawer {
+    timeline-scope: --cbc-drawer-fade;
+    animation: cbc-drawer-backdrop-fade linear both;
+    animation-timeline: --cbc-drawer-fade;
+  }
+
+  .cbc-drawer-scroller {
+    scroll-timeline: --cbc-drawer-fade x;
+  }
+
+  @keyframes cbc-drawer-backdrop-fade {
+    0% {
+      --drawer-backdrop: 1;
+    }
+    100% {
+      --drawer-backdrop: 0;
+    }
+  }
+}
+
+/* ==========================================================================
+   Transiciones suaves entre páginas y secciones (respetando reduced-motion)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @keyframes cbc-page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes cbc-page-exit {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
+  ::view-transition-new(.cbc-page-enter) {
+    animation: cbc-page-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  ::view-transition-old(.cbc-page-exit) {
+    animation: cbc-page-exit 160ms ease-out both;
+  }
+
+  ::view-transition-new(.cbc-section-fade) {
+    animation: cbc-page-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  ::view-transition-old(.cbc-section-fade) {
+    animation: cbc-page-exit 140ms ease-out both;
+  }
+
+  .cbc-panel-enter {
+    animation: cbc-page-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}

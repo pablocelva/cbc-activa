@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import { connection } from "next/server";
 import { DashboardFooter } from "@/components/layout/DashboardFooter";
 import { Sidebar } from "@/components/layout/Sidebar";
@@ -30,7 +30,9 @@ export default function DashboardLayout({
   return (
     <div className="min-h-screen bg-surface md:flex">
       <Suspense
-        fallback={<div className="w-full bg-sidebar md:w-64 md:shrink-0" />}
+        fallback={
+          <div className="h-16 w-full bg-sidebar md:h-auto md:w-64 md:shrink-0" />
+        }
       >
         <Sidebar
           footer={
@@ -51,7 +53,13 @@ export default function DashboardLayout({
           tabIndex={-1}
           className="flex-1 p-6 md:p-10"
         >
-          {children}
+          <ViewTransition
+            enter="cbc-page-enter"
+            exit="cbc-page-exit"
+            default="none"
+          >
+            {children}
+          </ViewTransition>
         </main>
         <DashboardFooter />
       </div>
