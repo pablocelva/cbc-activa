@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { DashboardFooter } from "@/components/layout/DashboardFooter";
+import { PortalBottomNav } from "@/components/layout/PortalBottomNav";
 import { PortalSidebar } from "@/components/layout/PortalSidebar";
 import { siteConfig } from "@/lib/site-config";
 
@@ -25,7 +26,7 @@ export default function PortalLayout({
         <PortalSidebar />
       </Suspense>
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col pb-20 md:pb-0">
         <div
           role="note"
           className="border-b border-warning-border bg-warning-bg px-6 py-2.5 text-xs font-medium text-warning-ink md:px-10"
@@ -43,8 +44,14 @@ export default function PortalLayout({
           {children}
         </main>
 
-        <DashboardFooter />
+        <div className="cbc-hide-in-standalone">
+          <DashboardFooter />
+        </div>
       </div>
+
+      <Suspense fallback={null}>
+        <PortalBottomNav />
+      </Suspense>
     </div>
   );
 }

@@ -21,6 +21,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://127.0.0.1:3000";
 
 export const viewport: Viewport = {
   themeColor: "#126E73",
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {

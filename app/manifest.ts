@@ -3,10 +3,12 @@ import { siteConfig } from "@/lib/site-config";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${siteConfig.brandName} — ${siteConfig.fullName}`,
-    short_name: siteConfig.brandName,
+    id: "/mi-cbc",
+    name: `${siteConfig.portalName} — ${siteConfig.fullName}`,
+    short_name: siteConfig.portalName,
     description: siteConfig.seoDescription,
-    start_url: "/",
+    start_url: "/mi-cbc?source=pwa",
+    scope: "/",
     display: "standalone",
     background_color: "#F4F1EB",
     theme_color: "#126E73",
@@ -21,6 +23,23 @@ export default function manifest(): MetadataRoute.Manifest {
         src: "/icons/icon-512.png",
         sizes: "512x512",
         type: "image/png",
+      },
+    ],
+    shortcuts: [
+      {
+        name: "Ludoteca digital",
+        short_name: "Ludoteca",
+        url: "/mi-cbc/ludoteca",
+      },
+      {
+        name: "Mi Proyecto de Vida",
+        short_name: "Cuaderno",
+        url: "/mi-cbc/proyecto-de-vida",
+      },
+      {
+        name: "Mis puntos y canjes",
+        short_name: "Puntos",
+        url: "/mi-cbc/puntos",
       },
     ],
   };
